@@ -1,0 +1,116 @@
+/* ============================================================
+   DESIGN OPTION 2 — FAMILY TABLE
+   Bright and friendly. A rounded, smiley sans-serif, pastel
+   tinted cards, pill-shaped labels and chunky soft corners.
+   Keeps the Kingsland blue / purple / pink, just gentler.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Nunito+Sans:opsz,wght@6..12,400..700&display=swap');
+
+html {
+  --font-display: 'Nunito', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-body: 'Nunito Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  --color-blue:   #4B44D6;
+  --blue-600:     #3F38C2;
+  --color-pink:   #F08BC4;
+  --color-purple: #8E6CE8;
+  --color-blue-l: #6FB6F5;
+  --color-green:  #3FB8A4;
+  --color-dark:   #26206B;
+  --color-accent: #5B3E8F;
+  --color-warm:   #FFF1D6;
+  --color-yellow: #FFD98A;
+
+  --color-ink:    #221E3A;
+  --color-muted:  #67637E;
+  --color-line:   #ECE8F6;
+  --color-line-2: #DED8F0;
+  --color-bg:     #FFFFFF;
+  --color-bg-2:   #F6F3FF;
+
+  --tint-lilac: #EFEAFF;
+  --tint-peach: #FFEDE3;
+  --tint-mint:  #E3F6F0;
+  --tint-sky:   #E4F0FF;
+  --tint-sun:   #FFF4D6;
+
+  --grad-hero:  linear-gradient(135deg, #4B44D6 0%, #7A5BE0 55%, #E98BC0 120%);
+
+  --radius-sm: 18px;
+  --radius-md: 30px;
+  --radius-lg: 40px;
+  --radius-xl: 48px;
+
+  --shadow-card: 0 18px 36px -22px rgba(60, 40, 140, 0.35);
+
+  --tracking-tightest: -0.02em;
+  --tracking-tight:    -0.01em;
+}
+
+h1, h2, h3, h4 { font-weight: 800; }
+h1, .hero h1 { font-weight: 900; }
+.hero h1 { color: #26206B; }
+.logo { font-weight: 900; }
+
+/* Eyebrows become friendly little pill badges */
+.eyebrow, .label {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-accent);
+  background: var(--tint-lilac);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+.page-hero-body .eyebrow { color: #fff; background: rgba(255,255,255,.18); text-transform: none; letter-spacing: 0; display: inline-block; padding: 6px 14px; border-radius: 999px; }
+.hero .eyebrow { background: rgba(255,255,255,.85); }
+.dark-band .eyebrow, .groups-feature .eyebrow { background: rgba(255,255,255,.12); color: #FFD3EC !important; }
+.pin .label { background: none; padding: 0; display: block; text-transform: none; letter-spacing: 0; font-size: inherit; }
+.pin .label .eyebrow { margin-bottom: 8px; }
+.pin .label .hint { text-transform: none; letter-spacing: 0; }
+
+/* Cards: pastel tints, no hard border, rounder */
+.card { border: 2px solid transparent; background: var(--tint-lilac); }
+:is(.cards, .grid-2, .grid-3) > .card:nth-child(3n+2) { background: var(--tint-peach); }
+:is(.cards, .grid-2, .grid-3) > .card:nth-child(3n+3) { background: var(--tint-mint); }
+.card:hover { transform: translateY(-5px) rotate(-.4deg); border-color: rgba(255,255,255,.9); }
+.chip { border-radius: 50%; width: 56px; height: 56px; box-shadow: 0 8px 18px -8px rgba(60,40,140,.45); }
+.card h3 { font-weight: 800; }
+.card .more { font-size: var(--text-sm); }
+
+/* Buttons: a touch chunkier */
+.btn { font-weight: 700; font-family: var(--font-display); font-size: var(--text-base); }
+.btn-primary { box-shadow: 0 8px 18px -8px rgba(75,68,214,.6); }
+
+/* Moving cards */
+.hcard { border-radius: 36px; border: 6px solid #fff; }
+.hcard .tag { background: #fff !important; color: var(--color-dark) !important; border: 0 !important; text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 800; }
+.hcard h3 { font-weight: 900; }
+
+/* Dark band: friendlier navy-violet */
+.dark-band { background: linear-gradient(160deg, #2C2580 0%, #3B2E8F 100%); border-radius: var(--radius-xl); }
+footer { background: #221C63; }
+footer h4 { font-family: var(--font-display); text-transform: none; letter-spacing: 0; font-size: var(--text-base); font-weight: 800; }
+
+.groups-feature { background: linear-gradient(135deg, #3A2FA8 0%, #7B5BE0 60%, #F08BC4 130%); border-radius: var(--radius-xl); }
+.groups-feature .gf-tags span { background: rgba(255,255,255,.14); border: 0; }
+
+/* Events */
+.ecard { border: 0; background: var(--tint-sky); border-radius: var(--radius-md); }
+.ev > .ecard:nth-child(3n+2) { background: var(--tint-sun); }
+.ev > .ecard:nth-child(3n+3) { background: var(--tint-peach); }
+.ecard .date { background: #fff; border-radius: 16px; font-family: var(--font-display); font-weight: 900; }
+
+.dropdown { border-radius: 22px; }
+.dropdown .drop-icon { border-radius: 50%; }
+.ribbon { font-family: var(--font-display); font-weight: 800; }
+.sec-head .eyebrow, .center .eyebrow { width: fit-content; }
+.center .eyebrow { margin-inline: auto; }
+
+/* Interior pages: labels typed in capitals read as sentence case */
+p.label { display: block; width: fit-content; text-transform: lowercase; }
+p.label::first-letter { text-transform: uppercase; }
+.card .ic { border-radius: 50% !important; }

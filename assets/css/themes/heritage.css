@@ -1,0 +1,114 @@
+/* ============================================================
+   DESIGN OPTION 3 — HERITAGE
+   Homely and rooted. A classic book serif for headings, a
+   handwritten touch for little labels, warm paper tones with
+   sage green and gold, and photo cards framed like prints on a
+   noticeboard. Feels like church and family, still modern.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+html {
+  --font-display: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-hand: 'Caveat', 'Bradley Hand', cursive;
+
+  --color-blue:   #2F3E73;   /* heritage navy, still the Kingsland blue family */
+  --blue-600:     #26335F;
+  --color-pink:   #C9963F;   /* old gold */
+  --color-purple: #5F7F6A;   /* sage */
+  --color-blue-l: #8FAF9A;
+  --color-green:  #5F7F6A;
+  --color-dark:   #1F2A44;
+  --color-accent: #7A5A2B;
+  --color-warm:   #F3EBDC;
+  --color-yellow: #E9D3A3;
+
+  --color-ink:    #24262E;
+  --color-muted:  #63646C;
+  --color-line:   #E6DECF;
+  --color-line-2: #D8CDB8;
+  --color-bg:     #FCFAF5;
+  --color-bg-2:   #F4EFE5;
+
+  --grad-hero:  linear-gradient(140deg, #1F2A44 0%, #2F3E73 60%, #5F7F6A 130%);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  --shadow-card:  0 18px 36px -24px rgba(40, 34, 20, 0.40);
+  --shadow-hcard: 0 24px 40px -26px rgba(40, 34, 20, 0.55);
+
+  --tracking-tightest: -0.01em;
+  --tracking-tight:    -0.005em;
+  --tracking-snug:     0em;
+}
+
+h1, h2, h3, h4 { font-weight: 600; }
+.hero h1 { color: #1F2A44; font-weight: 600; }
+.hero .lead { color: #1F2A44; }
+.logo { font-weight: 700; }
+.logo .dot { color: var(--color-pink); }
+
+/* Handwritten eyebrows */
+.eyebrow, .label, .page-hero-body .eyebrow {
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-green);
+  line-height: 1;
+}
+.hero .eyebrow { color: #7A5A2B; }
+.page-hero-body .eyebrow { color: #E9D3A3; }
+.dark-band .eyebrow, .groups-feature .eyebrow { color: #E9D3A3 !important; }
+.pin .label { font-family: inherit; font-size: inherit; color: inherit; text-transform: none; letter-spacing: 0; }
+.pin .label .hint { font-family: var(--font-hand); font-size: 1.4rem; text-transform: none; letter-spacing: 0; color: var(--color-accent); }
+
+/* Gold underline flourish under section headings */
+.center h2::after, .sec-head h2::after {
+  content: ''; display: block; width: 64px; height: 10px; margin: 12px auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 10'%3E%3Cpath d='M2 6c10-5 18 3 30-1s20-4 30 1' fill='none' stroke='%23C9963F' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.sec-head h2::after { margin-left: 0; }
+
+/* Cards: paper with a fine border, like a welcome card */
+.card { background: #fff; border: 1px solid var(--color-line-2); box-shadow: 0 1px 0 rgba(0,0,0,.02); }
+.card:hover { transform: translateY(-3px); border-color: var(--color-line-2); }
+.chip { border-radius: 50%; }
+.card .more, .link, .sec-head .link { color: var(--color-blue); text-decoration: underline; text-decoration-color: var(--color-pink); text-underline-offset: 4px; }
+
+/* Buttons: still rounded, calmer */
+.btn-primary { background: var(--color-blue); }
+
+/* Moving cards: framed like photo prints */
+.hcard { border-radius: 6px; border: 10px solid #fff; border-bottom-width: 10px; box-shadow: var(--shadow-hcard); }
+.track .hcard:nth-child(odd)  { transform: rotate(-1.2deg); }
+.track .hcard:nth-child(even) { transform: rotate(1deg); }
+.hcard .tag { font-family: var(--font-hand); font-size: 1.3rem !important; text-transform: none; letter-spacing: 0; background: #FCFAF5 !important; color: #3A3020 !important; border: 0 !important; border-radius: 4px; padding: 2px 10px; }
+.hcard h3 { font-weight: 600; }
+
+.dark-band { background: var(--color-dark); border-radius: var(--radius-lg); }
+footer { background: #1B2338; }
+footer a:hover { color: #E9D3A3; }
+footer h4 { font-family: var(--font-hand); font-size: 1.4rem; text-transform: none; letter-spacing: 0; color: #E9D3A3; font-weight: 700; }
+
+.groups-feature { background: linear-gradient(135deg, #1F2A44 0%, #2F4A5A 60%, #5F7F6A 130%); }
+.groups-feature .gf-tags span { border-color: rgba(233,211,163,.45); }
+.groups-feature .gf-photos img { border: 6px solid #fff; border-radius: 4px; }
+
+.ecard { border-color: var(--color-line-2); border-radius: var(--radius-md); }
+.ecard .date { background: var(--color-warm); color: var(--color-accent); font-family: var(--font-display); }
+.cs-pill { background: var(--color-green); }
+
+.ribbon { background: var(--color-warm); color: var(--color-accent); }
+.dropdown { border-radius: 14px; }
+.dropdown .drop-icon { border-radius: 50%; }
+.hero .sparkle, #hero-canvas { opacity: .2; }
+
+/* Interior pages: labels typed in capitals read as sentence case */
+p.label { display: block; text-transform: lowercase; }
+p.label::first-letter { text-transform: uppercase; }
+.card .ic { border-radius: 50% !important; }
