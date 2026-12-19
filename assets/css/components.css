@@ -722,3 +722,72 @@
   .rc-hero-grid .page-hero-body { max-width: none; }
   .rc-hero-grid .rc-hero { margin-top: 0; min-width: 0; padding-block: var(--space-10); }
 }
+
+.media.single { grid-template-columns: 1fr; max-width: 760px; margin-inline: auto; }
+
+/* ============================================================
+   LIVE SOCIAL FEEDS (YouTube + Facebook) — homepage catch up band
+   ============================================================ */
+
+.social-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.social-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  min-width: 0;
+}
+
+.social-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  margin-bottom: 14px;
+}
+
+.social-frame {
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--grad-hero);
+}
+.social-frame-video { aspect-ratio: 16/9; }
+.social-frame-fb    { height: 480px; background: #fff; max-width: 500px; margin-inline: auto; }
+.social-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+.social-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  min-height: 160px;
+  font-size: var(--text-sm);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  padding: 20px;
+}
+.social-frame-fb .social-fallback { color: var(--color-blue); }
+.social-fallback .play {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: rgba(255,255,255,0.92); color: var(--color-blue);
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+
+@media (max-width: 900px) {
+  .social-grid { grid-template-columns: 1fr; }
+  .social-frame-fb { height: 420px; }
+}
+@media (max-width: 600px) {
+  .social-fallback .play { width: 52px; height: 52px; }
+}
