@@ -91,7 +91,7 @@
 
 [[redirects]]
   from = "/communitycentre/groups/"
-  to = "/community-centre/"
+  to = "/community-centre/groups/"
   status = 301
 
 [[redirects]]

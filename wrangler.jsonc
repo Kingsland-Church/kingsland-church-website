@@ -1,0 +1,12 @@
+// Cloudflare Workers config: serves this repo as a static site.
+// Redirects live in _redirects and headers in _headers (both read by Cloudflare).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "kingsland-church-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
