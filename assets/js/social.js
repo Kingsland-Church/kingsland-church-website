@@ -10,7 +10,7 @@
   var SOCIAL = {
     youtubeUploads: 'UU0KN5RmUCJWtLmNNorY87Xw',
     facebookPage: 'https://www.facebook.com/kingslandchurch',
-    beholdFeedId: ''
+    beholdFeedId: 'kahahhYkA8dM71zP0qfB'
   };
 
   function whenNear(el, fn) {
