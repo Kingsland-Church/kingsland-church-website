@@ -689,6 +689,8 @@
   aspect-ratio: 16 / 10; background: linear-gradient(135deg, var(--rc-accent), rgba(22,12,75,0.85));
   background-size: cover; background-position: center; display: flex; align-items: flex-end; padding: 14px;
 }
+.rc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rc-img.has-photo { padding: 0; }
 .rc-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .rc-group { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); font-weight: 700; }
 .rc-body h3 { font-size: var(--text-xl); }
@@ -699,3 +701,12 @@
   .rc-card { flex-basis: 78%; }
   .rc-nav { display: none; }
 }
+
+/* Rooms carousel inside the room hire hero */
+.rc-hero { margin-top: var(--space-4); position: relative; }
+.rc-hero .rc-head { align-items: center; }
+.rc-hero-label { color: rgba(255,255,255,0.85); font-weight: 700; font-size: var(--text-sm); letter-spacing: .08em; text-transform: uppercase; }
+.rc-hero .rc-track { margin-top: var(--space-4); }
+.rc-hero .rc-card { border-color: transparent; box-shadow: 0 10px 30px rgba(22,12,75,0.25); }
+.rc-hero .rc-btn { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.4); color: #fff; }
+.rc-hero .rc-btn:hover { background: rgba(255,255,255,0.28); border-color: #fff; }
