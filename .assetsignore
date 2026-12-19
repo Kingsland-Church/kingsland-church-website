@@ -1,0 +1,14 @@
+# Files in the repo that must not be published as part of the website
+.git
+.gitignore
+.github
+.claude
+.DS_Store
+**/.DS_Store
+.wrangler
+node_modules
+wrangler.jsonc
+netlify.toml
+netlify
+README.md
+*.md
