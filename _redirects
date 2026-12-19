@@ -24,7 +24,16 @@
 /serve/ /get-involved/#volunteer 301
 /serve /get-involved/#volunteer 301
 /church/hubs /church/leadership/#hubs 301
-/church/hubs/youth-and-children/ /church/leadership/#youth 301
+/church/hubs/youth-and-children/ /church/children-and-youth/ 301
+/church/hubs/youth-and-children /church/children-and-youth/ 301
+/kids/ /church/children-and-youth/ 301
+/kids /church/children-and-youth/ 301
+/youth/ /church/children-and-youth/ 301
+/youth /church/children-and-youth/ 301
+/children/ /church/children-and-youth/ 301
+/children /church/children-and-youth/ 301
+/remix/ /church/children-and-youth/#remix 301
+/remix /church/children-and-youth/#remix 301
 /contact-us/ /contact/ 301
 /services/ /church/services/ 301
 /helpful-services/mental-health/ /helpful-services/ 301
@@ -75,7 +84,7 @@
 /good-good-father/ / 301
 /got-questions-about-life/ / 301
 /hands-up-for-a-party-on-the-street-essence/ / 301
-/holiday-club-2019/ /church/leadership/#children 301
+/holiday-club-2019/ /church/children-and-youth/#holiday-club 301
 /holy-holy-is-he/ / 301
 /hope-a-physical-act-of-will/ / 301
 /inspiration-from-karina/ / 301
@@ -88,7 +97,7 @@
 /lockdown-creativity/ / 301
 /locked-down-locked-out/ / 301
 /loving-well-part-3-april-25th/ / 301
-/mega-kids/ /church/leadership/#children 301
+/mega-kids/ /church/children-and-youth/#mega-kids 301
 /message-to-the-kids/ / 301
 /neils-blog-what-a-weekend/ / 301
 /new-life-in-mind/ / 301
