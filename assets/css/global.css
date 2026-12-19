@@ -816,8 +816,8 @@ nav.main .has-drop > a::after { display: none; }
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to right, rgba(255,255,255,0.60) 0%, rgba(255,255,255,0.45) 35%, rgba(255,255,255,0) 60%, rgba(255,255,255,0) 100%),
-    url('/assets/img/davinci_edit_image_1785505076231.png') center / cover no-repeat;
+    linear-gradient(to right, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.72) 32%, rgba(255,255,255,0.35) 46%, rgba(255,255,255,0) 60%, rgba(255,255,255,0) 100%),
+    url('/assets/img/hero-kingsland-watercolour.jpg') center / cover no-repeat;
   border-radius: 0 0 var(--radius-xl) var(--radius-xl);
   z-index: 0;
 }
