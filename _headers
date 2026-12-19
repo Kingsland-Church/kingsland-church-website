@@ -15,3 +15,8 @@
 
 /assets/js/*
   Cache-Control: public, max-age=0, must-revalidate
+
+# Keep the Cloudflare preview addresses (*.workers.dev) out of search results,
+# so only www.kingsland.org.uk gets indexed.
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
