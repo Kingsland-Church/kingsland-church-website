@@ -117,3 +117,9 @@ footer .base { opacity: .8; }
   .pin .label .wrap { flex-wrap: wrap; }
   .pin .label .hint { margin-left: 0; }
 }
+
+/* Brand logo image */
+.logo { display: inline-flex; align-items: center; line-height: 0; }
+.logo img { display: block; height: 60px; width: auto; }
+footer .logo img { height: 64px; }
+@media (max-width: 640px) { .logo img { height: 48px; } }
