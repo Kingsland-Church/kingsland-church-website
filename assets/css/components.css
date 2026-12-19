@@ -710,3 +710,15 @@
 .rc-hero .rc-card { border-color: transparent; box-shadow: 0 10px 30px rgba(22,12,75,0.25); }
 .rc-hero .rc-btn { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.4); color: #fff; }
 .rc-hero .rc-btn:hover { background: rgba(255,255,255,0.28); border-color: #fff; }
+
+/* Room hire hero: text left, compact carousel right */
+.rc-hero .rc-card { flex-basis: 220px; }
+.rc-hero .rc-body { padding: 12px 14px 14px; gap: 4px; }
+.rc-hero .rc-body h3 { font-size: var(--text-lg); }
+.rc-hero .rc-desc { -webkit-line-clamp: 2; }
+.rc-hero .rc-btn { width: 38px; height: 38px; font-size: 16px; }
+@media (min-width: 960px) {
+  .rc-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--space-10); align-items: center; }
+  .rc-hero-grid .page-hero-body { max-width: none; }
+  .rc-hero-grid .rc-hero { margin-top: 0; min-width: 0; padding-block: var(--space-10); }
+}
