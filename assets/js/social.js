@@ -8,7 +8,7 @@
  */
 (function () {
   var SOCIAL = {
-    youtubeUploads: '',
+    youtubeUploads: 'UU0KN5RmUCJWtLmNNorY87Xw',
     facebookPage: 'https://www.facebook.com/kingslandchurch',
     beholdFeedId: ''
   };
