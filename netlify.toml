@@ -33,6 +33,11 @@
 
 # Retired booking assistant (replaced by Hallmaster on /room-hire/)
 [[redirects]]
+  from = "/church/hubs/"
+  to = "/church/leadership/#hubs"
+  status = 301
+
+[[redirects]]
   from = "/room-hire/book/*"
   to = "/room-hire/#availability"
   status = 301
@@ -102,7 +107,7 @@
 # Old WordPress URL for youth hub
 [[redirects]]
   from = "/church/hubs/youth-and-children/"
-  to = "/church/hubs/"
+  to = "/church/leadership/#hubs"
   status = 301
 
 # Contact
