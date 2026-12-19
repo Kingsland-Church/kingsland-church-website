@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Groups &amp; activities — Kingsland Church, Colchester</title>
+<meta name="description" content="A directory of the groups, classes and services that meet at Kingsland Church and Community Centre, Colchester: fitness and dance, music, children and families, support groups and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMkQyNkVGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODc0N0ZFIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9InVybCgjZykiLz48dGV4dCB4PSI1MCUiIHk9IjU0JSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiI+SzwvdGV4dD48L3N2Zz4=">
+<link rel="stylesheet" href="../../assets/css/tokens.css?v=2">
+<link rel="stylesheet" href="../../assets/css/global.css?v=2">
+<link rel="stylesheet" href="../../assets/css/components.css?v=2">
+<script>try { document.documentElement.classList.add('js-anim') } catch(e) {}</script>
+<style>
+.gd-tools{display:flex;flex-direction:column;gap:var(--space-4);margin-top:var(--space-8)}
+.gd-search{width:100%;max-width:420px;padding:12px 18px;border:1px solid var(--color-border);border-radius:var(--radius-full);font:inherit;font-size:var(--text-sm);background:var(--color-bg)}
+.gd-search:focus{outline:2px solid var(--color-blue);outline-offset:2px}
+.gd-chips{display:flex;flex-wrap:wrap;gap:8px}
+.gd-chip{border:1px solid var(--color-border);background:var(--color-bg);color:var(--color-ink);border-radius:var(--radius-full);padding:8px 14px;font:inherit;font-size:var(--text-sm);font-weight:600;cursor:pointer}
+.gd-chip span{opacity:.55;font-weight:500;margin-left:2px}
+.gd-chip[aria-pressed="true"]{background:var(--color-blue);border-color:var(--color-blue);color:#fff}
+.gd-chip:focus-visible{outline:2px solid var(--color-blue);outline-offset:2px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5);margin-top:var(--space-8)}
+.gd-card{background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);overflow:hidden;display:flex;flex-direction:column}
+.gd-card[hidden]{display:none}
+.gd-media{aspect-ratio:4/3;background:var(--color-bg-2);overflow:hidden}
+.gd-media img{width:100%;height:100%;object-fit:cover;display:block}
+.gd-media.top img{object-position:top}
+.gd-media.contain img{object-fit:contain;padding:12px}
+.gd-initial{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-display,serif);font-size:72px;font-weight:600}
+.gd-fitness{background:linear-gradient(135deg,#2D26EF,#8747FE)}.gd-music{background:linear-gradient(135deg,#8747FE,#FF5DEF)}
+.gd-families{background:linear-gradient(135deg,#088FFE,#03A6CE)}.gd-health{background:linear-gradient(135deg,#03A6CE,#2D26EF)}
+.gd-support{background:linear-gradient(135deg,#482D70,#8747FE)}.gd-learning{background:linear-gradient(135deg,#2D26EF,#088FFE)}
+.gd-social{background:linear-gradient(135deg,#FF5DEF,#8747FE)}.gd-faith{background:linear-gradient(135deg,#160C4B,#2D26EF)}
+.gd-business{background:linear-gradient(135deg,#160C4B,#482D70)}
+.gd-body{padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-2);flex:1}
+.gd-tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-purple)}
+.gd-body h3{font-size:var(--text-xl);margin:0}
+.gd-aka{font-size:var(--text-sm);color:var(--color-muted);margin:0}
+.gd-about{color:var(--color-muted);font-size:var(--text-sm)}
+.gd-facts{margin:var(--space-2) 0 0;display:grid;gap:10px;font-size:var(--text-sm)}
+.gd-facts dt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-ink)}
+.gd-facts dd{margin:2px 0 0;color:var(--color-muted);overflow-wrap:anywhere}
+.gd-facts a{color:var(--color-blue);font-weight:600}
+.gd-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto;padding-top:var(--space-4)}
+.gd-link{font-weight:600;font-size:var(--text-sm);color:var(--color-blue)}
+.gd-empty{margin-top:var(--space-8);color:var(--color-muted);text-align:center}
+.gd-note{margin-top:var(--space-10);text-align:center;color:var(--color-muted);font-size:var(--text-sm)}
+@media (max-width:980px){.gd-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.gd-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">✦ Sun 9:15, 11am &amp; 6:30pm · Wed 1pm (Wednesday@1) · 86 London Road, Colchester</div>
+
+<div class="site-head sticky">
+  <div class="wrap">
+    <header class="topbar">
+      <a class="logo" href="/" aria-label="Kingsland Church — home">Kingsland<span class="dot">.</span></a>
+      <nav class="main" aria-label="Primary navigation">
+        <div class="has-drop">
+          <a href="/church/" class="drop-trigger">Church <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
+          <div class="dropdown" role="menu">
+            <a href="/church/" role="menuitem">
+              <span class="drop-icon" style="background:#EEF0FF;">✝</span>
+              <span class="drop-label">Church overview<small>What we're about</small></span>
+            </a>
+            <a href="/church/hubs/" role="menuitem">
+              <span class="drop-icon" style="background:#FFF0FD;">★</span>
+              <span class="drop-label">Hubs &amp; Groups<small>Communities &amp; ministries</small></span>
+            </a>
+            <a href="/church/leadership/" role="menuitem">
+              <span class="drop-icon" style="background:#EEF0FF;">👥</span>
+              <span class="drop-label">Leadership<small>Meet the team</small></span>
+            </a>
+            <a href="/church/our-story/" role="menuitem">
+              <span class="drop-icon" style="background:#FFF6ED;">📖</span>
+              <span class="drop-label">Our story<small>140 years in Colchester</small></span>
+            </a>
+            <a href="/church/alpha/" role="menuitem">
+              <span class="drop-icon" style="background:#EEF0FF;">?</span>
+              <span class="drop-label">Alpha<small>Explore life's big questions</small></span>
+            </a>
+            <a href="/church/discipleship-groups/" role="menuitem">
+              <span class="drop-icon" style="background:#EDFFF6;">♥</span>
+              <span class="drop-label">Community groups<small>Midweek small groups</small></span>
+            </a>
+            <div class="drop-divider"></div>
+            <a href="/church/services/" role="menuitem">
+              <span class="drop-icon" style="background:#F5EDFF;">▶</span>
+              <span class="drop-label">Watch &amp; Listen<small>Sermons &amp; podcast</small></span>
+            </a>
+          </div>
+        </div>
+        <div class="has-drop">
+          <a href="/community-centre/" class="drop-trigger">Community Centre <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
+          <div class="dropdown" role="menu">
+            <a href="/community-centre/" role="menuitem">
+              <span class="drop-icon" style="background:#F5EDFF;">🏠</span>
+              <span class="drop-label">Community Centre<small>Everything we offer</small></span>
+            </a>
+            <a href="/community-centre/cafe/" role="menuitem">
+              <span class="drop-icon" style="background:#FFF6ED;">☕</span>
+              <span class="drop-label">The Café<small>Open Mon – Sat</small></span>
+            </a>
+            <div class="drop-divider"></div>
+            <a href="/room-hire/" role="menuitem">
+              <span class="drop-icon" style="background:#FFF0FD;">📋</span>
+              <span class="drop-label">Room hire<small>Spaces for your community</small></span>
+            </a>
+            <a href="/helpful-services/" role="menuitem">
+              <span class="drop-icon" style="background:#EDFFF6;">🤝</span>
+              <span class="drop-label">Helpful services<small>Support &amp; care</small></span>
+            </a>
+          </div>
+        </div>
+        <a href="/room-hire/">Room Hire</a>
+        <a href="/helpful-services/">Helpful</a>
+        <a href="/events/">Events</a>
+      </nav>
+      <div class="right">
+        <a class="give" href="/giving/">Giving</a>
+        <a class="btn btn-primary" href="/im-new/">Plan your visit</a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect y="4" width="22" height="2" rx="1" fill="currentColor"/><rect y="10" width="22" height="2" rx="1" fill="currentColor"/><rect y="16" width="22" height="2" rx="1" fill="currentColor"/></svg></button>
+      </div>
+    </header>
+  </div>
+        <nav class="mobile-nav" id="mnav" aria-label="Mobile navigation" hidden>
+        <div class="mnav-group">
+          <button class="mnav-toggle" aria-expanded="false" aria-controls="mnav-church">Church <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+          <div class="mnav-sub" id="mnav-church" hidden>
+            <a href="/church/">Church overview</a>
+            <a href="/church/hubs/">Hubs &amp; Groups</a>
+        <a href="/church/leadership/">Leadership</a>
+        <a href="/church/our-story/">Our story</a>
+            <a href="/church/alpha/">Alpha</a>
+            <a href="/church/discipleship-groups/">Community groups</a>
+            <a href="/church/services/">Watch &amp; Listen</a>
+          </div>
+        </div>
+        <div class="mnav-group">
+          <button class="mnav-toggle" aria-expanded="false" aria-controls="mnav-centre">Community Centre <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+          <div class="mnav-sub" id="mnav-centre" hidden>
+            <a href="/community-centre/">Community Centre</a>
+            <a href="/community-centre/cafe/">The Café</a>
+            <a href="/room-hire/">Room hire</a>
+            <a href="/helpful-services/">Helpful services</a>
+          </div>
+        </div>
+        <a href="/events/">Events</a>
+        <a href="/im-new/">Plan your visit</a>
+        <a href="/giving/">Giving</a>
+      </nav>
+</div>
+
+<div class="page-hero">
+  <span class="glow" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="page-hero-body">
+      <p class="eyebrow">Community Centre</p>
+      <h1>What happens at Kingsland.</h1>
+      <p class="lead">Every week our rooms are full of choirs, dance classes, support groups, clubs and more. Here are the groups that hire our rooms, and how to join in.</p>
+    </div>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <p class="label">GROUPS DIRECTORY</p>
+    <h2>Find your people.</h2>
+    <p class="sub">Search by name or browse by type. These groups are run independently by the people who hire our rooms, so please contact them directly.</p>
+    <div class="gd-tools">
+      <label class="visually-hidden" for="gd-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search groups</label>
+      <input class="gd-search" id="gd-q" type="search" placeholder="Search groups, e.g. choir, dance, baby" autocomplete="off">
+      <div class="gd-chips" role="group" aria-label="Filter by type">
+      <button type="button" class="gd-chip" data-filter="all" aria-pressed="true">All <span>29</span></button>
+      <button type="button" class="gd-chip" data-filter="fitness" aria-pressed="false">Fitness &amp; dance <span>4</span></button>
+      <button type="button" class="gd-chip" data-filter="music" aria-pressed="false">Music &amp; arts <span>3</span></button>
+      <button type="button" class="gd-chip" data-filter="families" aria-pressed="false">Children &amp; families <span>5</span></button>
+      <button type="button" class="gd-chip" data-filter="health" aria-pressed="false">Health &amp; wellbeing <span>3</span></button>
+      <button type="button" class="gd-chip" data-filter="support" aria-pressed="false">Support groups <span>7</span></button>
+      <button type="button" class="gd-chip" data-filter="learning" aria-pressed="false">Learning <span>2</span></button>
+      <button type="button" class="gd-chip" data-filter="social" aria-pressed="false">Clubs &amp; social <span>3</span></button>
+      <button type="button" class="gd-chip" data-filter="business" aria-pressed="false">Local businesses <span>2</span></button>
+      </div>
+    </div>
+    <p class="gd-empty" id="gd-empty" hidden>No groups match that search. Try another word, or <a href="/contact/">ask us</a>.</p>
+    <div class="gd-grid" id="gd-grid">
+      <article class="gd-card" data-cat="health" data-search="the african well woman project  health education, empowerment and advocacy for black african women and their families in essex, including african &amp; caribbean eat well plate workshops. anyone health &amp; wellbeing">
+        <div class="gd-media"><img src="../../assets/img/groups/african-well-woman-project.jpg" alt="The African Well Woman Project" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Health &amp; wellbeing</span>
+          <h3>The African Well Woman Project</h3>
+          <p class="gd-about">Health education, empowerment and advocacy for Black African women and their families in Essex, including African &amp; Caribbean Eat Well Plate workshops.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Anyone</dd></div>
+            <div><dt>When</dt><dd>Monthly workshops</dd></div>
+            <div><dt>Get involved</dt><dd>Book your place on Eventbrite.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.facebook.com/AfricanWWP" target="_blank" rel="noopener">Facebook ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="families" data-search="babyballet colchester &amp; tendring  award-winning pre-school ballet classes, with optional tap for children aged 3 and up. children aged 6 months to 6 years children &amp; families">
+        <div class="gd-media contain"><img src="../../assets/img/groups/babyballet.jpg" alt="babyballet Colchester &amp; Tendring" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Children &amp; families</span>
+          <h3>babyballet Colchester &amp; Tendring</h3>
+          <p class="gd-about">Award-winning pre-school ballet classes, with optional tap for children aged 3 and up.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Children aged 6 months to 6 years</dd></div>
+            <div><dt>When</dt><dd>Tuesdays to Saturdays</dd></div>
+            <div><dt>Get involved</dt><dd>See the timetable and book a 3-week trial online, or email <a href="mailto:colchesterandtendring@babyballet.co.uk">colchesterandtendring@babyballet.co.uk</a>.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.babyballet.co.uk/colchestertendring/" target="_blank" rel="noopener">Website ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="music" data-search="the big sing  singing for our local communities to spread joy, lift people and bring hope. anyone aged 12 to 120. no experience needed music &amp; arts">
+        <div class="gd-media"><img src="../../assets/img/groups/the-big-sing.jpg" alt="The BIG Sing" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Music &amp; arts</span>
+          <h3>The BIG Sing</h3>
+          <p class="gd-about">Singing for our local communities to spread joy, lift people and bring hope.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Anyone aged 12 to 120. No experience needed</dd></div>
+            <div><dt>When</dt><dd>Mondays, 7:30 to 9pm</dd></div>
+            <div><dt>Get involved</dt><dd>First session free, then £7 pay as you go. Book your seat online.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.tickettailor.com/events/fromtheheartproductionsltd/671335" target="_blank" rel="noopener">Book a seat ↗</a><a class="gd-link" href="http://big-sing.com/" target="_blank" rel="noopener">Website ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="social" data-search="boudicca babes  a &#x27;red hat&#x27; ladies&#x27; friendship group. ladies aged 50 and over clubs &amp; social">
+        <div class="gd-media"><img src="../../assets/img/groups/boudicca-babes.jpg" alt="Boudicca Babes" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Clubs &amp; social</span>
+          <h3>Boudicca Babes</h3>
+          <p class="gd-about">A &#x27;Red Hat&#x27; ladies&#x27; friendship group.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Ladies aged 50 and over</dd></div>
+            <div><dt>When</dt><dd>At least twice a month</dd></div>
+            <div><dt>Get involved</dt><dd>Join us at one of our regular meetings.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://theboudiccababesofcolchester.weebly.com/" target="_blank" rel="noopener">Website ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="music" data-search="buskerteers choir colchester  community singing. anybody and everybody music &amp; arts">
+        <div class="gd-media"><img src="../../assets/img/groups/buskerteers.jpg" alt="Buskerteers Choir Colchester" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Music &amp; arts</span>
+          <h3>Buskerteers Choir Colchester</h3>
+          <p class="gd-about">Community singing.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Anybody and everybody</dd></div>
+            <div><dt>When</dt><dd>Thursdays, 8 to 9:30pm</dd></div>
+            <div><dt>Get involved</dt><dd>Book a free taster session on the website.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.buskerteerschoir.com" target="_blank" rel="noopener">Website ↗</a><a class="gd-link" href="https://www.facebook.com/buskerteerschoir" target="_blank" rel="noopener">Facebook ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="support" data-search="the change project  works to reduce domestic abuse by helping people change abusive behaviour, while supporting survivors and families. survivors of domestic abuse, people who want to change their behaviour, children and young people, families and professionals support groups">
+        <div class="gd-media contain"><img src="../../assets/img/groups/the-change-project.jpg" alt="The Change Project" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Support groups</span>
+          <h3>The Change Project</h3>
+          <p class="gd-about">Works to reduce domestic abuse by helping people change abusive behaviour, while supporting survivors and families.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Survivors of domestic abuse, people who want to change their behaviour, children and young people, families and professionals</dd></div>
+            <div><dt>When</dt><dd>As and when required</dd></div>
+            <div><dt>Get involved</dt><dd>Get in touch through the website.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.thechange-project.org/" target="_blank" rel="noopener">Website ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="support" data-search="colchester compassionate friends  a support group for parents bereaved of a child of any age from one month upwards. bereaved parents support groups">
+        <div class="gd-media gd-initial gd-support" aria-hidden="true"><span>C</span></div>
+        <div class="gd-body">
+          <span class="gd-tag">Support groups</span>
+          <h3>Colchester Compassionate Friends</h3>
+          <p class="gd-about">A support group for parents bereaved of a child of any age from one month upwards.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Bereaved parents</dd></div>
+            <div><dt>When</dt><dd>Monthly</dd></div>
+            <div><dt>Get involved</dt><dd>Email <a href="mailto:helpline@tcf.org.uk">helpline@tcf.org.uk</a> or call <a href="tel:03451232304">0345 123 2304</a>.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.tcf.org.uk" target="_blank" rel="noopener">Website ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="support" data-search="colchester craft &amp; natter  a free monthly craft and chat group run by essex carers network. supplies and tea and coffee provided. family carers of an adult or young person (14+) with a learning disability support groups">
+        <div class="gd-media contain"><img src="../../assets/img/groups/craft-and-natter.jpg" alt="Colchester Craft &amp; Natter" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Support groups</span>
+          <h3>Colchester Craft &amp; Natter</h3>
+          <p class="gd-about">A free monthly craft and chat group run by Essex Carers Network. Supplies and tea and coffee provided.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Family carers of an adult or young person (14+) with a learning disability</dd></div>
+            <div><dt>When</dt><dd>1st Thursday of the month, 9:30am to 12:30pm</dd></div>
+            <div><dt>Get involved</dt><dd>Booking is essential. Call Paula on <a href="tel:07360690839">07360 690839</a>.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.essexcarersnetwork.co.uk" target="_blank" rel="noopener">Website ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="support" data-search="colchester hearing support group the friendly ear deaf people supporting each other and solving problems together, plus lip reading practice. deaf people in the local area support groups">
+        <div class="gd-media gd-initial gd-support" aria-hidden="true"><span>C</span></div>
+        <div class="gd-body">
+          <span class="gd-tag">Support groups</span>
+          <h3>Colchester Hearing Support Group</h3><p class="gd-aka">aka The Friendly Ear</p>
+          <p class="gd-about">Deaf people supporting each other and solving problems together, plus lip reading practice.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Deaf people in the local area</dd></div>
+            <div><dt>When</dt><dd>1st Monday of the month, 10am to 12pm (Amos Room)</dd></div>
+            <div><dt>Get involved</dt><dd>Just turn up.</dd></div>
+          </dl>
+          
+        </div>
+      </article>
+      <article class="gd-card" data-cat="support" data-search="colchester society for the blind  an advice and support network for visually impaired people and their families. anyone with a sight condition support groups">
+        <div class="gd-media"><img src="../../assets/img/groups/society-for-the-blind.jpg" alt="Colchester Society for the Blind" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Support groups</span>
+          <h3>Colchester Society for the Blind</h3>
+          <p class="gd-about">An advice and support network for visually impaired people and their families.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Anyone with a sight condition</dd></div>
+            <div><dt>When</dt><dd>1st Monday of the month, 1:30 to 3pm</dd></div>
+            <div><dt>Get involved</dt><dd>Just come along to a meeting, or contact Susie through the Facebook group.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.facebook.com/groups/533187579112934" target="_blank" rel="noopener">Facebook ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="social" data-search="colne probus group  a meeting, walking and golf group with talks on a wide range of subjects. retired professional and business gentlemen, and guests clubs &amp; social">
+        <div class="gd-media"><img src="../../assets/img/groups/colne-probus.jpg" alt="Colne PROBUS Group" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Clubs &amp; social</span>
+          <h3>Colne PROBUS Group</h3>
+          <p class="gd-about">A meeting, walking and golf group with talks on a wide range of subjects.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Retired professional and business gentlemen, and guests</dd></div>
+            <div><dt>When</dt><dd>1st and 3rd Wednesday of the month, 10:15am</dd></div>
+            <div><dt>Get involved</dt><dd>Get in touch through the website, or just turn up to a meeting.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://probus.org.uk/colne" target="_blank" rel="noopener">Website ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="support" data-search="depend-enable  a day service that builds self-esteem, confidence and life skills in a safe, caring environment. young adults with learning difficulties support groups">
+        <div class="gd-media contain"><img src="../../assets/img/groups/depend-enable.jpg" alt="Depend-Enable" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Support groups</span>
+          <h3>Depend-Enable</h3>
+          <p class="gd-about">A day service that builds self-esteem, confidence and life skills in a safe, caring environment.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Young adults with learning difficulties</dd></div>
+            <div><dt>When</dt><dd>Monday to Friday</dd></div>
+            <div><dt>Get involved</dt><dd>Ask at the Kingsland office and we&#x27;ll put you in touch.</dd></div>
+          </dl>
+          
+        </div>
+      </article>
+      <article class="gd-card" data-cat="fitness" data-search="fitness with petra  joyful movement and friendly faces: zumba, pilates and latin dance workshops. anyone aged 16 to 85 fitness &amp; dance">
+        <div class="gd-media"><img src="../../assets/img/groups/fitness-with-petra.jpg" alt="Fitness with Petra" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Fitness &amp; dance</span>
+          <h3>Fitness with Petra</h3>
+          <p class="gd-about">Joyful movement and friendly faces: Zumba, Pilates and Latin dance workshops.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Anyone aged 16 to 85</dd></div>
+            <div><dt>When</dt><dd>Mondays: Zumba 7:05pm, Pilates 8pm. Thursdays: Zumba 6:30pm</dd></div>
+            <div><dt>Get involved</dt><dd>Fill in the booking form on the website and Petra will confirm your space.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.fitnesswithpetra.co.uk" target="_blank" rel="noopener">Website ↗</a><a class="gd-link" href="https://www.facebook.com/share/1JxuT1jihQ/" target="_blank" rel="noopener">Facebook ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="social" data-search="friday afternoon bridge club  duplicate bridge. all comers who can play bridge clubs &amp; social">
+        <div class="gd-media gd-initial gd-social" aria-hidden="true"><span>F</span></div>
+        <div class="gd-body">
+          <span class="gd-tag">Clubs &amp; social</span>
+          <h3>Friday Afternoon Bridge Club</h3>
+          <p class="gd-about">Duplicate bridge.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>All comers who can play bridge</dd></div>
+            <div><dt>When</dt><dd>Friday afternoons</dd></div>
+            <div><dt>Get involved</dt><dd>Contact Bernard Hart through the Friday Afternoon Bridge Club website.</dd></div>
+          </dl>
+          
+        </div>
+      </article>
+      <article class="gd-card" data-cat="fitness" data-search="friday pilates @ kingsland  a popular, friendly pilates class led by a physiotherapist. anyone, whether for fitness, after surgery or as part of physio rehab fitness &amp; dance">
+        <div class="gd-media"><img src="../../assets/img/groups/friday-pilates.jpg" alt="Friday Pilates @ Kingsland" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Fitness &amp; dance</span>
+          <h3>Friday Pilates @ Kingsland</h3>
+          <p class="gd-about">A popular, friendly Pilates class led by a physiotherapist.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Anyone, whether for fitness, after surgery or as part of physio rehab</dd></div>
+            <div><dt>When</dt><dd>Friday mornings</dd></div>
+            <div><dt>Get involved</dt><dd>The class is busy, so please get in touch before coming: call <a href="tel:07786165330">07786 165330</a>.</dd></div>
+          </dl>
+          
+        </div>
+      </article>
+      <article class="gd-card" data-cat="support" data-search="gamblers anonymous colchester  a fellowship of men and women who share their experience, strength and hope so they can stop gambling, one day at a time. anyone with a gambling problem who wants to stop support groups">
+        <div class="gd-media gd-initial gd-support" aria-hidden="true"><span>G</span></div>
+        <div class="gd-body">
+          <span class="gd-tag">Support groups</span>
+          <h3>Gamblers Anonymous Colchester</h3>
+          <p class="gd-about">A fellowship of men and women who share their experience, strength and hope so they can stop gambling, one day at a time.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Anyone with a gambling problem who wants to stop</dd></div>
+            <div><dt>When</dt><dd>Mondays, 7:30 to 9:30pm (not bank holidays)</dd></div>
+            <div><dt>Get involved</dt><dd>Simply turn up at a meeting.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://gamblersanonymous.org.uk" target="_blank" rel="noopener">Website ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="health" data-search="the happy foot  qualified reflexologist and foot health practitioner: nail care, corns and hard skin, diabetic foot care and more. everyone health &amp; wellbeing">
+        <div class="gd-media contain"><img src="../../assets/img/groups/the-happy-foot.jpg" alt="The Happy Foot" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Health &amp; wellbeing</span>
+          <h3>The Happy Foot</h3>
+          <p class="gd-about">Qualified reflexologist and foot health practitioner: nail care, corns and hard skin, diabetic foot care and more.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Everyone</dd></div>
+            <div><dt>When</dt><dd>By appointment</dd></div>
+            <div><dt>Get involved</dt><dd>Call Lucy on <a href="tel:07846090233">07846 090233</a> or email <a href="mailto:lucymclerie@yahoo.com">lucymclerie@yahoo.com</a>.</dd></div>
+          </dl>
+          
+        </div>
+      </article>
+      <article class="gd-card" data-cat="learning" data-search="kumon colchester stanway  individual maths and english programmes that build confidence and independence. children aged 3 to 15 learning">
+        <div class="gd-media contain"><img src="../../assets/img/groups/kumon.jpg" alt="Kumon Colchester Stanway" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Learning</span>
+          <h3>Kumon Colchester Stanway</h3>
+          <p class="gd-about">Individual maths and English programmes that build confidence and independence.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Children aged 3 to 15</dd></div>
+            <div><dt>When</dt><dd>Mon and Thu 3:30 to 6:30pm, Sat 9am to 12pm</dd></div>
+            <div><dt>Get involved</dt><dd>Book an appointment or walk in for a free assessment.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.kumon.co.uk/colchester-stanway" target="_blank" rel="noopener">Website ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="fitness" data-search="line dance class  a fun, friendly line dance class with easy-to-follow steps. £6 pay as you go, first session half price. all levels, beginners welcome fitness &amp; dance">
+        <div class="gd-media contain"><img src="../../assets/img/groups/line-dance.jpg" alt="Line Dance Class" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Fitness &amp; dance</span>
+          <h3>Line Dance Class</h3>
+          <p class="gd-about">A fun, friendly line dance class with easy-to-follow steps. £6 pay as you go, first session half price.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>All levels, beginners welcome</dd></div>
+            <div><dt>When</dt><dd>Tuesdays, 9:15 to 10:10am</dd></div>
+            <div><dt>Get involved</dt><dd>Email Sarah at <a href="mailto:sarah@workitoutstudios.com">sarah@workitoutstudios.com</a> or call <a href="tel:07757223421">07757 223421</a>.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.workitoutstudios.com" target="_blank" rel="noopener">Website ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="health" data-search="mark penfold counselling  counselling for couples and individuals. bacp registered member. couples and individuals health &amp; wellbeing">
+        <div class="gd-media top"><img src="../../assets/img/groups/mark-penfold-counselling.jpg" alt="Mark Penfold Counselling" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Health &amp; wellbeing</span>
+          <h3>Mark Penfold Counselling</h3>
+          <p class="gd-about">Counselling for couples and individuals. BACP registered member.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Couples and individuals</dd></div>
+            <div><dt>When</dt><dd>Monday to Friday 1 to 8pm, Saturday 2 to 3pm</dd></div>
+            <div><dt>Get involved</dt><dd>Get in touch through the website.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://mjpcounselling.co.uk" target="_blank" rel="noopener">Website ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="families" data-search="mini first aid north essex &amp; havering  baby and child first aid classes for parents. parents, grandparents and carers children &amp; families">
+        <div class="gd-media"><img src="../../assets/img/groups/mini-first-aid.jpg" alt="Mini First Aid North Essex &amp; Havering" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Children &amp; families</span>
+          <h3>Mini First Aid North Essex &amp; Havering</h3>
+          <p class="gd-about">Baby and child first aid classes for parents.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Parents, grandparents and carers</dd></div>
+            <div><dt>When</dt><dd>Occasional classes</dd></div>
+            <div><dt>Get involved</dt><dd>Call Lynn on <a href="tel:07890101196">07890 101196</a> or email <a href="mailto:Lynn@minifirstaid.co.uk">Lynn@minifirstaid.co.uk</a>.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.minifirstaid.co.uk" target="_blank" rel="noopener">Website ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="families" data-search="nct antenatal classes  antenatal education: preparing for birth and life with a new baby. expectant parents children &amp; families">
+        <div class="gd-media gd-initial gd-families" aria-hidden="true"><span>N</span></div>
+        <div class="gd-body">
+          <span class="gd-tag">Children &amp; families</span>
+          <h3>NCT Antenatal Classes</h3>
+          <p class="gd-about">Antenatal education: preparing for birth and life with a new baby.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Expectant parents</dd></div>
+            <div><dt>When</dt><dd>Usually once or twice a month</dd></div>
+            <div><dt>Get involved</dt><dd>Find course dates and book on the NCT website.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.nct.org.uk/courses-workshops/nct-antenatal-course" target="_blank" rel="noopener">Book a course ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="families" data-search="perform  weekly drama, dance and singing classes that build children&#x27;s confidence, concentration and communication, ending in a termly show. children aged 4 to 7 and 7 to 12 children &amp; families">
+        <div class="gd-media"><img src="../../assets/img/groups/perform.jpg" alt="Perform" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Children &amp; families</span>
+          <h3>Perform</h3>
+          <p class="gd-about">Weekly drama, dance and singing classes that build children&#x27;s confidence, concentration and communication, ending in a termly show.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Children aged 4 to 7 and 7 to 12</dd></div>
+            <div><dt>When</dt><dd>Fridays: 4pm (4 to 7s), 5:05pm (7 to 12s)</dd></div>
+            <div><dt>Get involved</dt><dd>Email <a href="mailto:sophieladds@perform.org.uk">sophieladds@perform.org.uk</a> to enquire.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.perform.org.uk" target="_blank" rel="noopener">Website ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="business" data-search="purplelips  luxury makeup services, product recommendations and professional makeup classes. anyone who loves beauty, from beginners to enthusiasts local businesses">
+        <div class="gd-media gd-initial gd-business" aria-hidden="true"><span>P</span></div>
+        <div class="gd-body">
+          <span class="gd-tag">Local businesses</span>
+          <h3>PurpleLips</h3>
+          <p class="gd-about">Luxury makeup services, product recommendations and professional makeup classes.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Anyone who loves beauty, from beginners to enthusiasts</dd></div>
+            <div><dt>When</dt><dd>Personal makeup classes once a month, by booking only</dd></div>
+            <div><dt>Get involved</dt><dd>Book an appointment or a monthly class through Instagram.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.instagram.com/purplelips_1/" target="_blank" rel="noopener">Instagram ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="families" data-search="rising stars community  a youth group committed to empowering young people through life and vocational skills. young people children &amp; families">
+        <div class="gd-media contain"><img src="../../assets/img/groups/rising-stars.jpg" alt="Rising Stars Community" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Children &amp; families</span>
+          <h3>Rising Stars Community</h3>
+          <p class="gd-about">A youth group committed to empowering young people through life and vocational skills.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Young people</dd></div>
+            <div><dt>When</dt><dd>Weekly and monthly</dd></div>
+            <div><dt>Get involved</dt><dd>Register as a member and join the online and onsite community.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.risingstar.org.uk" target="_blank" rel="noopener">Website ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="learning" data-search="spanish to connect (belingual)  a 12-week programme to help you share ideas, give opinions and keep spanish conversations going with confidence. young adults and adults learning">
+        <div class="gd-media"><img src="../../assets/img/groups/spanish-to-connect.jpg" alt="Spanish to Connect (BeLingual)" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Learning</span>
+          <h3>Spanish to Connect (BeLingual)</h3>
+          <p class="gd-about">A 12-week programme to help you share ideas, give opinions and keep Spanish conversations going with confidence.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Young adults and adults</dd></div>
+            <div><dt>When</dt><dd>Various start dates</dd></div>
+            <div><dt>Get involved</dt><dd>Email <a href="mailto:hola@belingual.co.uk">hola@belingual.co.uk</a>.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://belingual.co.uk" target="_blank" rel="noopener">Website ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="fitness" data-search="taylor&#x27;s dance company  dance classes for children and adults. children from 2½ years to adults fitness &amp; dance">
+        <div class="gd-media contain"><img src="../../assets/img/groups/taylors-dance-company.jpg" alt="Taylor&#x27;s Dance Company" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Fitness &amp; dance</span>
+          <h3>Taylor&#x27;s Dance Company</h3>
+          <p class="gd-about">Dance classes for children and adults.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>Children from 2½ years to adults</dd></div>
+            <div><dt>When</dt><dd>Monday to Thursday and Saturday</dd></div>
+            <div><dt>Get involved</dt><dd>Visit the website to find a class.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.taylorsdancecompany.co.uk" target="_blank" rel="noopener">Website ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="music" data-search="tranquility artisan workshops  jewellery making and artisan craft workshops. all ages music &amp; arts">
+        <div class="gd-media"><img src="../../assets/img/groups/tranquility-artisan-workshops.jpg" alt="Tranquility Artisan Workshops" loading="lazy" decoding="async"></div>
+        <div class="gd-body">
+          <span class="gd-tag">Music &amp; arts</span>
+          <h3>Tranquility Artisan Workshops</h3>
+          <p class="gd-about">Jewellery making and artisan craft workshops.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>All ages</dd></div>
+            <div><dt>When</dt><dd>Once a month (hoping to go fortnightly)</dd></div>
+            <div><dt>Get involved</dt><dd>Just turn up, or buy a ticket for a workshop.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://www.facebook.com/share/1EkhnkrSwJ/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook ↗</a></div>
+        </div>
+      </article>
+      <article class="gd-card" data-cat="business" data-search="utility warehouse  like-minded entrepreneurs who help people with their home essential services. people looking for an additional income local businesses">
+        <div class="gd-media gd-initial gd-business" aria-hidden="true"><span>U</span></div>
+        <div class="gd-body">
+          <span class="gd-tag">Local businesses</span>
+          <h3>Utility Warehouse</h3>
+          <p class="gd-about">Like-minded entrepreneurs who help people with their home essential services.</p>
+          <dl class="gd-facts">
+            <div><dt>Who it's for</dt><dd>People looking for an additional income</dd></div>
+            <div><dt>When</dt><dd>Periodic live meetings at Kingsland</dd></div>
+            <div><dt>Get involved</dt><dd>Call <a href="tel:07434966451">07434 966451</a>.</dd></div>
+          </dl>
+          <div class="gd-links"><a class="gd-link" href="https://uw.partners/jane.turner/partner/join" target="_blank" rel="noopener">Find out more ↗</a></div>
+        </div>
+      </article>
+    </div>
+    <p class="gd-note">Run a group at Kingsland and want to be listed, or need to update your details? <a href="/contact/">Get in touch</a>. Looking for a space for your own group? <a href="/room-hire/">See room hire</a>.</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  var q = document.getElementById('gd-q'), chips = document.querySelectorAll('.gd-chip'),
+      cards = document.querySelectorAll('.gd-card'), empty = document.getElementById('gd-empty'), cat = 'all';
+  function apply() {
+    var term = q.value.trim().toLowerCase(), shown = 0;
+    cards.forEach(function (c) {
+      var ok = (cat === 'all' || c.dataset.cat === cat) && (!term || c.dataset.search.indexOf(term) > -1);
+      c.hidden = !ok; if (ok) shown++;
+    });
+    empty.hidden = shown > 0;
+  }
+  chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      cat = b.dataset.filter;
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  q.addEventListener('input', apply);
+})();
+</script>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="logo" href="/">Kingsland<span class="dot" style="color:var(--color-pink);">.</span></a>
+        <p>A church and community centre in the heart of Colchester. Everyone welcome.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <a href="/im-new/">Plan your visit</a>
+        <a href="/im-new/#what-to-expect">What to expect</a>
+        <a href="/contact/">Find us</a>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <a href="/church/hubs/">Groups</a>
+        <a href="/church/alpha/">Alpha</a>
+        <a href="/giving/">Giving</a>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <a href="https://www.youtube.com/user/KingslandColchester" rel="noopener">YouTube</a>
+        <a href="https://open.spotify.com" rel="noopener">Spotify</a>
+        <a href="https://instagram.com/kingslandchurch/" rel="noopener">Instagram</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="base">
+      <span>© 2026 Kingsland Church, Colchester · Charity No. 1127055</span>
+      <span>86 London Road, CO3 9DW · 01206 508948</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js?v=2" defer></script>
+</body>
+</html>
