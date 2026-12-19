@@ -1125,3 +1125,8 @@ html.js-anim .d3 { transition-delay: 240ms; }
 @media (max-width: 880px) {
   .groups-feature { grid-template-columns: 1fr; }
 }
+
+/* Serve with us — home carousel card */
+.hcard.k8 { background: var(--grad-hcard-6); color: #fff; }
+.hcard.k8 p    { color: rgba(255,255,255,0.88); }
+.hcard.k8 .tag { background: rgba(22,12,75,0.55); border-color: rgba(255,255,255,0.15); color: #fff; }
