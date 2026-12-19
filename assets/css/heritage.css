@@ -1,49 +1,12 @@
 /* ============================================================
-   DESIGN OPTION 3 — HERITAGE
+   HERITAGE STYLE LAYER — loaded after components.css on every page
    Homely and rooted. A classic book serif for headings, a
    handwritten touch for little labels, warm paper tones with
    sage green and gold, and photo cards framed like prints on a
    noticeboard. Feels like church and family, still modern.
    ============================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+/* Fonts load in global.css; colours, fonts, radii live in tokens.css. */
 
-html {
-  --font-display: 'Lora', Georgia, 'Times New Roman', serif;
-  --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-hand: 'Caveat', 'Bradley Hand', cursive;
-
-  --color-blue:   #2F3E73;   /* heritage navy, still the Kingsland blue family */
-  --blue-600:     #26335F;
-  --color-pink:   #C9963F;   /* old gold */
-  --color-purple: #5F7F6A;   /* sage */
-  --color-blue-l: #8FAF9A;
-  --color-green:  #5F7F6A;
-  --color-dark:   #1F2A44;
-  --color-accent: #7A5A2B;
-  --color-warm:   #F3EBDC;
-  --color-yellow: #E9D3A3;
-
-  --color-ink:    #24262E;
-  --color-muted:  #63646C;
-  --color-line:   #E6DECF;
-  --color-line-2: #D8CDB8;
-  --color-bg:     #FCFAF5;
-  --color-bg-2:   #F4EFE5;
-
-  --grad-hero:  linear-gradient(140deg, #1F2A44 0%, #2F3E73 60%, #5F7F6A 130%);
-
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-xl: 28px;
-
-  --shadow-card:  0 18px 36px -24px rgba(40, 34, 20, 0.40);
-  --shadow-hcard: 0 24px 40px -26px rgba(40, 34, 20, 0.55);
-
-  --tracking-tightest: -0.01em;
-  --tracking-tight:    -0.005em;
-  --tracking-snug:     0em;
-}
 
 h1, h2, h3, h4 { font-weight: 600; }
 .hero h1 { color: #1F2A44; font-weight: 600; }
@@ -112,3 +75,45 @@ footer h4 { font-family: var(--font-hand); font-size: 1.4rem; text-transform: no
 p.label { display: block; text-transform: lowercase; }
 p.label::first-letter { text-transform: uppercase; }
 .card .ic { border-radius: 50% !important; }
+
+/* ============================================================
+   LEGIBILITY FIXES (contrast review, Dec 2026)
+   ============================================================ */
+
+/* Outline buttons sit on light backgrounds: navy, not white */
+.btn-outline { border-color: var(--color-blue); color: var(--color-blue); background: transparent; }
+.btn-outline:hover { background: var(--color-blue); color: #fff; }
+:is(.page-hero, .dark-band, .groups-feature, footer, .on-dark) .btn-outline { border-color: rgba(255,255,255,.6); color: #fff; }
+:is(.page-hero, .dark-band, .groups-feature, footer, .on-dark) .btn-outline:hover { background: #fff; color: var(--color-dark); }
+
+/* Gold as text on light backgrounds uses the deeper gold */
+.ecard .date, .ribbon { color: var(--color-gold-deep); }
+
+/* Text on the dark bands and footer */
+footer p { color: #D9D4C7; opacity: 1; }
+footer .base { opacity: .8; }
+.vbody p { color: rgba(255,255,255,.82); opacity: 1; }
+.vbody .yt, .insta-follow { color: #E9D3A3; border-color: rgba(233,211,163,.6); }
+.dark-band p { color: rgba(255,255,255,.85); }
+.card .label, .card p.label { font-size: 1.5rem; line-height: 1.1; }
+
+/* Home "community centre" panel: show the Daniel room, not a flat gradient */
+.split .img {
+  background: linear-gradient(to top, rgba(31,42,68,.8) 0%, rgba(31,42,68,0) 55%),
+              url('/assets/img/rooms/daniel.jpg') center / cover no-repeat;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Moving cards: a steadier dark fade behind the words */
+.hcard::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: linear-gradient(to top, rgba(20,26,42,.55) 0%, rgba(20,26,42,0) 50%);
+}
+.hcard > h3, .hcard > p { position: relative; z-index: 1; }
+.hcard .tag { z-index: 1; }
+
+@media (max-width: 600px) {
+  .pin .label .wrap { flex-wrap: wrap; }
+  .pin .label .hint { margin-left: 0; }
+}

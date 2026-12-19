@@ -1,13 +1,13 @@
 /*
  * Kingsland Church — Design Tokens
  * tokens.css — single source of truth for all CSS custom properties.
- * Palette: matches the approved prototype (blue/pink/purple/dark).
+ * Palette: Heritage (chosen Dec 2026) — heritage navy, old gold, sage,
+ * warm paper. Variable names kept from the original blue/pink/purple
+ * palette so existing pages keep working: --color-pink is now gold,
+ * --color-purple is now sage.
  *
- * FONT PAIRING: Fraunces (display) + Plus Jakarta Sans (body)
- * Fraunces is a quirky optical-size serif with warmth and literary
- * personality. Plus Jakarta Sans is a friendlier, more humanist
- * alternative to Inter — open counters, gentler curves, pairs
- * cleanly with Fraunces without competing.
+ * FONT PAIRING: Lora (display) + Source Sans 3 (body) + Caveat (hand-
+ * written labels). Heritage-specific rules live in heritage.css.
  *
  * Google Fonts @import lives in global.css, not here.
  */
@@ -18,15 +18,16 @@ html {
      1. COLOUR — BRAND PRIMITIVES (from approved prototype)
      ============================================================ */
 
-  --color-blue:        #2D26EF;   /* Primary — electric cobalt. Hero, CTAs, links */
-  --color-pink:        #FF5DEF;   /* Secondary — vivid pink. Accents, hover states */
-  --color-purple:      #8747FE;   /* Tertiary — rich violet. Supporting accent */
-  --color-blue-l:      #088FFE;   /* Light blue — used in gradients and split images */
-  --color-green:       #03A6CE;   /* Teal — success states, fourth accent */
-  --color-dark:        #160C4B;   /* Near-black indigo — footer, dark sections */
-  --color-yellow:      #FEEDBA;   /* Soft gold — announcement ribbons, warm highlights */
-  --color-accent:      #482D70;   /* Deep purple — eyebrow text on warm bg */
-  --color-warm:        #FFF8EC;   /* Cream — ribbon background */
+  --color-blue:        #2F3E73;   /* Primary — heritage navy. CTAs, links */
+  --color-pink:        #C9963F;   /* Secondary — old gold. Accents, flourishes */
+  --color-purple:      #4F6E5A;   /* Tertiary — sage. Labels, supporting accent */
+  --color-blue-l:      #8FAF9A;   /* Light blue — used in gradients and split images */
+  --color-green:       #4F6E5A;   /* Teal — success states, fourth accent */
+  --color-gold-deep:  #8A6420;   /* gold for text on light backgrounds */
+  --color-dark:        #1F2A44;   /* Near-black indigo — footer, dark sections */
+  --color-yellow:      #E9D3A3;   /* Soft gold — announcement ribbons, warm highlights */
+  --color-accent:      #7A5A2B;   /* Deep purple — eyebrow text on warm bg */
+  --color-warm:        #F3EBDC;   /* Cream — ribbon background */
 
 
   /* ============================================================
@@ -35,8 +36,8 @@ html {
 
   --blue-900:   #070560;
   --blue-800:   #100DA0;
-  --blue-700:   #1C18CC;
-  --blue-600:   #2520E0;
+  --blue-700:   #1F2A44;
+  --blue-600:   #26335F;
   --blue-500:   #2D26EF;   /* brand blue */
   --blue-400:   #5550F3;
   --blue-300:   #7E7AF6;
@@ -93,12 +94,12 @@ html {
      6. COLOUR — NEUTRALS
      ============================================================ */
 
-  --color-ink:         #16131F;   /* near-black body text */
-  --color-muted:       #6C6A78;   /* secondary / caption text */
-  --color-line:        #EBE9F1;   /* hairline borders */
-  --color-line-2:      #DED9E8;   /* slightly stronger border */
-  --color-bg:          #FFFFFF;   /* page background */
-  --color-bg-2:        #F7F7FB;   /* alternate / card background */
+  --color-ink:         #24262E;   /* near-black body text */
+  --color-muted:       #63646C;   /* secondary / caption text */
+  --color-line:        #E6DECF;   /* hairline borders */
+  --color-line-2:      #D8CDB8;   /* slightly stronger border */
+  --color-bg:          #FCFAF5;   /* page background */
+  --color-bg-2:        #F4EFE5;   /* alternate / card background */
   --color-white:       #FFFFFF;
 
 
@@ -138,19 +139,19 @@ html {
      9. COLOUR — GRADIENTS
      ============================================================ */
 
-  --grad-hero:     linear-gradient(135deg, #2D26EF 0%, #5B35E6 48%, #8747FE 100%);
-  --grad-blue:     linear-gradient(135deg, #088FFE, #8747FE);
-  --grad-purple:   linear-gradient(135deg, #2D26EF, #8747FE);
-  --grad-pink:     linear-gradient(135deg, #8747FE, #FF5DEF);
-  --grad-teal:     linear-gradient(135deg, #088FFE, #03A6CE);
+  --grad-hero:     linear-gradient(140deg, #1F2A44 0%, #2F3E73 60%, #5F7F6A 130%);
+  --grad-blue:     linear-gradient(135deg, #2F3E73, #4F6E5A);
+  --grad-purple:   linear-gradient(135deg, #1F2A44, #2F3E73);
+  --grad-pink:     linear-gradient(135deg, #7A5A2B, #C9963F);
+  --grad-teal:     linear-gradient(135deg, #4F6E5A, #8FAF9A);
 
   /* Moving card gradients (matching prototype .hcard.k1–k6) */
-  --grad-hcard-1:  linear-gradient(150deg, #2D26EF, #5B35E6);
-  --grad-hcard-2:  linear-gradient(150deg, #6E37E8, #8747FE);
-  --grad-hcard-3:  linear-gradient(150deg, #B23BE0, #FF5DEF);
-  --grad-hcard-4:  linear-gradient(150deg, #088FFE, #03A6CE);
-  --grad-hcard-5:  linear-gradient(150deg, #1B1147, #160C4B);
-  --grad-hcard-6:  linear-gradient(150deg, #5B35E6, #088FFE);
+  --grad-hcard-1:  linear-gradient(150deg, #2F3E73, #1F2A44);
+  --grad-hcard-2:  linear-gradient(150deg, #4F6E5A, #3E5566);
+  --grad-hcard-3:  linear-gradient(150deg, #7A5A2B, #A87B32);
+  --grad-hcard-4:  linear-gradient(150deg, #3E5566, #4F6E5A);
+  --grad-hcard-5:  linear-gradient(150deg, #1F2A44, #1B2338);
+  --grad-hcard-6:  linear-gradient(150deg, #2F3E73, #4F6E5A);
 
 
   /* ============================================================
@@ -164,8 +165,9 @@ html {
      https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap
      ============================================================ */
 
-  --font-display:  'Syne', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
-  --font-body:     -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  --font-display:  'Lora', Georgia, 'Times New Roman', serif;
+  --font-body:     'Source Sans 3', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-hand:  'Caveat', 'Bradley Hand', cursive;
   --font-mono:     'SF Mono', 'JetBrains Mono', 'Fira Code', 'Menlo', monospace;
 
 
@@ -196,9 +198,9 @@ html {
   --leading-relaxed:  1.7;
   --leading-loose:    2;
 
-  --tracking-tightest: -0.035em;
-  --tracking-tight:    -0.025em;
-  --tracking-snug:     -0.015em;
+  --tracking-tightest: -0.01em;
+  --tracking-tight:    -0.005em;
+  --tracking-snug:     0em;
   --tracking-normal:    0em;
   --tracking-wide:      0.02em;
   --tracking-widest:    0.06em;
@@ -232,10 +234,10 @@ html {
      14. SHAPE — BORDER RADIUS (matching prototype values)
      ============================================================ */
 
-  --radius-sm:    14px;   /* = prototype --r-sm */
-  --radius-md:    22px;   /* = prototype --r    */
-  --radius-lg:    30px;   /* = prototype --r-lg */
-  --radius-xl:    36px;   /* hero bottom corners */
+  --radius-sm:    10px;   /* = prototype --r-sm */
+  --radius-md:    16px;   /* = prototype --r    */
+  --radius-lg:    22px;   /* = prototype --r-lg */
+  --radius-xl:    28px;   /* hero bottom corners */
   --radius-full:  9999px; /* pills, tags */
 
 
@@ -256,8 +258,8 @@ html {
                  0 8px  24px rgba(22, 12, 75, 0.10);
 
   --shadow-float: 0 26px 60px -24px rgba(22, 12, 75, 0.55);   /* floating cards */
-  --shadow-card:  0 26px 50px -28px rgba(22, 12, 75, 0.40);   /* card hover */
-  --shadow-hcard: 0 30px 60px -30px rgba(22, 12, 75, 0.50);   /* moving cards */
+  --shadow-card:  0 18px 36px -24px rgba(40, 34, 20, 0.40);   /* card hover */
+  --shadow-hcard: 0 24px 40px -26px rgba(40, 34, 20, 0.55);   /* moving cards */
 
 
   /* ============================================================
