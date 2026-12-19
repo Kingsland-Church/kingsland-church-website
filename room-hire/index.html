@@ -124,7 +124,7 @@
       <p class="eyebrow">Room hire</p>
       <h1>A space for your community.</h1>
       <p class="lead">Bright, affordable rooms in the centre of Colchester — loved by local charities, businesses, and families. From an intimate meeting room to a 200-seat hall.</p>
-      <a class="btn btn-primary" href="/room-hire/book/">Book a room</a>
+      <a class="btn btn-primary" href="#availability">Book a room</a>
       <a class="btn btn-light" href="/contact/">Enquire now</a>
     </div>
   </div>
@@ -296,31 +296,25 @@
   </div>
 </section>
 
-<!-- ChurchSuite Availability (revealed when a room is selected) -->
-<section class="band hidden" id="wz-avail-section">
+<!-- Hallmaster live availability and booking -->
+<section class="band" id="availability">
   <div class="wrap">
     <div class="center">
       <p class="label">LIVE AVAILABILITY</p>
-      <h2 id="wz-avail-heading">Check availability</h2>
-      <p style="color:var(--color-muted);margin-top:var(--space-3);">Select a date and time from the live calendar below, then send us your enquiry to confirm.</p>
+      <h2 id="wz-avail-heading">Check availability and book</h2>
+      <p style="color:var(--color-muted);margin-top:var(--space-3);">Pick a room and a free slot in the calendar below to request your booking. Our team will confirm it with you.</p>
     </div>
     <div class="wz-avail-embed">
-      <!--
-        ChurchSuite room-booking embed.
-        Replace the src below with your account's embed URL.
-        To filter by a specific room, append: ?resource_ids=ROOM_ID
-        Contact ChurchSuite support for your resource IDs.
-      -->
       <iframe
-        id="wz-cs-iframe"
-        src="https://kingsland.churchsuite.co.uk/embed/roombooking/"
-        title="Room availability calendar"
+        id="wz-hm-iframe"
+        src="https://v2.hallmaster.co.uk/Scheduler/View/14999?startRoom=0"
+        title="Room availability and booking calendar"
         loading="lazy">
       </iframe>
     </div>
     <div class="center" style="margin-top:var(--space-8);">
-      <p style="font-size:var(--text-sm);color:var(--color-muted);margin-bottom:var(--space-5);">Seen a slot that works? Send us your details and we'll confirm the booking.</p>
-      <a class="btn btn-primary" id="wz-enquire-btn" href="/contact/">Send a booking enquiry</a>
+      <p style="font-size:var(--text-sm);color:var(--color-muted);margin-bottom:var(--space-5);">Got a question before you book? We're happy to help.</p>
+      <a class="btn btn-light" id="wz-enquire-btn" href="/contact/">Ask us a question</a>
     </div>
   </div>
 </section>
@@ -567,16 +561,9 @@
   }
 
   function showAvailability(roomId, roomName) {
-    var section = document.getElementById('wz-avail-section');
-    var iframe  = document.getElementById('wz-cs-iframe');
-    document.getElementById('wz-avail-heading').textContent = roomName + ' — live availability';
-    document.getElementById('wz-enquire-btn').href = '/contact/?room=' + roomId;
-    // Reload iframe — append resource_ids when you have ChurchSuite IDs
-    iframe.src = 'https://kingsland.churchsuite.co.uk/embed/roombooking/';
-    show(section);
-    setTimeout(function () {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 80);
+    var section = document.getElementById('availability');
+    document.getElementById('wz-avail-heading').textContent = roomName + ' — check availability and book';
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 })();
 </script>

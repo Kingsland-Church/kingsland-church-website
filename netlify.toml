@@ -1,9 +1,6 @@
 [build]
   publish = "."
 
-[functions]
-  directory = "netlify/functions"
-
 [[headers]]
   for = "/*"
   [headers.values]
@@ -33,6 +30,17 @@
     Cache-Control = "public, max-age=0, must-revalidate"
 
 # ── 301 redirects — old URL → new URL (preserves SEO) ──────────────────────
+
+# Retired booking assistant (replaced by Hallmaster on /room-hire/)
+[[redirects]]
+  from = "/room-hire/book/*"
+  to = "/room-hire/#availability"
+  status = 301
+
+[[redirects]]
+  from = "/room-hire/book"
+  to = "/room-hire/#availability"
+  status = 301
 
 # Room booking
 [[redirects]]
