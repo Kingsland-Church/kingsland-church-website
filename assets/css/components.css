@@ -722,3 +722,5 @@
   .rc-hero-grid .page-hero-body { max-width: none; }
   .rc-hero-grid .rc-hero { margin-top: 0; min-width: 0; padding-block: var(--space-10); }
 }
+
+.media.single { grid-template-columns: 1fr; max-width: 760px; margin-inline: auto; }
