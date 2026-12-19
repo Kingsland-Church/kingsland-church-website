@@ -1081,3 +1081,57 @@ html.js-anim .d3 { transition-delay: 240ms; }
     transform: none !important;
   }
 }
+
+
+/* ============================================================
+   GROUPS DIRECTORY — highlighted nav link + home feature
+   ============================================================ */
+nav.main a.nav-key {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--pink-50);
+  color: var(--pink-700);
+  font-weight: 700;
+}
+nav.main a.nav-key::after { display: none; }
+nav.main a.nav-key:hover,
+nav.main a.nav-key.active { background: var(--color-pink); color: #fff; }
+.on-dark nav.main a.nav-key { background: rgba(255,255,255,0.18); color: #fff; }
+.on-dark nav.main a.nav-key:hover { background: var(--color-pink); }
+.mobile-nav a.mnav-key { color: var(--pink-700); font-weight: 700; }
+.on-dark .mobile-nav a.mnav-key { color: var(--pink-300); }
+
+.groups-feature {
+  background: linear-gradient(135deg, var(--color-dark) 0%, var(--purple-700) 60%, var(--color-pink) 140%);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: clamp(var(--space-8), 5vw, var(--space-16));
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--space-10);
+  align-items: center;
+}
+.groups-feature .eyebrow { color: var(--pink-200); }
+.groups-feature h2 { color: #fff; margin: var(--space-3) 0 var(--space-4); }
+.groups-feature p { color: rgba(255,255,255,0.82); max-width: 46ch; }
+.groups-feature .gf-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--space-6) 0 var(--space-8); }
+.groups-feature .gf-tags span {
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: var(--radius-full);
+  padding: 6px 12px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.groups-feature .gf-photos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.groups-feature .gf-photos img {
+  width: 100%; aspect-ratio: 1; object-fit: cover; display: block;
+  border-radius: var(--radius-md);
+}
+.groups-feature .gf-photos img:nth-child(2) { transform: translateY(18px); }
+.groups-feature .gf-photos img:nth-child(4) { transform: translateY(18px); }
+@media (max-width: 880px) {
+  .groups-feature { grid-template-columns: 1fr; }
+}
+@media (max-width: 1180px) {
+  nav.main { gap: var(--space-5); }
+}
