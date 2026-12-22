@@ -1,0 +1,158 @@
+/* ============================================================
+   CHILDREN & YOUTH PAGE ONLY — loaded on /church/children-and-youth/
+   A paint-splat look, deliberately louder than the Heritage style on
+   the rest of the site. Everything is scoped under .ky.
+
+   Colour means age, on the picker and on every group tile:
+     pink = under 5s · blue = Reception to Year 3 · green = Years 4 to 6
+     orange = all primary ages / families · violet = Years 7 to 13
+   Text on every bright colour is --ky-ink so it stays easy to read.
+   ============================================================ */
+
+.ky {
+  --ky-ink:    #1D1257;
+  --ky-yellow: #FFE81A;
+  --ky-pink:   #FF8DB8;
+  --ky-blue:   #56CBFF;
+  --ky-green:  #6BE58F;
+  --ky-orange: #FFA93A;
+  --ky-violet: #BFA3FF;
+  --ky-fat:    'Bagel Fat One', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
+}
+
+.ky-main { color: var(--ky-ink); }
+.ky-main section { background: #fff; }
+.ky-main h1, .ky-main h2, .ky-main h3 {
+  font-family: var(--ky-fat);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: inherit;
+  text-wrap: balance;
+}
+.ky-main h2 { font-size: clamp(2.2rem, 5.2vw, 4rem); line-height: 1; }
+.ky-main .intro {
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  max-width: 60ch;
+  margin-top: var(--space-5);
+}
+.ky-main .link { color: inherit; font-size: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ky-main [id] { scroll-margin-top: 100px; }
+.ky-main :focus-visible { outline: 3px solid var(--ky-ink); outline-offset: 3px; }
+
+.ky-main .btn { font-size: var(--text-base); }
+.ky-main .btn-ink { background: var(--ky-ink); color: #fff; }
+.ky-main .btn-ink:hover { background: #35249A; }
+.ky-main .btn-line { border: 2px solid var(--ky-ink); color: var(--ky-ink); background: transparent; }
+.ky-main .btn-line:hover { background: var(--ky-ink); color: #fff; }
+.ky-btns { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+
+/* ---- Hero ---- */
+.ky-hero { background: var(--ky-yellow); position: relative; }
+.ky-hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-6);
+  padding-block: clamp(28px, 4vw, 56px) 0;
+}
+.ky-hero h1 { font-size: clamp(3.3rem, 8.2vw, 6.9rem); line-height: .92; }
+.ky-hero .intro { max-width: 44ch; margin-top: var(--space-8); }
+.ky-splat { display: block; width: 116%; margin: 0 -8%; height: auto; overflow: visible; }
+.ky-drips { display: block; background: #fff; width: 100%; height: clamp(60px, 9vw, 130px); fill: var(--ky-yellow); }
+.ky-hero + section { padding-top: var(--space-8); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ky-splat .pop { transform-box: fill-box; transform-origin: center; animation: ky-pop .6s cubic-bezier(.2, 1.5, .4, 1) backwards; }
+  .ky-splat .p2 { animation-delay: .12s; }
+  .ky-splat .p3 { animation-delay: .22s; }
+  .ky-splat .p4 { animation-delay: .32s; }
+  @keyframes ky-pop { from { transform: scale(.2) rotate(-14deg); opacity: 0; } }
+}
+
+/* ---- Age picker ---- */
+.ky-picker { margin-top: var(--space-8); border: 0; }
+.ky-picker[hidden] { display: none; }
+.ky-chips { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.ky-chip {
+  font: 600 var(--text-lg)/1.2 var(--font-body);
+  color: var(--ky-ink);
+  background: var(--c, #fff);
+  border: 3px solid var(--c, var(--ky-ink));
+  border-radius: 999px;
+  min-height: 52px;
+  padding: 10px 22px;
+  cursor: pointer;
+}
+.ky-chip:hover { border-color: var(--ky-ink); }
+.ky-chip[aria-pressed="true"] { background: var(--ky-ink); border-color: var(--ky-ink); color: #fff; }
+.ky-found { margin-top: var(--space-4); font-weight: 600; min-height: 1.6em; }
+
+/* ---- Group tiles ---- */
+.c-pink   { --c: var(--ky-pink); }
+.c-blue   { --c: var(--ky-blue); }
+.c-green  { --c: var(--ky-green); }
+.c-orange { --c: var(--ky-orange); }
+.c-violet { --c: var(--ky-violet); }
+
+.ky-tiles { display: flex; flex-wrap: wrap; gap: clamp(14px, 1.8vw, 22px); margin-top: var(--space-8); }
+.ky-tile {
+  --color-muted: var(--ky-ink);       /* any muted text inside a tile stays dark */
+  flex: 1 1 320px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--c);
+  color: var(--ky-ink);
+  border-radius: 26px;
+  padding: 108px clamp(24px, 3vw, 38px) clamp(24px, 3vw, 38px);   /* top room is for the picture */
+}
+.ky-tile.wide { flex-basis: 540px; }
+.ky-tile[hidden] { display: none; }
+.ky-tile h3 { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: .98; }
+.ky-tile .when { font-weight: 700; font-size: var(--text-lg); line-height: 1.3; margin-top: var(--space-3); }
+.ky-tile p { max-width: 58ch; }
+.ky-tile > svg {
+  position: absolute;
+  z-index: -1;
+  top: -22px; right: -26px;
+  width: 136px; height: 136px;
+  color: #fff;
+}
+
+/* Remix is the big one */
+.ky-tile.remix { --color-muted: #fff; flex-basis: 100%; background: var(--ky-ink); color: #fff; padding: clamp(28px, 5vw, 64px); }
+.ky-tile.remix h3 { font-size: clamp(4.4rem, 15vw, 11rem); line-height: .8; color: var(--ky-violet); }
+.ky-tile.remix .when { color: var(--ky-yellow); margin-top: var(--space-6); }
+.ky-tile.remix p { font-size: var(--text-lg); }
+.ky-tile.remix > svg { width: min(44%, 440px); height: 100%; top: 0; right: 0; color: var(--ky-violet); opacity: .28; }
+
+/* ---- Spond ---- */
+.ky-main .ky-spond { background: var(--ky-blue); }
+.ky-steps { list-style: none; counter-reset: s; margin-top: var(--space-10); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) clamp(28px, 5vw, 72px); }
+.ky-steps li { counter-increment: s; position: relative; padding-left: 76px; }
+.ky-steps li::before {
+  content: counter(s);
+  position: absolute; left: 0; top: -4px;
+  width: 56px; height: 56px;
+  display: grid; place-items: center;
+  background: var(--ky-yellow);
+  border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%;
+  font: 400 1.9rem/1 var(--ky-fat);
+}
+.ky-steps h3 { font-size: 1.6rem; line-height: 1.1; }
+.ky-steps p { margin-top: var(--space-2); max-width: 52ch; }
+.ky-notes { margin-top: var(--space-12); background: #fff; border-radius: 26px; padding: clamp(24px, 3vw, 38px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
+.ky-notes h3 { font-size: 1.35rem; line-height: 1.15; }
+.ky-notes p { margin-top: var(--space-2); }
+
+/* ---- Safeguarding and team ---- */
+.ky-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 88px); }
+.ky-two h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+
+@media (max-width: 800px) {
+  .ky-hero .wrap, .ky-steps, .ky-notes, .ky-two { grid-template-columns: minmax(0, 1fr); }
+  .ky-splat { width: 108%; margin: 0 -4%; }
+  .ky-steps li { padding-left: 70px; }
+  .ky-tile.remix > svg { display: none; }
+}
