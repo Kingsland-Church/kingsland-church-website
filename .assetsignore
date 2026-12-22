@@ -8,6 +8,8 @@
 .wrangler
 node_modules
 wrangler.jsonc
+worker
+tests
 netlify.toml
 netlify
 worker
