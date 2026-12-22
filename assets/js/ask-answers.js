@@ -15,7 +15,7 @@
    is sent or saved anywhere.                                                  */
 
 export const PHONE = ['Call 01206 508948', 'tel:01206508948'];
-export const EMAIL = ['Email the office', 'mailto:office@kingslandchurch.com'];
+export const EMAIL = ['Email the office', 'mailto:connect@kingsland.org.uk'];
 const CONTACT = ['Contact us', '/contact/'];
 const KIDS = '/church/children-and-youth/';
 
@@ -75,9 +75,9 @@ export const ANSWERS = [
     check: { '/contact/': ['86 London Road', 'at the junction with Straight Road near Lexden and Stanway'] } },
   { id: 'parking', q: 'Is there parking?',
     words: 'park car cars carpark drive driving space spaces',
-    a: 'Yes, there\'s an on-site car park. Parking is free on Saturdays and Sundays. For weekdays, please check with the office.',
+    a: 'Yes, there\'s an on-site car park. Parking is free all week.',
     links: [['Find us', '/contact/'], PHONE],
-    check: { '/contact/': ['on-site car park', 'Free parking on site Saturday & Sunday'] } },
+    check: { '/contact/': ['on-site car park', 'Free parking on site all week'] } },
   { id: 'bus-train', q: 'Can I get there by bus or train?',
     words: 'bus buses train station public transport travel stop route 52 71 x71 82 x20 320',
     a: 'Buses 52, 71, X71, 82 and X20 stop on London Road by the church. Colchester station is about 2½ miles away, and bus 320 runs from there to London Road, Lexden.',
@@ -263,9 +263,9 @@ export const ANSWERS = [
   /* ---------- About the church ---------- */
   { id: 'contact', q: 'How do I contact the church?',
     words: 'contact phone telephone number call email mail speak office message reach hours reception complain complaint lost property wifi',
-    a: 'Call 01206 508948 or email office@kingslandchurch.com. The office is open Monday to Friday, 9am to 5pm.',
+    a: 'Call 01206 508948 or email connect@kingsland.org.uk. The office is open Monday to Friday, 9am to 5pm.',
     links: [PHONE, EMAIL, ['Contact page', '/contact/']],
-    check: { '/contact/': ['01206 508948', 'office@kingslandchurch.com', '9:00am – 5:00pm'] } },
+    check: { '/contact/': ['01206 508948', 'connect@kingsland.org.uk', '9:00am – 5:00pm'] } },
   { id: 'leaders', q: 'Who leads the church?',
     words: 'leader leaders leadership pastor vicar minister priest staff team trustees who runs charge manager ian kingsley arian dory hub hubs',
     a: 'Kingsland is led by a team of senior leaders, staff, hub leads and trustees. You can meet them on our leadership page.',
