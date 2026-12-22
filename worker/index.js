@@ -1,15 +1,15 @@
-// Small server-side helper for the website. Static pages are served directly;
-// only the paths listed here (and in wrangler.jsonc "run_worker_first") run code.
+// Cloudflare Worker entry. The site itself is static files; only the paths
+// listed in "run_worker_first" (wrangler.jsonc) come through here.
 import { handleRooms } from './rooms.js';
 
-const ROUTES = {
-  '/api/rooms.json': handleRooms,
-};
+const ROUTES = [
+  ['/api/rooms.json', handleRooms]
+];
 
 export default {
   async fetch(request, env, ctx) {
-    const handler = ROUTES[new URL(request.url).pathname];
-    if (handler) return handler(request, env, ctx);
-    return env.ASSETS.fetch(request);
-  },
+    const { pathname } = new URL(request.url);
+    const route = ROUTES.find(([prefix]) => pathname.startsWith(prefix));
+    return (route && await route[1](request, env, ctx)) || env.ASSETS.fetch(request);
+  }
 };

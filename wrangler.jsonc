@@ -1,14 +1,15 @@
-// Cloudflare Workers config: serves this repo as a static site.
+// Cloudflare Workers config: serves this repo as a static site, plus a small
+// script (worker/) that builds a few live files.
 // Redirects live in _redirects and headers in _headers (both read by Cloudflare).
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "kingsland-church-website",
-  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  "main": "worker/index.js",
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    // Only these addresses run worker/index.js; everything else is a static file.
+    // Only these paths run the script; everything else is served as files
     "run_worker_first": ["/api/rooms.json"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
