@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../assets/css/global.css?v=5">
 <link rel="stylesheet" href="../assets/css/components.css?v=3">
 <link rel="stylesheet" href="/assets/css/heritage.css?v=2">
+<link rel="stylesheet" href="/assets/css/directions.css?v=1">
 <script>try { document.documentElement.classList.add('js-anim') } catch(e) {}</script>
 
 <!-- SEO: canonical, sharing and structured data -->
@@ -327,7 +328,7 @@
 </style>
 
 <!-- Find us -->
-<section class="band">
+<section class="band" id="directions">
   <div class="wrap split">
     <div class="split-copy reveal">
       <p class="label">FIND US</p>
@@ -339,10 +340,36 @@
         <li>🚆 &nbsp;About 2½ miles from Colchester station. Bus 320 runs from the station to London Road, Lexden</li>
         <li>♿ &nbsp;Fully accessible — ramp entrance &amp; hearing loop</li>
       </ul>
-      <a class="btn btn-primary reveal" style="margin-top:var(--space-7);" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kingsland+Church,+86+London+Road,+Colchester+CO3+9DW" rel="noopener" target="_blank">Get directions</a>
+      <form id="dir-form" class="dir-form" action="https://www.google.com/maps/dir/" method="get" target="_blank">
+        <h3>Plan your journey</h3>
+        <input type="hidden" name="api" value="1">
+        <input type="hidden" name="destination" value="Kingsland Church, 86 London Road, Colchester CO3 9DW">
+        <label for="dir-origin">Your postcode or starting place</label>
+        <div class="dir-row">
+          <input id="dir-origin" name="origin" type="text" autocomplete="postal-code" maxlength="100" placeholder="e.g. CO1 1XX" aria-describedby="dir-error dir-privacy" required>
+          <button class="btn btn-primary" type="submit">Show my route</button>
+        </div>
+        <p class="dir-error" id="dir-error" role="alert" hidden>Please enter a postcode or a place to start from.</p>
+        <fieldset>
+          <legend>How are you travelling?</legend>
+          <label class="dir-mode"><input type="radio" name="travelmode" value="driving" checked><span>Car</span></label>
+          <label class="dir-mode"><input type="radio" name="travelmode" value="transit"><span>Bus &amp; train</span></label>
+          <label class="dir-mode"><input type="radio" name="travelmode" value="walking"><span>Walk</span></label>
+        </fieldset>
+        <div class="dir-result" id="dir-result" hidden>
+          <p class="dir-status" id="dir-status" role="status"></p>
+          <p>Your route is on the map. If you can't see one, check the postcode. For step-by-step directions, open it in your maps app:</p>
+          <p id="dir-transit-note" hidden>The map shows journeys leaving about now. For a Sunday, open Google or Apple Maps and set the day and time, because fewer buses run.</p>
+          <div class="dir-open">
+            <a class="btn btn-primary" id="dir-google" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kingsland+Church,+86+London+Road,+Colchester+CO3+9DW" target="_blank" rel="noopener">Open in Google Maps</a>
+            <a class="btn btn-outline" id="dir-apple" href="https://maps.apple.com/?daddr=86+London+Road,+Colchester+CO3+9DW,+UK" target="_blank" rel="noopener">Open in Apple Maps</a>
+          </div>
+        </div>
+        <p id="dir-privacy">We don't keep your postcode. It only goes to the map service, to work out your route.</p>
+      </form>
     </div>
     <div class="split-img">
-      <iframe src="https://www.google.com/maps?q=Kingsland+Church,+86+London+Road,+Colchester+CO3+9DW&amp;z=16&amp;output=embed" title="Map showing Kingsland Church, 86 London Road, Colchester" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="display:block;width:100%;height:100%;min-height:320px;border:0;border-radius:var(--radius-lg);"></iframe>
+      <iframe id="dir-map" src="https://www.google.com/maps?q=Kingsland+Church,+86+London+Road,+Colchester+CO3+9DW&amp;z=16&amp;output=embed" title="Map showing Kingsland Church, 86 London Road, Colchester" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="display:block;width:100%;height:100%;min-height:440px;border:0;border-radius:var(--radius-lg);"></iframe>
     </div>
   </div>
 </section>
@@ -396,5 +423,6 @@
 </footer>
 
 <script src="../assets/js/main.js?v=2" defer></script>
+<script type="module" src="/assets/js/directions.js?v=1"></script>
 </body>
 </html>
