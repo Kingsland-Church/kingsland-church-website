@@ -15,10 +15,10 @@
     tiles.forEach(function (t) {
       var match = age === 'all' || t.getAttribute('data-ages').split(' ').indexOf(age) > -1;
       t.hidden = !match;
-      if (match) n++;
+      if (match && !t.hasAttribute('data-planned')) n++;
     });
     found.textContent = age === 'all' ? '' :
-      n + ' groups for ' + chip.getAttribute('data-name') + ', on Sundays and through the week.';
+      n + ' groups for ' + chip.getAttribute('data-name') + '.';
   }
 
   chips.forEach(function (c) { c.addEventListener('click', function () { show(c); }); });
