@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../assets/css/global.css?v=5">
 <link rel="stylesheet" href="../assets/css/components.css?v=3">
 <link rel="stylesheet" href="/assets/css/heritage.css?v=2">
+<link rel="stylesheet" href="/assets/css/rooms.css">
 <script>try { document.documentElement.classList.add('js-anim') } catch(e) {}</script>
 
 <!-- SEO: canonical, sharing and structured data -->
@@ -466,6 +467,18 @@
       <h2 id="wz-avail-heading">Check availability and book</h2>
       <p style="color:var(--color-muted);margin-top:var(--space-3);">Pick a room and a free slot in the calendar below to request your booking. Our team will confirm it with you.</p>
     </div>
+    <!-- Filled in by assets/js/rooms.js -->
+    <div class="quiet-times" id="quiet-times" hidden>
+      <div>
+        <p class="eyebrow">Quiet times</p>
+        <h3 id="qt-headline"></h3>
+        <p>If your dates are flexible, you'll have the best choice of rooms then. This is based on the bookings already in our calendar for the next six weeks.</p>
+      </div>
+      <table aria-label="How busy our rooms usually are">
+        <thead><tr><td></td><th scope="col">Morning</th><th scope="col">Afternoon</th><th scope="col">Evening</th></tr></thead>
+        <tbody id="qt-body"></tbody>
+      </table>
+    </div>
     <div class="wz-avail-embed">
       <iframe
         id="wz-hm-iframe"
@@ -843,5 +856,6 @@
 </footer>
 
 <script src="../assets/js/main.js?v=2" defer></script>
+<script src="/assets/js/rooms.js" defer></script>
 </body>
 </html>

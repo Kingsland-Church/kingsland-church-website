@@ -10,5 +10,6 @@ node_modules
 wrangler.jsonc
 netlify.toml
 netlify
+worker
 README.md
 *.md
