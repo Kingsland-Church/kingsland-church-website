@@ -44,6 +44,7 @@ const ASKED = {
   midweek: ['wendesday service'], events: ["what's on this week"], today: ['whats on tonight'], christmas: ['christmas eve service', 'carol service'],
   giving: ['how do i donate'], jobs: ['is there a job going'], volunteer: ['can i volunteer in the cafe'], pastoral: ['i feel lonely'],
   bereavement: ['my mum died'], foodbank: ['i need food bank help'], 'life-events': ['can i get married at your church', 'i want to be baptised'],
+  access: ['is there a hearing loop', 'do you have a ramp'], churchsuite: ['how do i get a churchsuite login', 'i need a church suite account'],
   safeguarding: ['im worried about a child'], leaders: ['who is the vicar'], watch: ['do you live stream'], contact: ['phone number', 'i want to complain']
 };
 test('everyday questions find the right answer', () => {
