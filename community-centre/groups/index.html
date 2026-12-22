@@ -672,6 +672,9 @@
     });
   });
   q.addEventListener('input', apply);
+  /* Links such as /community-centre/groups/?q=pilates open with the search filled in */
+  var asked = new URLSearchParams(location.search).get('q');
+  if (asked) { q.value = asked; apply(); }
 })();
 </script>
 

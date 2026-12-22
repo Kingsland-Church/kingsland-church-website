@@ -5,6 +5,16 @@ document.documentElement.classList.add('js-anim');
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
 
+/* "Got a question?" bar: loaded from here so every page has it */
+document.addEventListener('DOMContentLoaded', function () {
+  var css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = '/assets/css/ask.css?v=1';
+  /* wait for the styles so the bar never shows unstyled */
+  css.onload = function () { import('/assets/js/ask.js?v=1').catch(function () {}); };
+  document.head.appendChild(css);
+});
+
 document.addEventListener('DOMContentLoaded', function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
