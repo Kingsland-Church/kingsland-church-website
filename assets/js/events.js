@@ -1,7 +1,7 @@
 /* Kingsland Church — events.js
-   Countdown · What's on today · event cards · calendar buttons.
+   Countdown · live stream · What's on today · event cards · calendar buttons.
    Service times and holiday changes live in church-calendar.js. */
-import { FEED, VENUE, WEEKLY, readEvents, weeklyBetween, nextSunday, onToday, endOf, londonDay, clock, noticeFor } from './church-calendar.js';
+import { FEED, VENUE, YOUTUBE, WEEKLY, readEvents, weeklyBetween, nextSunday, onToday, endOf, londonDay, clock, noticeFor, streamState } from './church-calendar.js';
 
 const $ = id => document.getElementById(id);
 const fmt = o => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', ...o });
@@ -125,14 +125,22 @@ function card(e, opts = {}) {
 }
 
 /* ============ Home page ============ */
+let check = null; // latest answer from /api/live.json
+
 function countdown() {
   const now = new Date();
   const next = nextSunday(now);
   if (!next) return;
-  const on = next.start <= now;
-  $('now-when').textContent = on ? 'Our ' + clock(next.start) + ' service is on now' : DAY.format(next.start) + ', ' + clock(next.start);
+  const stream = streamState(now, check);
+  const live = stream.state === 'live';
+  const on = live || next.start <= now;
+  showStream(stream);
+  $('now-label').textContent = live ? 'Live now' : on ? 'On now' : 'Next Sunday service';
+  $('now-label').classList.toggle('is-live', live);
+  $('now-when').textContent = live ? (stream.service ? 'Our ' + clock(stream.service.start) + ' service is live' : 'We\'re live on YouTube')
+    : on ? 'Our ' + clock(next.start) + ' service is on now' : DAY.format(next.start) + ', ' + clock(next.start);
   $('now-clock').hidden = on;
-  $('now-live').hidden = !on;
+  $('now-live').hidden = !(next.start <= now);
   if (!on) {
     const mins = Math.ceil((next.start - now) / 6e4);
     const parts = { days: Math.floor(mins / 1440), hours: Math.floor(mins / 60) % 24, minutes: mins % 60 };
@@ -150,6 +158,48 @@ function countdown() {
   const notice = noticeFor(now) || noticeFor(next.start);
   $('now-notice').hidden = !notice;
   $('now-notice').textContent = notice ? notice.text : '';
+}
+
+/* Live: a picture that turns into the YouTube player when pressed, so nothing
+   loads from the player until someone wants it. Otherwise just a link. */
+function showStream({ state, id }) {
+  const player = $('now-player'), link = $('now-watch');
+  const playing = player.querySelector('iframe');
+  if (state === 'live' && player.dataset.id !== id) {
+    player.dataset.id = id;
+    const btn = el('button', { type: 'button', class: 'now-play', 'aria-label': 'Watch the live stream here' },
+      el('img', { src: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg', alt: '' }),
+      el('span', { text: '▶ Watch live' }));
+    btn.addEventListener('click', () => {
+      const f = el('iframe', {
+        src: 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1', title: 'Kingsland Church live stream',
+        allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin'
+      });
+      player.replaceChildren(f);
+      f.focus();
+    });
+    player.replaceChildren(btn);
+  }
+  // Never take the player away from someone who is watching
+  player.hidden = state !== 'live' && !playing;
+  link.href = state === 'live' ? 'https://www.youtube.com/watch?v=' + id
+    : YOUTUBE.url + (state === 'maybe' ? '/live' : '/streams');
+  link.textContent = state === 'live' ? 'Open in YouTube' : state === 'maybe' ? 'Watch live on YouTube' : 'Watch online';
+  link.className = state === 'maybe' ? 'btn btn-primary' : '';
+  $('now-online-text').hidden = state !== 'off';
+}
+
+/* Asks once when the page opens, then every minute around a streamed service */
+async function checkLive(first) {
+  const now = new Date();
+  const watching = (check && check.live) || streamState(now, null).service;
+  if (!first && (document.hidden || !watching)) return;
+  try {
+    const r = await fetch('/api/live.json');
+    if (!r.ok) throw new Error('Live check answered ' + r.status);
+    check = await r.json();
+  } catch (err) { check = null; }
+  countdown();
 }
 
 function today(events, failed) {
@@ -211,7 +261,13 @@ function eventsPage(events, categories) {
 document.querySelectorAll('[data-subscribe]').forEach(subscribeButton);
 weeklyButtons();
 const home = $('now'), page = $('ev-grid');
-if (home) { countdown(); setInterval(countdown, 15000); }
+if (home) {
+  countdown();
+  setInterval(countdown, 15000);
+  checkLive(true);
+  setInterval(checkLive, 60000);
+  document.addEventListener('visibilitychange', () => checkLive());
+}
 if (home || page) {
   fetch(FEED).then(r => { if (!r.ok) throw new Error('ChurchSuite answered ' + r.status); return r.json(); })
     .then(data => ({ events: readEvents(data), categories: new Map((data.categories || []).map(c => [c.id, c])) }))

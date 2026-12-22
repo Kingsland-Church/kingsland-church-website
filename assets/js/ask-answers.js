@@ -63,9 +63,9 @@ export const ANSWERS = [
     check: { '/im-new/': ['Come curious, come sceptical, come with questions'] } },
   { id: 'watch', q: 'Can I watch a service or sermon online?',
     words: 'online livestream live stream youtube video sermon sermons message talk podcast listen recording catch missed',
-    a: 'Yes. Our Sunday messages are on YouTube, and you can watch the latest one on our Watch & Listen page.',
+    a: 'Yes. We stream our 9:15am and 11am Sunday services live on YouTube, and you can catch up on past messages there too.',
     links: [['Watch & listen', '/church/services/'], ['YouTube channel', 'https://www.youtube.com/user/KingslandColchester']],
-    check: { '/church/services/': ['always the most recent from our YouTube channel'] } },
+    check: { '/': ['We stream our 9:15am and 11am services live on YouTube'] } },
 
   /* ---------- Finding us ---------- */
   { id: 'address', q: 'Where are you?',

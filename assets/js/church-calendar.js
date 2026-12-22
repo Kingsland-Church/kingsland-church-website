@@ -5,13 +5,16 @@
 
 export const FEED = 'https://kingsland.churchsuite.com/-/calendar/648c4023-d07d-429d-abae-b704b657a686/json';
 export const VENUE = 'Kingsland Church, 86 London Road, Colchester CO3 9DW';
+/* The church's YouTube channel, where Sunday mornings are streamed */
+export const YOUTUBE = { id: 'UC0KN5RmUCJWtLmNNorY87Xw', url: 'https://www.youtube.com/@KingslandColchester' };
 const TZ = 'Europe/London';
 
 /* Every-week activities. day: 0 = Sunday … 6 = Saturday. Times are UK time.
-   Leave `end` out when the finish time isn't known. */
+   Leave `end` out when the finish time isn't known.
+   streamed: true = shown live on YouTube. */
 export const WEEKLY = [
-  { id: 'sunday-0915', name: 'Sunday service, 9:15am', day: 0, start: '09:15', end: '10:30', sunday: true, url: '/im-new/#service-times' },
-  { id: 'sunday-1100', name: 'Sunday service, 11am', day: 0, start: '11:00', end: '12:30', sunday: true, url: '/im-new/#service-times' },
+  { id: 'sunday-0915', name: 'Sunday service, 9:15am', day: 0, start: '09:15', end: '10:30', sunday: true, streamed: true, url: '/im-new/#service-times' },
+  { id: 'sunday-1100', name: 'Sunday service, 11am', day: 0, start: '11:00', end: '12:30', sunday: true, streamed: true, url: '/im-new/#service-times' },
   { id: 'sunday-1830', name: 'Sunday service, 6:30pm', day: 0, start: '18:30', end: '20:00', sunday: true, url: '/im-new/#service-times' },
   { id: 'wednesday-at-1', name: 'Wednesday@1 midweek service', day: 3, start: '13:00', url: '/im-new/#service-times' },
   { id: 'remix', name: 'Remix youth night (school years 7 to 13)', day: 2, start: '18:30', url: '/church/children-and-youth/#remix' }
@@ -83,7 +86,7 @@ export function weeklyBetween(from, days) {
     WEEKLY.forEach(w => {
       if (w.day !== weekday || (NOT_RUNNING[day] || []).includes(w.id)) return;
       out.push({
-        kind: 'weekly', id: w.id, name: w.name, url: w.url, location: VENUE, sunday: !!w.sunday,
+        kind: 'weekly', id: w.id, name: w.name, url: w.url, location: VENUE, sunday: !!w.sunday, streamed: !!w.streamed,
         start: fromLondon(day, w.start), end: w.end ? fromLondon(day, w.end) : null
       });
     });
@@ -93,6 +96,16 @@ export function weeklyBetween(from, days) {
 
 export function nextSunday(now) {
   return weeklyBetween(now, 60).find(w => w.sunday && endOf(w) > now) || null;
+}
+
+/* ---- What the live stream part of the home page should show ----
+   check is what /api/live.json said: live true, false, or null when we
+   couldn't find out. YouTube decides; service times are only the fallback. */
+export function streamState(now, check) {
+  const near = weeklyBetween(now, 1).find(w => w.streamed && w.start - now <= 15 * 6e4 && endOf(w) > now) || null;
+  if (check && check.live) return { state: 'live', service: near, id: check.id };
+  if (check && check.live === false) return { state: 'off', service: near };
+  return { state: near && near.start <= now ? 'maybe' : 'off', service: near };
 }
 
 /* ---- ChurchSuite events in the same shape ---- */
