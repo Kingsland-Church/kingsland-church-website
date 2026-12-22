@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="/assets/css/components.css?v=3">
 <link rel="stylesheet" href="/assets/css/heritage.css?v=1">
 <script>try { document.documentElement.classList.add('js-anim') } catch(e) {}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="/assets/css/youth.css?v=1">
 
 <!-- SEO: canonical, sharing and structured data -->
 <link rel="canonical" href="https://www.kingsland.org.uk/church/children-and-youth/">
@@ -58,7 +60,7 @@
 }
 </script>
 </head>
-<body>
+<body class="ky">
 
 <div class="ribbon">✦ Sun 9:15, 11am &amp; 6:30pm · Wed 1pm (Wednesday@1) · 86 London Road, Colchester</div>
 
@@ -169,170 +171,199 @@
       </nav>
 </div>
 
-<div class="page-hero">
-  <span class="glow" aria-hidden="true"></span>
+<main class="ky-main">
+
+<div class="ky-hero">
   <div class="wrap">
-    <div class="page-hero-body">
-      <p class="eyebrow">Children &amp; youth</p>
+    <div>
       <h1>Something for every age.</h1>
-      <p class="lead">Jump in and be part of the scene at Kingsland, no matter how young or old. Our children and young people have a great choice of groups on Sundays and through the week, all helping them learn and discover how to follow Jesus with all their heart, strength, body and mind.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6);">
-        <a class="btn btn-light" href="#sundays">Sunday groups</a>
-        <a class="btn btn-outline" href="#week">During the week</a>
+      <p class="intro">Jump in and be part of the scene at Kingsland. Our children and young people have a great choice of groups on Sundays and through the week, all helping them discover how to follow Jesus with all their heart, strength, body and mind.</p>
+      <div class="ky-btns">
+        <a class="btn btn-ink" href="#find-your-group">Find your group</a>
+        <a class="btn btn-line" href="#spond">Join us on Spond</a>
       </div>
     </div>
+    <svg class="ky-splat" viewBox="0 0 640 640" role="img" aria-label="Young people from Kingsland playing a water sponge game in the park">
+      <defs><clipPath id="splat-clip"><path d="M593 296C601 306 609 312 609 320C609 328 602 334 593 344C584 355 559 367 557 383C554 399 575 426 580 440C584 455 585 463 581 471C577 478 569 481 554 485C539 488 504 481 492 492C480 503 486 537 482 551C478 565 476 573 468 577C461 581 453 579 439 576C425 573 400 558 384 559C368 561 354 577 343 583C333 590 328 598 320 598C312 598 307 589 297 583C286 577 270 565 255 561C241 557 221 559 209 559C197 559 188 564 181 560C175 556 175 546 168 536C162 525 155 507 144 496C133 485 114 478 103 472C92 466 83 466 79 459C75 453 79 444 80 431C81 419 90 398 84 383C78 369 53 355 43 345C34 334 28 328 28 320C28 312 36 306 43 295C51 284 69 269 74 254C80 240 78 220 78 208C78 195 73 186 77 180C81 173 90 172 102 167C113 161 137 159 146 146C155 133 152 101 156 87C160 72 163 64 170 60C177 56 186 59 200 61C214 63 238 77 254 73C270 69 284 46 295 38C306 29 312 22 320 22C328 22 334 28 345 38C356 47 368 78 384 80C401 82 430 55 445 50C461 44 469 44 477 48C485 53 489 60 491 76C494 93 481 135 492 148C504 160 544 148 560 151C576 154 583 158 588 165C592 173 591 181 586 196C582 211 557 240 558 256C560 273 585 285 593 296Z"/></clipPath></defs>
+      <g class="pop p2"><path fill="#FF8DB8" transform="translate(-6 372) scale(2.3)" d="M85 46C87 47 87 49 87 50C87 51 87 53 85 54C83 56 76 56 75 59C74 62 80 68 81 70C82 73 81 74 80 75C79 76 78 77 75 77C73 77 66 71 63 73C61 75 63 86 62 89C61 92 59 92 57 92C56 92 54 93 52 90C50 88 48 77 46 75C43 73 39 79 37 80C35 81 34 80 33 80C32 79 31 78 31 76C30 74 31 69 29 68C27 66 21 67 18 66C16 65 15 64 15 63C14 62 14 60 15 58C17 56 26 53 24 50C23 47 9 42 6 40C3 37 5 35 5 34C6 32 6 30 10 30C14 30 27 35 30 33C32 31 25 19 24 15C24 12 26 12 27 11C29 10 30 8 33 10C36 13 42 24 45 24C49 24 50 12 52 10C54 7 56 8 57 8C59 8 61 8 62 11C63 14 60 26 63 28C65 29 74 21 78 20C81 20 82 21 83 23C84 24 85 25 84 28C83 31 76 38 76 41C76 44 83 44 85 46Z"/></g>
+      <g class="pop p3"><path fill="#56CBFF" transform="translate(440 -6) scale(2.05) rotate(40 50 50)" d="M85 46C87 47 87 49 87 50C87 51 87 53 85 54C83 56 76 56 75 59C74 62 80 68 81 70C82 73 81 74 80 75C79 76 78 77 75 77C73 77 66 71 63 73C61 75 63 86 62 89C61 92 59 92 57 92C56 92 54 93 52 90C50 88 48 77 46 75C43 73 39 79 37 80C35 81 34 80 33 80C32 79 31 78 31 76C30 74 31 69 29 68C27 66 21 67 18 66C16 65 15 64 15 63C14 62 14 60 15 58C17 56 26 53 24 50C23 47 9 42 6 40C3 37 5 35 5 34C6 32 6 30 10 30C14 30 27 35 30 33C32 31 25 19 24 15C24 12 26 12 27 11C29 10 30 8 33 10C36 13 42 24 45 24C49 24 50 12 52 10C54 7 56 8 57 8C59 8 61 8 62 11C63 14 60 26 63 28C65 29 74 21 78 20C81 20 82 21 83 23C84 24 85 25 84 28C83 31 76 38 76 41C76 44 83 44 85 46Z"/></g>
+      <g class="pop"><path fill="#fff" transform="translate(-16 -16) scale(1.05)" d="M593 296C601 306 609 312 609 320C609 328 602 334 593 344C584 355 559 367 557 383C554 399 575 426 580 440C584 455 585 463 581 471C577 478 569 481 554 485C539 488 504 481 492 492C480 503 486 537 482 551C478 565 476 573 468 577C461 581 453 579 439 576C425 573 400 558 384 559C368 561 354 577 343 583C333 590 328 598 320 598C312 598 307 589 297 583C286 577 270 565 255 561C241 557 221 559 209 559C197 559 188 564 181 560C175 556 175 546 168 536C162 525 155 507 144 496C133 485 114 478 103 472C92 466 83 466 79 459C75 453 79 444 80 431C81 419 90 398 84 383C78 369 53 355 43 345C34 334 28 328 28 320C28 312 36 306 43 295C51 284 69 269 74 254C80 240 78 220 78 208C78 195 73 186 77 180C81 173 90 172 102 167C113 161 137 159 146 146C155 133 152 101 156 87C160 72 163 64 170 60C177 56 186 59 200 61C214 63 238 77 254 73C270 69 284 46 295 38C306 29 312 22 320 22C328 22 334 28 345 38C356 47 368 78 384 80C401 82 430 55 445 50C461 44 469 44 477 48C485 53 489 60 491 76C494 93 481 135 492 148C504 160 544 148 560 151C576 154 583 158 588 165C592 173 591 181 586 196C582 211 557 240 558 256C560 273 585 285 593 296Z"/><image href="/assets/img/youth-splash.jpg" x="0" y="0" width="640" height="640" preserveAspectRatio="xMidYMid slice" clip-path="url(#splat-clip)"/></g>
+      <g class="pop p4"><path fill="#6BE58F" transform="translate(478 478) scale(1.3) rotate(80 50 50)" d="M85 46C87 47 87 49 87 50C87 51 87 53 85 54C83 56 76 56 75 59C74 62 80 68 81 70C82 73 81 74 80 75C79 76 78 77 75 77C73 77 66 71 63 73C61 75 63 86 62 89C61 92 59 92 57 92C56 92 54 93 52 90C50 88 48 77 46 75C43 73 39 79 37 80C35 81 34 80 33 80C32 79 31 78 31 76C30 74 31 69 29 68C27 66 21 67 18 66C16 65 15 64 15 63C14 62 14 60 15 58C17 56 26 53 24 50C23 47 9 42 6 40C3 37 5 35 5 34C6 32 6 30 10 30C14 30 27 35 30 33C32 31 25 19 24 15C24 12 26 12 27 11C29 10 30 8 33 10C36 13 42 24 45 24C49 24 50 12 52 10C54 7 56 8 57 8C59 8 61 8 62 11C63 14 60 26 63 28C65 29 74 21 78 20C81 20 82 21 83 23C84 24 85 25 84 28C83 31 76 38 76 41C76 44 83 44 85 46Z"/></g>
+    </svg>
   </div>
 </div>
+<svg class="ky-drips" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V20H1363q-18 0 -18 18V58a22 22 0 0 1 -44 0V38q0 -18 -18 -18H1251q-18 0 -18 18V72a28 28 0 0 1 -56 0V38q0 -18 -18 -18H1082q-18 0 -18 18V37a22 22 0 0 1 -44 0V38q0 -18 -18 -18H970q-18 0 -18 18V97a28 28 0 0 1 -56 0V38q0 -18 -18 -18H826q-18 0 -18 18V75a22 22 0 0 1 -44 0V38q0 -18 -18 -18H714q-18 0 -18 18V95a28 28 0 0 1 -56 0V38q0 -18 -18 -18H590q-18 0 -18 18V52a28 28 0 0 1 -56 0V38q0 -18 -18 -18H446q-18 0 -18 18V97a35 35 0 0 1 -70 0V38q0 -18 -18 -18H288q-18 0 -18 18V48a22 22 0 0 1 -44 0V38q0 -18 -18 -18H156q-18 0 -18 18V102a35 35 0 0 1 -70 0V38q0 -18 -18 -18H-2q-18 0 -18 18V100a22 22 0 0 1 -44 0V38q0 -18 -18 -18H0Z"/></svg>
 
-<!-- Intro -->
-<section class="band">
+<!-- Find your group: age picker (assets/js/youth.js), then Sunday groups -->
+<section class="band" id="find-your-group">
   <div class="wrap">
-    <div class="grid-2" style="align-items:center;gap:var(--space-10);">
-      <div class="reveal">
-        <p class="label">WE LOOK FORWARD TO SEEING YOU</p>
-        <h2>Grow and adventure together.</h2>
-        <p class="sub" style="margin-top:var(--space-4);">Whatever their age, there's a group to help your family grow and adventure together. On Sunday mornings at <strong>9:15am</strong> and <strong>11am</strong>, children and young people start in church with everyone else, then head out to their own groups to learn from the Bible, pray, play games and spend time with friends.</p>
-        <p class="sub" style="margin-top:var(--space-4);">Just come along on a Sunday morning. Our welcome team will help you find the right group and get your children settled.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6);">
-          <a class="btn btn-primary" href="/im-new/">Plan your visit</a>
-          <a class="btn btn-outline" href="/contact/">Ask us a question</a>
-        </div>
+    <h2>Find your group</h2>
+    <p class="intro">Whatever their age, there's a group to help your family grow and adventure together. Pick an age to see what's on.</p>
+    <div class="ky-picker" id="age-picker" role="group" aria-label="Show groups for an age" hidden>
+      <div class="ky-chips">
+        <button type="button" class="ky-chip" data-age="all" data-name="everyone" aria-pressed="true">Everyone</button>
+        <button type="button" class="ky-chip c-pink" data-age="u5" data-name="under 5s" aria-pressed="false">Under 5s</button>
+        <button type="button" class="ky-chip c-blue" data-age="r3" data-name="Reception to Year 3" aria-pressed="false">Reception to Year 3</button>
+        <button type="button" class="ky-chip c-green" data-age="46" data-name="Years 4 to 6" aria-pressed="false">Years 4 to 6</button>
+        <button type="button" class="ky-chip c-violet" data-age="79" data-name="Years 7 to 9" aria-pressed="false">Years 7 to 9</button>
+        <button type="button" class="ky-chip c-violet" data-age="1013" data-name="Years 10 to 13" aria-pressed="false">Years 10 to 13</button>
       </div>
-      <div class="reveal d1">
-        <img src="/assets/img/kids-youth.jpg" alt="Children and young people having fun together at Kingsland Church" loading="lazy" style="width:100%;height:100%;min-height:300px;max-height:460px;object-fit:cover;border-radius:var(--radius-lg);">
-      </div>
+      <p class="ky-found" id="age-found" role="status"></p>
     </div>
-  </div>
-</section>
 
-<!-- Sunday groups by age -->
-<section class="band alt" id="sundays">
-  <div class="wrap">
-    <p class="label reveal">SUNDAY MORNINGS · 9:15AM &amp; 11AM</p>
-    <h2 class="reveal">Groups for every age.</h2>
-    <p class="sub reveal">Every group runs during both Sunday morning services, so pick whichever time suits your family.</p>
-
-    <div class="grid-2" style="margin-top:var(--space-10);">
-
-      <div class="card reveal" id="creche" style="border-top:4px solid var(--color-pink);">
-        <p class="label" style="color:var(--color-gold-deep);margin-bottom:var(--space-4);">0 TO PRE-SCHOOL · CRÈCHE</p>
-        <h3>A safe, fun space for little ones.</h3>
+    <div id="sundays" style="margin-top:var(--space-12);">
+      <h2>Sunday mornings</h2>
+      <p class="intro">At <strong>9:15am</strong> and <strong>11am</strong>, children and young people start in church with everyone else, then head out to their own groups. Every group runs at both services, so pick whichever time suits your family. Just come along: our welcome team will help you find the right group and get your children settled.</p>
+      <div class="ky-tiles">
+      <div class="ky-tile c-pink" id="creche" data-ages="u5">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 86C10 58 14 20 36 20c8 0 12 6 14 11 2-5 6-11 14-11 22 0 26 38-14 66z"/></svg>
+        <h3>Crèche</h3>
+        <p class="when">0 to pre-school</p>
         <p style="margin-top:var(--space-3);color:var(--color-muted);">Parents are welcome to bring babies and toddlers to our crèche room on Sunday mornings. It has lots of fun, safe toys for the children and a live stream of the service, so you don't miss out.</p>
       </div>
-
-      <div class="card reveal d1" id="bubbles-and-splash" style="border-top:4px solid var(--color-purple);">
-        <p class="label" style="color:var(--color-purple);margin-bottom:var(--space-4);">RECEPTION TO YEAR 3 · BUBBLES &amp; SPLASH</p>
-        <h3>Discovering the world through play.</h3>
+      <div class="ky-tile c-blue wide" id="bubbles-and-splash" data-ages="r3">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5"><circle cx="56" cy="46" r="26"/><circle cx="20" cy="68" r="11"/><circle cx="40" cy="88" r="6"/><path d="M44 38a14 14 0 0 1 11-9" stroke-linecap="round"/></g></svg>
+        <h3>Bubbles &amp; Splash</h3>
+        <p class="when">Reception to Year 3</p>
         <p style="margin-top:var(--space-3);color:var(--color-muted);">For our active youngsters who love play, adventure, Bible stories and songs. Each group is a place of fun and constructive play where children learn about the love of Jesus. We start in church with the adults, then go out to our own group to learn from the Bible, pray, play games and sometimes do craft.</p>
         <p style="margin-top:var(--space-3);color:var(--color-muted);">Our team makes the children's wellbeing a key priority. It's an honour to share with them as they grow in their understanding of Jesus' love, explore friendships and the world around them, and to work with their parents too.</p>
       </div>
-
-      <div class="card reveal" id="adventurers" style="border-top:4px solid var(--color-blue);">
-        <p class="label" style="color:var(--color-blue);margin-bottom:var(--space-4);">YEARS 4 TO 6 · ADVENTURERS</p>
-        <h3>Fun, games and the Bible.</h3>
+      <div class="ky-tile c-green" id="adventurers" data-ages="46">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="6"/><path fill="currentColor" d="M66 32 57 57 34 68l9-25z"/></svg>
+        <h3>Adventurers</h3>
+        <p class="when">Years 4 to 6</p>
         <p style="margin-top:var(--space-3);color:var(--color-muted);">We get together in church with the adults first, then go out to our own group, Adventurers. We learn from the Bible, pray, play games, sometimes do craft and just hang out together with our friends.</p>
       </div>
-
-      <div class="card reveal d1" id="mega-kids" style="border-top:4px solid var(--color-pink);">
-        <p class="label" style="color:var(--color-gold-deep);margin-bottom:var(--space-4);">ALL PRIMARY AGES · MEGA KIDS</p>
-        <h3>Once a month, all together.</h3>
+      <div class="ky-tile c-orange" id="mega-kids" data-ages="r3 46">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M85 46C87 47 87 49 87 50C87 51 87 53 85 54C83 56 76 56 75 59C74 62 80 68 81 70C82 73 81 74 80 75C79 76 78 77 75 77C73 77 66 71 63 73C61 75 63 86 62 89C61 92 59 92 57 92C56 92 54 93 52 90C50 88 48 77 46 75C43 73 39 79 37 80C35 81 34 80 33 80C32 79 31 78 31 76C30 74 31 69 29 68C27 66 21 67 18 66C16 65 15 64 15 63C14 62 14 60 15 58C17 56 26 53 24 50C23 47 9 42 6 40C3 37 5 35 5 34C6 32 6 30 10 30C14 30 27 35 30 33C32 31 25 19 24 15C24 12 26 12 27 11C29 10 30 8 33 10C36 13 42 24 45 24C49 24 50 12 52 10C54 7 56 8 57 8C59 8 61 8 62 11C63 14 60 26 63 28C65 29 74 21 78 20C81 20 82 21 83 23C84 24 85 25 84 28C83 31 76 38 76 41C76 44 83 44 85 46Z"/></svg>
+        <h3>Mega Kids</h3>
+        <p class="when">All primary ages, last Sunday of the month</p>
         <p style="margin-top:var(--space-3);color:var(--color-muted);">On the last Sunday of the month, at both morning services, Bubbles &amp; Splash and Adventurers join together for Mega Kids club: all our primary school children learning about Jesus and having fun together.</p>
       </div>
-
-      <div class="card reveal" id="remix-juniors" style="border-top:4px solid var(--color-dark);">
-        <p class="label" style="margin-bottom:var(--space-4);">YEARS 7 TO 9 · REMIX JUNIORS</p>
-        <h3>The place to be in secondary school.</h3>
+      <div class="ky-tile c-violet" id="remix-juniors" data-ages="79">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M22 20h54a12 12 0 0 1 12 12v28a12 12 0 0 1-12 12H48L28 90V72h-6a12 12 0 0 1-12-12V32a12 12 0 0 1 12-12z"/></svg>
+        <h3>Remix Juniors</h3>
+        <p class="when">Years 7 to 9</p>
         <p style="margin-top:var(--space-3);color:var(--color-muted);">Remix Juniors meets on Sunday mornings for discussion, games, Bible study and being together. Like the other Sunday groups, we join the rest of the church at the start of the service, then have our own group to encourage each other and learn together.</p>
       </div>
-
-      <div class="card reveal d1" id="remix-sundays" style="border-top:4px solid var(--color-blue);">
-        <p class="label" style="color:var(--color-blue);margin-bottom:var(--space-4);">YEARS 9 TO 13 · REMIX</p>
-        <h3>Relevant for your life and your friends.</h3>
+      <div class="ky-tile c-violet" id="remix-sundays" data-ages="79 1013">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="12" y="44" width="12" height="42" rx="6"/><rect x="30" y="24" width="12" height="62" rx="6"/><rect x="48" y="38" width="12" height="48" rx="6"/><rect x="66" y="14" width="12" height="72" rx="6"/></g></svg>
+        <h3>Sunday Remix</h3>
+        <p class="when">Years 9 to 13</p>
         <p style="margin-top:var(--space-3);color:var(--color-muted);">If you're in years 9 to 13 at school or college, check out Remix. Sunday Remix sessions run at both 9:15am and 11am, led by a team of youth workers from our church family. There's lots happening on Tuesday evenings too.</p>
       </div>
-
+      </div>
+      <div class="ky-btns">
+        <a class="btn btn-ink" href="/im-new/">Plan your visit</a>
+        <a class="btn btn-line" href="/contact/">Ask us a question</a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- During the week -->
-<section class="band" id="week">
+<section class="band" id="week" style="padding-top:0;">
   <div class="wrap">
-    <p class="label reveal">DURING THE WEEK</p>
-    <h2 class="reveal">Midweek, weekends and holidays.</h2>
-    <p class="sub reveal">There's plenty going on beyond Sunday mornings. Here's what runs through the week at Kingsland.</p>
-
-    <div class="grid-2" style="margin-top:var(--space-10);">
-
-      <div class="card reveal" id="remix" style="border-top:4px solid var(--color-blue);">
-        <p class="label" style="color:var(--color-blue);margin-bottom:var(--space-4);">SCHOOL YEARS 7 TO 13 · TUESDAYS 6:30PM</p>
+    <h2>Midweek, weekends and holidays</h2>
+    <p class="intro">There's plenty going on beyond Sunday mornings.</p>
+    <div class="ky-tiles">
+      <div class="ky-tile remix" id="remix" data-ages="79 1013">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="12" y="44" width="12" height="42" rx="6"/><rect x="30" y="24" width="12" height="62" rx="6"/><rect x="48" y="38" width="12" height="48" rx="6"/><rect x="66" y="14" width="12" height="72" rx="6"/></g></svg>
         <h3>Remix</h3>
+        <p class="when">School years 7 to 13, Tuesdays at 6:30pm</p>
         <p style="margin-top:var(--space-3);color:var(--color-muted);">Remix meets every Tuesday evening at 6:30pm for school years 7 to 13. We have pudding together, worship, prayer, games, teaching and small group time.</p>
         <p style="margin-top:var(--space-3);color:var(--color-muted);">On the first Tuesday of the month it's a social night: we serve dinner, worship together and do something fun.</p>
       </div>
 
 
-      <div class="card reveal" id="livewires" style="border-top:4px solid var(--color-purple);">
-        <p class="label" style="color:var(--color-purple);margin-bottom:var(--space-4);">YEARS 4 TO 6 · FRIDAYS 6:30–7:30PM</p>
+      <div class="ky-tile c-green" id="livewires" data-ages="46">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round" d="M58 12 24 56h22l-8 34 38-48H52z"/></svg>
         <h3>Livewires</h3>
+        <p class="when">Years 4 to 6, Fridays 6:30 to 7:30pm</p>
         <p style="margin-top:var(--space-3);color:var(--color-muted);">Loads of fun when school's out: games, crafts and lots more, with a social night at the end of each term. Bring a friend: they come free on their first night, and after that it's £1 subs each time.</p>
       </div>
-
-      <div class="card reveal d1" id="little-stars" style="border-top:4px solid var(--color-pink);">
-        <p class="label" style="color:var(--color-gold-deep);margin-bottom:var(--space-4);">BABIES · MONDAYS 10AM, TERM TIME</p>
+      <div class="ky-tile c-pink" id="little-stars" data-ages="u5">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round" d="m50 18 10 21 23 3-17 16 4 23-20-11-20 11 4-23-17-16 23-3z"/></svg>
         <h3>Little Stars baby group</h3>
+        <p class="when">Babies, Mondays at 10am in term time</p>
         <p style="margin-top:var(--space-3);color:var(--color-muted);">Our fantastic baby group runs on Monday mornings during term time from 10am.</p>
       </div>
-
-      <div class="card reveal" id="messy-church" style="border-top:4px solid var(--color-pink);">
-        <p class="label" style="color:var(--color-gold-deep);margin-bottom:var(--space-4);">FAMILIES · ONCE A MONTH</p>
+      <div class="ky-tile c-orange" id="messy-church" data-ages="u5 r3 46">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M85 46C87 47 87 49 87 50C87 51 87 53 85 54C83 56 76 56 75 59C74 62 80 68 81 70C82 73 81 74 80 75C79 76 78 77 75 77C73 77 66 71 63 73C61 75 63 86 62 89C61 92 59 92 57 92C56 92 54 93 52 90C50 88 48 77 46 75C43 73 39 79 37 80C35 81 34 80 33 80C32 79 31 78 31 76C30 74 31 69 29 68C27 66 21 67 18 66C16 65 15 64 15 63C14 62 14 60 15 58C17 56 26 53 24 50C23 47 9 42 6 40C3 37 5 35 5 34C6 32 6 30 10 30C14 30 27 35 30 33C32 31 25 19 24 15C24 12 26 12 27 11C29 10 30 8 33 10C36 13 42 24 45 24C49 24 50 12 52 10C54 7 56 8 57 8C59 8 61 8 62 11C63 14 60 26 63 28C65 29 74 21 78 20C81 20 82 21 83 23C84 24 85 25 84 28C83 31 76 38 76 41C76 44 83 44 85 46Z"/></svg>
         <h3>Messy Church</h3>
+        <p class="when">Families, once a month</p>
         <p style="margin-top:var(--space-3);color:var(--color-muted);">Our messy, interactive, fun event for families with pre-school and primary aged children. Expect lots of mess, crafts, singing and a story. Look out for the next date on our <a class="link" href="/events/">events page</a> and on <a class="link" href="https://www.facebook.com/kingslandchurch" rel="noopener">Facebook @kingslandchurch</a>.</p>
       </div>
-
-      <div class="card reveal d1" id="choir" style="border-top:4px solid var(--color-blue);">
-        <p class="label" style="color:var(--color-blue);margin-bottom:var(--space-4);">PRIMARY AGES · SATURDAY MORNINGS</p>
+      <div class="ky-tile c-orange" id="choir" data-ages="r3 46">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="32" cy="74" r="12"/><circle cx="70" cy="66" r="12"/><path d="M37 26l45-9v49h-7V34l-31 6v34h-7z"/></g></svg>
         <h3>Kingsland Children's Choir</h3>
+        <p class="when">Primary ages, Saturday mornings</p>
         <p style="margin-top:var(--space-3);color:var(--color-muted);">Our children's choir meets on Saturday mornings.</p>
       </div>
-
-      <div class="card reveal" id="holiday-club" style="border-top:4px solid var(--color-purple);">
-        <p class="label" style="color:var(--color-purple);margin-bottom:var(--space-4);">PRIMARY AGES · SUMMER HOLIDAYS</p>
+      <div class="ky-tile c-orange" id="holiday-club" data-ages="r3 46">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="7" stroke-linecap="round"><circle cx="50" cy="50" r="19" fill="currentColor" stroke="none"/><path d="M50 12v9M50 79v9M12 50h9M79 50h9M23 23l7 7M70 70l7 7M77 23l-7 7M30 70l-7 7"/></g></svg>
         <h3>Holiday Club</h3>
+        <p class="when">Primary ages, summer holidays</p>
         <p style="margin-top:var(--space-3);color:var(--color-muted);">Three days of fun over the summer holidays, usually in the last week of August.</p>
       </div>
-
-      <div class="card reveal d1" id="satellites" style="border-top:4px solid var(--color-dark);">
-        <p class="label" style="margin-bottom:var(--space-4);">YEARS 7 TO 13 · EVERY SUMMER</p>
+      <div class="ky-tile c-violet wide" id="satellites" data-ages="79 1013">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round" d="M50 22 12 80h26l12-24 12 24h26z"/></svg>
         <h3>Satellites festival</h3>
+        <p class="when">Years 7 to 13, every summer</p>
         <p style="margin-top:var(--space-3);color:var(--color-muted);">Every summer a large group of our young people goes to Satellites, a Christian summer festival that does a fantastic job of introducing young people to Jesus and calling them into a deeper relationship with him. Many have given their lives to Jesus there, and many more have experienced him in a new way.</p>
       </div>
-
     </div>
   </div>
 </section>
 
-<!-- Safeguarding -->
-<section class="band alt" id="safeguarding">
+<!-- Spond: never publish the group code here. People ask the office for it. -->
+<section class="band ky-spond" id="spond">
   <div class="wrap">
-    <div class="grid-2" style="align-items:start;gap:var(--space-10);">
-      <div class="reveal">
-        <p class="label">SAFE &amp; CARED FOR</p>
-        <h2>Safeguarding comes first.</h2>
-        <p class="sub" style="margin-top:var(--space-4);">All our children's and youth teams are DBS checked, and they work hard to plan activities that suit each age group (who often seem to have boundless energy). You can read our <a class="link" href="/policies/">safeguarding policies</a>, or <a class="link" href="/contact/">get in touch</a> with any questions.</p>
-      </div>
-      <div class="reveal d1">
-        <p class="label">JOIN THE TEAM</p>
-        <h2>Help the next generation.</h2>
-        <p class="sub" style="margin-top:var(--space-4);">We're recruiting leads for our Youth Hub and our Children &amp; Family Hub, and we're always glad of more volunteers. If you'd love to help children and young people see, know and follow Jesus, we'd love to hear from you.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6);">
-          <a class="btn btn-primary" href="/get-involved/#volunteer">Volunteer with us</a>
-          <a class="btn btn-outline" href="/church/leadership/#hubs">See all hubs</a>
-        </div>
+    <h2>Keep in the loop with Spond</h2>
+    <p class="intro">Spond is the free app we use to stay in touch with families, young people and volunteers. It puts messages, event invitations and replies in one place, so you can see what's coming up and tell us who's coming.</p>
+    <div class="ky-btns">
+      <a class="btn btn-ink" href="mailto:office@kingslandchurch.com?subject=Spond%20group%20code%20request&amp;body=Hello%2C%0A%0APlease%20could%20I%20have%20the%20Spond%20code%20for%3A%20(which%20group)%0AMy%20name%3A%20">Ask for our group code</a>
+      <a class="btn btn-line" href="https://apps.apple.com/gb/app/spond/id755596884" target="_blank" rel="noopener">Get Spond for iPhone</a>
+      <a class="btn btn-line" href="https://play.google.com/store/apps/details?id=com.spond.spond" target="_blank" rel="noopener">Get Spond for Android</a>
+    </div>
+
+    <ol class="ky-steps">
+      <li><h3>Ask us for the code</h3><p>Our groups are private, so you need a code to join. <a class="link" href="mailto:office@kingslandchurch.com?subject=Spond%20group%20code%20request&amp;body=Hello%2C%0A%0APlease%20could%20I%20have%20the%20Spond%20code%20for%3A%20(which%20group)%0AMy%20name%3A%20">Email the church office</a> or speak to one of the team, and tell us which group it's for.</p></li>
+      <li><h3>Get the app</h3><p>Download Spond on your phone. You'll need the app for this part, because group codes don't work on the Spond website.</p></li>
+      <li><h3>Make your profile</h3><p>Tap <strong>Get started</strong>, then <strong>Join an existing group</strong>. Add your phone number, email and a password, then type in the code Spond emails you to check your address. Parents, use your own name and date of birth here, not your child's.</p></li>
+      <li><h3>Enter our group code</h3><p>Open the <strong>Groups</strong> tab and enter the code we gave you. Already use Spond? Start here: tap <strong>Groups</strong>, then <strong>Enter code</strong>.</p></li>
+      <li><h3>Tell us who's joining</h3><p>Choose <strong>I am a parent</strong> to add your child's name and date of birth, or <strong>I am a member</strong> if you're joining for yourself. You can add another parent or guardian too.</p></li>
+      <li><h3>Wait for a yes</h3><p>One of our leaders checks and approves each request. Spond will send you a notification when you're in.</p></li>
+    </ol>
+
+    <div class="ky-notes">
+      <div><h3>Parents and carers</h3><p>You can reply to invitations for your child, so they don't need a phone or an account of their own.</p></div>
+      <div><h3>Young people</h3><p>Check with your parent or carer before you sign up, and add them as your guardian when you join.</p></div>
+      <div><h3>Your details</h3><p>When you join, you can choose whether other people in the group see your contact information. Spond's <a class="link" href="https://help.spond.com/app/en/articles/139608-parents-and-children-on-spond" target="_blank" rel="noopener">guide for parents</a> has more help.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Safeguarding and team -->
+<section class="band" id="safeguarding">
+  <div class="wrap ky-two">
+    <div>
+      <h2>Safeguarding comes first</h2>
+      <p class="intro">All our children's and youth teams are DBS checked, and they work hard to plan activities that suit each age group (who often seem to have boundless energy). You can read our <a class="link" href="/policies/">safeguarding policies</a>, or <a class="link" href="/contact/">get in touch</a> with any questions.</p>
+    </div>
+    <div>
+      <h2>Help the next generation</h2>
+      <p class="intro">We're recruiting leads for our Youth Hub and our Children &amp; Family Hub, and we're always glad of more volunteers. If you'd love to help children and young people see, know and follow Jesus, we'd love to hear from you.</p>
+      <div class="ky-btns">
+        <a class="btn btn-ink" href="/get-involved/#volunteer">Volunteer with us</a>
+        <a class="btn btn-line" href="/church/leadership/#hubs">See all hubs</a>
       </div>
     </div>
   </div>
 </section>
+
+</main>
+<script src="/assets/js/youth.js?v=1" defer></script>
 
 <footer>
   <div class="wrap">
