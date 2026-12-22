@@ -1,5 +1,5 @@
 // Cloudflare Workers config: serves this repo as a static site, plus a small
-// script (worker/) for the calendar files and the live room figures.
+// script (worker/) for the calendar files, live room figures and live stream check.
 // Redirects live in _redirects and headers in _headers (both read by Cloudflare).
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -10,7 +10,7 @@
     "directory": ".",
     "binding": "ASSETS",
     // Only these paths run the script; everything else is served as files
-    "run_worker_first": ["/calendar/*", "/api/rooms.json"],
+    "run_worker_first": ["/calendar/*", "/api/live.json", "/api/rooms.json"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
