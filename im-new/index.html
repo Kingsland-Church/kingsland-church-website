@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="../assets/css/global.css?v=5">
 <link rel="stylesheet" href="../assets/css/components.css?v=3">
 <link rel="stylesheet" href="/assets/css/heritage.css?v=2">
-<link rel="stylesheet" href="/assets/css/directions.css?v=1">
+<link rel="stylesheet" href="/assets/css/directions.css?v=2">
 <script>try { document.documentElement.classList.add('js-anim') } catch(e) {}</script>
 
 <!-- SEO: canonical, sharing and structured data -->
@@ -360,6 +360,16 @@
           <p class="dir-status" id="dir-status" role="status"></p>
           <p>Your route is on the map. If you can't see one, check the postcode. For step-by-step directions, open it in your maps app:</p>
           <p id="dir-transit-note" hidden>The map shows journeys leaving about now. For a Sunday, open Google or Apple Maps and set the day and time, because fewer buses run.</p>
+          <div id="dir-written" class="dir-written" hidden>
+            <h4>Written directions</h4>
+            <label for="dir-when">Arrive in time for</label>
+            <select id="dir-when">
+              <option value="">No service, I am leaving now</option>
+            </select>
+            <p id="dir-journeys-msg" role="status"></p>
+            <div id="dir-journeys"></div>
+            <p class="dir-credit" id="dir-credit" hidden>Directions from <span class="gmaps" translate="no">Google Maps</span>. <a href="https://maps.google.com/help/terms_maps/" target="_blank" rel="noopener">Terms</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a></p>
+          </div>
           <div class="dir-open">
             <a class="btn btn-primary" id="dir-google" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kingsland+Church,+86+London+Road,+Colchester+CO3+9DW" target="_blank" rel="noopener">Open in Google Maps</a>
             <a class="btn btn-outline" id="dir-apple" href="https://maps.apple.com/?daddr=86+London+Road,+Colchester+CO3+9DW,+UK" target="_blank" rel="noopener">Open in Apple Maps</a>
@@ -423,6 +433,6 @@
 </footer>
 
 <script src="../assets/js/main.js?v=2" defer></script>
-<script type="module" src="/assets/js/directions.js?v=1"></script>
+<script type="module" src="/assets/js/directions.js?v=2"></script>
 </body>
 </html>
