@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Welcome to Kingsland: a guide for your first visit</title>
+<meta name="description" content="Service times, directions, children's groups, check-in, safeguarding, ChurchSuite, Spond and who to speak to at Kingsland Church, Colchester.">
+<meta name="author" content="Kingsland Church, Colchester">
+<!--
+  This page is the source of /im-new/kingsland-newcomers-guide.pdf.
+  After changing anything here, run:  node tools/newcomers-guide/build.cjs
+  Details likely to change are marked UPDATE.
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora:wght@500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=block">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<section class="page cover">
+  <img class="logo" src="../../assets/img/kingsland-logo.png" alt="Kingsland Church">
+  <h1>Welcome to Kingsland</h1>
+  <p class="hand">We're so glad you're coming</p>
+  <img class="art" src="img/building.jpg" alt="Watercolour of the Kingsland Church building on London Road">
+  <p class="lead">A guide for your first visit: when we meet, how to find us, what's here for your family, and who to talk to.</p>
+  <p class="foot">86 London Road, Colchester CO3 9DW</p>
+</section>
+
+<section class="page">
+  <h2>The short version</h2>
+  <p>Come as you are, to whichever service suits you. You don't need to book, dress up or know anything about church.</p>
+  <h3>When we meet</h3>
+  <!-- UPDATE: service times (also in assets/js/church-calendar.js) -->
+  <table class="times">
+    <tr><th scope="row">Sunday<br><b>9:15am</b></th><td>A quieter, family-friendly start to the day. Children's groups run.</td></tr>
+    <tr><th scope="row">Sunday<br><b>11am</b></th><td>Our largest service, and a great one for meeting people over coffee. Children's groups run.</td></tr>
+    <tr><th scope="row">Sunday<br><b>6:30pm</b></th><td>A smaller, more relaxed evening gathering in The Café.</td></tr>
+    <tr><th scope="row">Wednesday<br><b>1pm</b></th><td>Wednesday@1, a warm and unhurried midweek service.</td></tr>
+  </table>
+  <p class="note">Times can change around Christmas, Easter and the summer holidays. Check the website or call us before you travel.</p>
+  <h3>How to reach us</h3>
+  <p><a href="tel:+441206508948">01206 508948</a><br><a href="mailto:office@kingslandchurch.com">office@kingslandchurch.com</a><br><a href="https://www.kingsland.org.uk/">www.kingsland.org.uk</a></p>
+  <p>The church office is open Monday to Friday, 9am to 5pm.</p>
+</section>
+
+<section class="page">
+  <h2>Your first service</h2>
+  <img class="photo" src="img/worship.jpg" alt="People singing together during a service at Kingsland">
+  <p>Our welcome team will be at the door. Tell them it's your first time and they'll show you where to go. The building is open from 8:30am on Sundays.</p>
+  <p>We sing together, there's a talk from the Bible, and there's time to chat over coffee afterwards. It all takes about 75 to 90 minutes.</p>
+  <dl class="qa">
+    <dt>What should I wear?</dt><dd>Whatever you like. You'll see suits, and you'll see jeans.</dd>
+    <dt>Will I be put on the spot?</dt><dd>Never. Join in as much or as little as you want.</dd>
+    <dt>Is it only for Christians?</dt><dd>Not at all. Come curious, and bring your questions.</dd>
+    <dt>Do I have to give money?</dt><dd>No. Collection bags are passed round on Sundays, and it's fine to let them go by.</dd>
+  </dl>
+</section>
+
+<section class="page">
+  <h2>Finding us</h2>
+  <p class="address">Kingsland Church<br>86 London Road, Colchester CO3 9DW</p>
+  <p>We're on the west side of Colchester, where London Road meets Straight Road, near Lexden and Stanway.</p>
+  <dl class="travel">
+    <!-- UPDATE: parking, buses and access -->
+    <dt>By car</dt><dd>There's a car park on site, free on Saturdays and Sundays.</dd>
+    <dt>By bus</dt><dd>Buses 52, 71, X71, 82 and X20 stop on London Road by the church. Check the Sunday timetable before you set off.</dd>
+    <dt>By train</dt><dd>Colchester station is about 2½ miles away. Bus 320 runs from the station to London Road, Lexden.</dd>
+    <dt>Access</dt><dd>There's a ramp at the entrance and a hearing loop. If there's anything else that would help, call us before you come.</dd>
+  </dl>
+  <div class="qr"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Kingsland+Church,+86+London+Road,+Colchester+CO3+9DW"><img src="img/qr-directions.svg" alt="QR code for directions to Kingsland Church"></a><p><b>Get directions</b><br>Scan the code, or <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Kingsland+Church,+86+London+Road,+Colchester+CO3+9DW">tap here</a> on your phone, to open the route in Google Maps.</p></div>
+</section>
+
+<section class="page">
+  <h2>Children on Sunday mornings</h2>
+  <p>At 9:15am and 11am, children start in church with everyone else, then go out to their own groups.</p>
+  <!-- UPDATE: groups. Keep in step with /church/children-and-youth/ -->
+  <div class="groups">
+    <div class="g g1"><h3>Crèche</h3><p class="age">0 to pre-school</p><p><b>The crèche isn't supervised, so please stay with your child.</b> There are safe toys to play with and a live stream of the service, so you won't miss it.</p></div>
+    <div class="g g2"><h3>Bubbles &amp; Splash</h3><p class="age">Reception to Year 3</p><p>Bible stories, songs, prayer and games, and sometimes craft.</p></div>
+    <div class="g g3"><h3>Adventurers</h3><p class="age">Years 4 to 6</p><p>Learning from the Bible, praying, playing games and spending time with friends.</p></div>
+    <div class="g g4"><h3>Sunday Remix</h3><p class="age">School years 7 to 11</p><p>One mixed group for secondary school ages, with discussion, games and Bible study.</p></div>
+    <div class="g g5"><h3>Years 12 and 13</h3><p class="age">We're working on it</p><p>There's no Sunday group for this age at the moment. We're putting leaders in place for one.</p></div>
+  </div>
+  <p>On the last Sunday of the month, Bubbles &amp; Splash and Adventurers join together for Mega Kids.</p>
+</section>
+
+<section class="page">
+  <h2>Checking your children in</h2>
+  <p>When you arrive, please check your children in with our team before the service. We use ChurchSuite check-in to register each child into the right group for their age.</p>
+  <p>You'll get three stickers:</p>
+  <ol class="stickers">
+    <li><span class="st s1" aria-hidden="true"><i></i></span><div><b>One for your child</b><br>They wear it while they're with us.</div></li>
+    <li><span class="st s2" aria-hidden="true"><i></i></span><div><b>One for you</b><br>Keep it with you.</div></li>
+    <li><span class="st s3" aria-hidden="true"><i></i></span><div><b>One for the group leader</b><br>So they know who's in their group.</div></li>
+  </ol>
+  <p>The stickers keep everyone safe, because we know exactly who's in the building at any moment.</p>
+  <div class="tip"><h3>On your first visit</h3><p>Leave a few extra minutes for check-in. Tell the team about any allergies, medical needs or extra support your child needs, so their leaders know.</p></div>
+</section>
+
+<section class="page">
+  <h2>More for families in the week</h2>
+  <img class="photo youth" src="img/youth.jpg" alt="Young people playing a water game at a Kingsland event">
+  <table class="week">
+    <tr><th scope="row">Little Stars</th><td><b>Mondays, 10am, term time</b><br>For babies and their grown-ups.</td></tr>
+    <tr><th scope="row">Remix</th><td><b>Tuesdays, 6:30pm</b><br>School years 7 to 13. Pudding, worship, games, teaching and small groups. The first Tuesday of the month is a social night with dinner.</td></tr>
+    <tr><th scope="row">Livewires</th><td><b>Fridays, 6:30 to 7:30pm</b><br>Years 4 to 6. Games and crafts for £1 a time. Friends come free on their first night.</td></tr>
+    <tr><th scope="row">Children's Choir</th><td><b>Saturday mornings</b><br>For primary ages.</td></tr>
+    <tr><th scope="row">Messy Church</th><td><b>Once a month</b><br>Crafts, singing and a story for families with pre-school and primary children. See the events page for dates.</td></tr>
+  </table>
+  <p>In the summer there's a Holiday Club for primary ages, and our young people go to the Satellites festival together.</p>
+</section>
+
+<section class="page">
+  <h2>Keeping everyone safe</h2>
+  <!-- UPDATE: replace or extend with key points from the safeguarding policy -->
+  <p>Everyone who works with children and vulnerable adults at Kingsland is DBS checked and trained in safeguarding. Children are checked in, so we know who is here and who is looking after them.</p>
+  <h3>If you're worried about a child or an adult</h3>
+  <p>Please tell us, even if you're not sure. Speak to any of these three people:</p>
+  <table class="people">
+    <tr><th scope="row">Kingsley Osei-Tutu</th><td>Safeguarding Lead</td></tr>
+    <tr><th scope="row">Joanna Barrow</th><td>Deputy</td></tr>
+    <tr><th scope="row">Taneisha Idowu</th><td>Deputy</td></tr>
+  </table>
+  <p>If you can't find them, ask anyone on the welcome team, or contact the office and ask for the safeguarding team: <a href="tel:+441206508948">01206 508948</a> or <a href="mailto:office@kingslandchurch.com?subject=Safeguarding%20concern">office@kingslandchurch.com</a>.</p>
+  <div class="tip urgent"><h3>If someone is in immediate danger, call 999</h3><p>Do that first, then tell us.</p></div>
+  <p>You can find our policies at <a href="https://www.kingsland.org.uk/policies/">www.kingsland.org.uk/policies</a>, or ask the office for a copy.</p>
+</section>
+
+<section class="page">
+  <h2>Emails and ChurchSuite</h2>
+  <p>ChurchSuite is the system we use to run church life. It holds your contact details, and it's how we send our emails and check children in.</p>
+  <h3>Get our weekly emails</h3>
+  <p>We send two emails a week: <b>Hiya</b> on Tuesdays, and <b>It's Sunday</b> every Sunday with upcoming dates. To receive them you need to be signed up on ChurchSuite. Sign up at <a href="https://www.kingsland.org.uk/stay-in-touch/">www.kingsland.org.uk/stay-in-touch</a>, or <a href="mailto:office@kingslandchurch.com?subject=Please%20sign%20me%20up%20for%20church%20emails&amp;body=Hello%2C%0A%0APlease%20sign%20me%20up%20for%20the%20weekly%20emails.%0AMy%20name%3A%20">email office@kingslandchurch.com</a> with your name. You can unsubscribe at any time.</p>
+  <h3>Get your own login</h3>
+  <p>This is separate from the emails. With a login you can keep your family's details up to date and choose how we contact you.</p>
+  <ol class="steps">
+    <li><b>Ask for an invitation.</b> <a href="mailto:office@kingslandchurch.com?subject=ChurchSuite%20login%20request&amp;body=Hello%2C%0A%0APlease%20could%20I%20have%20a%20ChurchSuite%20login%3F%0AMy%20name%3A%20%0AMy%20email%20address%3A%20">Email the office</a> with your name and the email address you want to use. Accounts are by invitation only.</li>
+    <li><b>Open the email from ChurchSuite.</b> Follow your personal link and choose a password of at least 14 characters.</li>
+    <li><b>Log in</b> at <a href="https://kingsland.churchsuite.com/my">kingsland.churchsuite.com/my</a>.</li>
+    <li><b>Get the app if you'd like it.</b> Search for ChurchSuite in the App Store or Google Play. Choose <b>My ChurchSuite</b>, find Kingsland, and use the same email and password.</li>
+  </ol>
+</section>
+
+<section class="page">
+  <h2>Messages on Spond</h2>
+  <p>Spond is the free app we use to keep in touch with families, young people and volunteers. It shows you what's coming up, and you can say whether you're coming.</p>
+  <ol class="steps">
+    <li><b>Ask us for the group code.</b> Our groups are private. <a href="mailto:office@kingslandchurch.com?subject=Spond%20group%20code%20request&amp;body=Hello%2C%0A%0APlease%20could%20I%20have%20the%20Spond%20code%20for%3A%20(which%20group)%0AMy%20name%3A%20">Email office@kingslandchurch.com</a> or speak to one of the team, and say which group it's for.</li>
+    <li><b>Get the app</b> for <a href="https://apps.apple.com/gb/app/spond/id755596884">iPhone</a> or <a href="https://play.google.com/store/apps/details?id=com.spond.spond">Android</a>. Codes don't work on the Spond website.</li>
+    <li><b>Make your profile.</b> Tap <b>Get started</b>, then <b>Join an existing group</b>. Parents, use your own name and date of birth here, not your child's.</li>
+    <li><b>Enter the code</b> in the <b>Groups</b> tab.</li>
+    <li><b>Say who's joining.</b> Choose <b>I am a parent</b> to add your child, or <b>I am a member</b> if it's for you.</li>
+    <li><b>Wait for a yes.</b> A leader approves each request, and Spond tells you when you're in.</li>
+  </ol>
+  <div class="tip"><h3>Which one do I need?</h3><p><b>ChurchSuite</b> is for everyone: weekly emails, your details and children's check-in. <b>Spond</b> is for messages from a particular group, such as your child's group or a team you serve on.</p></div>
+</section>
+
+<section class="page">
+  <h2>Who to speak to</h2>
+  <p>On a Sunday, start with the welcome team. They'll find the right person for you. In the week, call or email the office and ask for:</p>
+  <!-- UPDATE: names and roles. Keep in step with /church/leadership/ -->
+  <table class="people wide">
+    <tr><th scope="row">Ian Davies</th><td><b>Pastor and senior leadership team lead</b><br>Pastoral care, discipleship groups and Wednesday@1</td></tr>
+    <tr><th scope="row">Arian Ali Ghanbari</th><td><b>Generations and Community Pastor</b><br>Children, youth and families</td></tr>
+    <tr><th scope="row">Kingsley Osei-Tutu</th><td><b>Senior leadership team</b><br>Safeguarding, health and wellbeing</td></tr>
+    <tr><th scope="row">Michelle Pratt</th><td><b>Senior leadership team</b><br>Prayer, community, discipleship and outreach</td></tr>
+    <tr><th scope="row">Dory Veres</th><td><b>Centre Manager</b><br>The building, room hire and the café</td></tr>
+  </table>
+  <div class="tip"><h3>If you need urgent pastoral support</h3><p>Call <a href="tel:+441206508948">01206 508948</a>. When the office is closed, the message will tell you who to contact.</p></div>
+  <p>Would you like someone to listen or pray with you? Our café chaplains are in The Café from Monday to Thursday, 9:30am to midday. Just come along.</p>
+</section>
+
+<section class="page last">
+  <h2>When you're ready for more</h2>
+  <img class="photo short cafe" src="img/cafe.jpg" alt="Two people talking at a table in the Kingsland café">
+  <dl class="qa next">
+    <dt>Stay for coffee</dt><dd>The Café is open on Sundays after the 11am service until about 1pm, and from Monday to Saturday too.</dd>
+    <dt>Try Alpha</dt><dd>Relaxed conversations about life's big questions, over a free meal. <a href="https://www.kingsland.org.uk/church/alpha/">Ask about the next one</a>.</dd>
+    <dt>Join a discipleship group</dt><dd>Small groups meet in homes across Colchester. <a href="https://kingsland.churchsuite.com/-/forms/svcbhxkk">Fill in the form</a> and we'll help you find one.</dd>
+    <dt>Lend a hand</dt><dd>From coffee to sound to children's groups, <a href="https://www.kingsland.org.uk/get-involved/">there's a place for you</a>.</dd>
+  </dl>
+  <div class="qr"><a href="https://www.kingsland.org.uk/"><img src="img/qr-website.svg" alt="QR code for the Kingsland Church website"></a><p><b>www.kingsland.org.uk</b><br>86 London Road, Colchester CO3 9DW<br>01206 508948<br>office@kingslandchurch.com</p></div>
+  <!-- UPDATE: month shown on the guide -->
+  <p class="small">Kingsland Christian Fellowship, registered charity 1127055. Details correct in December 2026.</p>
+</section>
+</body>
+</html>

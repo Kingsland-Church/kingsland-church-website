@@ -10,6 +10,7 @@ node_modules
 wrangler.jsonc
 worker
 tests
+tools
 netlify.toml
 netlify
 worker
