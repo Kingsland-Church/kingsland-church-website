@@ -156,3 +156,31 @@
   .ky-steps li { padding-left: 70px; }
   .ky-tile.remix > svg { display: none; }
 }
+
+/* ---- A group that isn't running yet: outline only ---- */
+.ky-tile.planned { background: #fff; border: 4px dashed var(--ky-violet); padding-top: clamp(24px, 3vw, 38px); }
+
+/* ---- Check-in and the three stickers ---- */
+.ky-checkin {
+  margin-top: clamp(14px, 1.8vw, 22px);
+  background: var(--ky-yellow);
+  border-radius: 26px;
+  padding: clamp(28px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+.ky-stickers { list-style: none; display: grid; gap: var(--space-4); }
+.ky-stickers li {
+  background: #fff;
+  border-top: 16px solid var(--c);
+  border-radius: 14px;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  transform: rotate(-2deg);
+}
+.ky-stickers li:nth-child(1) { --c: var(--ky-pink); }
+.ky-stickers li:nth-child(2) { --c: var(--ky-blue); transform: rotate(1.5deg); }
+.ky-stickers li:nth-child(3) { --c: var(--ky-green); }
+.ky-stickers strong { display: block; font: 400 1.5rem/1.15 var(--ky-fat); }
+@media (max-width: 800px) { .ky-checkin { grid-template-columns: minmax(0, 1fr); } }
