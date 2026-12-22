@@ -1,15 +1,19 @@
 // Turns the Hallmaster booking calendar into free/busy figures for the website.
 // Visitors only ever receive the summary built here, never the calendar itself.
-// Booking titles and descriptions are not read at all.
+// From each booking we read its times and which of the rooms below it uses.
 
-const VENUE_FEED = 'https://v2.hallmaster.co.uk/api/ical/GetICalStream?HallId=14999&splitseries=true';
+// Provisional bookings are deliberately included, so a room that is on hold
+// is not shown as free (adding "onlyconfirmed=true" would hide them).
+const FEED = 'https://v2.hallmaster.co.uk/api/ical/GetICalStream?HallId=14999&splitseries=true&listrooms=true';
 
-// The venue feed does not say which room a booking is in. To switch on
-// "% free" and "next free" for a room, add its own Hallmaster iCal link here.
-// Keys match data-room on /room-hire/, e.g. 'daniel': 'https://v2.hallmaster.co.uk/api/ical/...'
-const ROOM_FEEDS = {};
-
-const TOTAL_ROOMS = 14;
+// Room name in Hallmaster -> data-room on /room-hire/. Anything else is ignored.
+const ROOMS = {
+  'Daniel': 'daniel', 'Joshua & Genesis': 'joshua-genesis', 'John': 'john', 'Samuel': 'samuel',
+  'Esther': 'esther', 'Joel': 'joel', 'Peter': 'peter', 'Ruth': 'ruth', 'Mary': 'mary', 'Amos': 'amos',
+  'Hosea': 'hosea', 'Lydia': 'lydia', 'Tabitha': 'tabitha', 'Martha': 'martha',
+};
+const ROOM_IDS = Object.values(ROOMS);
+const TOTAL_ROOMS = ROOM_IDS.length;
 const CACHE_SECONDS = 300;
 
 // Published building hours, in minutes after midnight (index 0 = Sunday).
@@ -40,9 +44,16 @@ export function parseFeed(text) {
     if (!start || !end || event.includes('\nSTATUS:CANCELLED')) continue;
     const s = toMinutes(start[1]);
     const e = toMinutes(end[1]);
-    if (e > s) bookings.push([s, e]);
+    if (e > s) bookings.push([s, e, roomIds(event)]);
   }
   return bookings.sort((a, b) => a[0] - b[0]);
+}
+
+// Hallmaster puts the rooms on the last line of the description: "Daniel\\, Ruth".
+function roomIds(event) {
+  const line = /\nDESCRIPTION[^:\r\n]*:(.*)/.exec(event.replace(/\r?\n[ \t]/g, ''));
+  if (!line) return [];
+  return line[1].split('\\n').pop().split('\\,').map((name) => ROOMS[name.trim()]).filter(Boolean);
 }
 
 function toMinutes(t) {
@@ -103,7 +114,14 @@ function freeRooms(venue, windows, now) {
   if (!next || next[0] - now > 3 * DAY) return null;
   const isNow = next[0] === now;
   const at = isNow ? now : dayStart(next[0]) + 600; // otherwise 10am on the next open day
-  const inUse = venue.filter(([s, e]) => s <= at && e > at).length;
+  const busy = new Set();
+  let unnamed = 0; // a booking with no room we know still takes one up
+  for (const [s, e, ids] of venue) {
+    if (s > at || e <= at) continue;
+    if (!ids.length) unnamed++;
+    ids.forEach((id) => busy.add(id));
+  }
+  const inUse = busy.size + unnamed;
   if (inUse >= TOTAL_ROOMS) return null;
   return { free: TOTAL_ROOMS - inUse, total: TOTAL_ROOMS, when: isNow ? 'right now' : `${dayName(at, now)} at ${clock(at)}` };
 }
@@ -122,7 +140,7 @@ function quietTimes(venue, now) {
       if (wd === 6 && part === 'evening') continue; // closed
       const [from, to] = PARTS[part];
       let used = 0;
-      for (const d of days) for (const [s, e] of soon) used += overlap(s, e, d + from, d + to);
+      for (const d of days) for (const [s, e, ids] of soon) used += overlap(s, e, d + from, d + to) * (ids.length || 1);
       slots.push({ day: DAYS[wd], part, load: used / (days.length * (to - from)) });
     }
   }
@@ -172,13 +190,15 @@ function nextGap(bookings, windows, now) {
   return null;
 }
 
-export function summarise(venue, rooms, now) {
+export function summarise(venue, now) {
   const windows = openWindows(venue, now, 14);
+  // If Hallmaster ever stops naming rooms, say nothing rather than call them all free.
+  const listed = venue.length > 0 && venue.every((b) => b[2].length);
   return {
     freeRooms: freeRooms(venue, windows, now),
     bookingsNext7Days: venue.filter(([s]) => s >= now && s < now + 7 * DAY).length,
     quietTimes: quietTimes(venue, now),
-    rooms: Object.fromEntries(Object.entries(rooms).map(([id, b]) => [id, roomSummary(b, windows, now)])),
+    rooms: listed ? Object.fromEntries(ROOM_IDS.map((id) => [id, roomSummary(venue.filter((b) => b[2].includes(id)), windows, now)])) : {},
   };
 }
 
@@ -201,14 +221,8 @@ export async function handleRooms(request, env, ctx) {
   if (hit) return hit;
 
   try {
-    const ids = Object.keys(ROOM_FEEDS);
-    const [venue, ...feeds] = await Promise.all([
-      load(VENUE_FEED),
-      ...ids.map((id) => load(ROOM_FEEDS[id]).catch(() => null)),
-    ]);
-    const rooms = {};
-    ids.forEach((id, i) => { if (feeds[i]) rooms[id] = feeds[i]; });
-    const res = Response.json(summarise(venue, rooms, londonMinutes(new Date())), {
+    const venue = await load(FEED);
+    const res = Response.json(summarise(venue, londonMinutes(new Date())), {
       headers: { 'Cache-Control': `public, max-age=${CACHE_SECONDS}`, 'X-Content-Type-Options': 'nosniff' },
     });
     ctx.waitUntil(cache.put(key, res.clone()));

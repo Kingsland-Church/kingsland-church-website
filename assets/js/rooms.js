@@ -19,7 +19,8 @@
   function showHome(d) {
     if (d.freeRooms) {
       var line = el('p', 'rl-free');
-      line.appendChild(el('strong', '', 'At least ' + d.freeRooms.free + ' of our ' + d.freeRooms.total + ' rooms'));
+      line.appendChild(el('strong', '', d.freeRooms.free === d.freeRooms.total ? 'All ' + d.freeRooms.total + ' of our rooms' :
+        d.freeRooms.free + ' of our ' + d.freeRooms.total + ' rooms'));
       line.appendChild(document.createTextNode(' are free ' + d.freeRooms.when));
       home.appendChild(line);
     }
@@ -52,7 +53,9 @@
   function showCard(card, r) {
     var box = el('div', 'rc-live');
     if (r.nextFree) box.appendChild(el('p', 'rc-next', r.nextFree === 'now' ? 'Free now' : 'Next free: ' + r.nextFree));
-    if (r.freePercent) {
+    if (r.freePercent === 100) {
+      box.appendChild(el('p', 'rc-pct', 'Free all week'));
+    } else if (r.freePercent) {
       var bar = el('span', 'rc-bar');
       bar.setAttribute('aria-hidden', 'true');
       bar.appendChild(el('span')).style.width = r.freePercent + '%';
