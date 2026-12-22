@@ -1,0 +1,15 @@
+// Cloudflare Worker entry. The site itself is static files; only the paths
+// listed in "run_worker_first" (wrangler.jsonc) come through here.
+import { calendarFile } from './church-calendar-ics.js';
+
+const ROUTES = [
+  ['/calendar/', calendarFile]
+];
+
+export default {
+  async fetch(request, env, ctx) {
+    const { pathname } = new URL(request.url);
+    const route = ROUTES.find(([prefix]) => pathname.startsWith(prefix));
+    return (route && await route[1](request, env, ctx)) || env.ASSETS.fetch(request);
+  }
+};
