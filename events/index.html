@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../assets/css/global.css?v=5">
 <link rel="stylesheet" href="../assets/css/components.css?v=3">
 <link rel="stylesheet" href="/assets/css/heritage.css?v=2">
+<link rel="stylesheet" href="/assets/css/events.css?v=1">
 <script>try { document.documentElement.classList.add('js-anim') } catch(e) {}</script>
 
 <!-- SEO: canonical, sharing and structured data -->
@@ -181,6 +182,11 @@
     <p class="label reveal">COMING UP</p>
     <h2 class="reveal">What's on at Kingsland.</h2>
 
+    <div class="subscribe-row reveal">
+      <div data-subscribe></div>
+      <p>Put every church event in your own calendar. New events and changes appear there automatically.</p>
+    </div>
+
     <div id="ev-filters" style="display:flex;flex-wrap:wrap;gap:8px;margin:var(--space-8) 0 var(--space-6);"></div>
 
     <div id="ev-grid" class="ev" style="margin-top:0;">
@@ -198,148 +204,6 @@
   </div>
 </section>
 
-<style>
-.ecard-skeleton {
-  background: linear-gradient(90deg, var(--color-surface) 25%, rgba(0,0,0,0.04) 50%, var(--color-surface) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.4s infinite;
-  min-height: 160px;
-  pointer-events: none;
-}
-@keyframes shimmer { to { background-position: -200% 0; } }
-.ev-cat-pill {
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  border: 2px solid transparent;
-  cursor: pointer;
-  transition: all 0.15s;
-  background: var(--color-surface);
-  color: var(--color-text);
-}
-.ev-cat-pill.active {
-  background: var(--color-dark);
-  color: #fff;
-  border-color: var(--color-dark);
-}
-.ecard-location {
-  font-size: 12px;
-  color: var(--color-muted);
-  margin-top: 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.ecard-signup {
-  display: inline-block;
-  margin-top: var(--space-3);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--color-blue);
-  letter-spacing: 0.04em;
-}
-</style>
-
-<script>
-(function () {
-  var FEED = 'https://kingsland.churchsuite.com/-/calendar/648c4023-d07d-429d-abae-b704b657a686/json';
-  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-
-  var $grid    = document.getElementById('ev-grid');
-  var $filters = document.getElementById('ev-filters');
-  var $empty   = document.getElementById('ev-empty');
-
-  var allEvents = [];
-  var categories = {};
-  var activeCategory = 'all';
-
-  fetch(FEED)
-    .then(function (r) { return r.json(); })
-    .then(function (data) {
-      (data.categories || []).forEach(function (c) { categories[c.id] = c; });
-
-      var now = Date.now();
-      allEvents = (data.events || [])
-        .filter(function (e) { return new Date(e.starts_at).getTime() >= now; })
-        .sort(function (a, b) { return new Date(a.starts_at) - new Date(b.starts_at); });
-
-      buildFilters();
-      renderEvents();
-    })
-    .catch(function () {
-      $grid.innerHTML = '<p style="color:var(--color-muted);grid-column:1/-1;padding:var(--space-8) 0;">Unable to load events right now. <a href="https://kingsland.churchsuite.com/events/" style="color:var(--color-blue);" target="_blank" rel="noopener">View on ChurchSuite →</a></p>';
-    });
-
-  function buildFilters() {
-    var usedCats = {};
-    allEvents.forEach(function (e) {
-      if (e.category_id && categories[e.category_id]) usedCats[e.category_id] = categories[e.category_id];
-    });
-
-    var allPill = document.createElement('button');
-    allPill.className = 'ev-cat-pill active';
-    allPill.textContent = 'All events';
-    allPill.onclick = function () { setFilter('all', allPill); };
-    $filters.appendChild(allPill);
-
-    Object.values(usedCats).forEach(function (cat) {
-      var pill = document.createElement('button');
-      pill.className = 'ev-cat-pill';
-      pill.textContent = cat.name;
-      pill.style.borderColor = cat.color;
-      pill.onclick = function () { setFilter(cat.id, pill); };
-      $filters.appendChild(pill);
-    });
-  }
-
-  function setFilter(catId, el) {
-    activeCategory = catId;
-    $filters.querySelectorAll('.ev-cat-pill').forEach(function (p) { p.classList.remove('active'); });
-    el.classList.add('active');
-    renderEvents();
-  }
-
-  function renderEvents() {
-    var filtered = activeCategory === 'all'
-      ? allEvents
-      : allEvents.filter(function (e) { return e.category_id == activeCategory; });
-
-    $grid.innerHTML = '';
-
-    if (!filtered.length) {
-      $empty.style.display = 'block';
-      return;
-    }
-    $empty.style.display = 'none';
-
-    filtered.forEach(function (e, i) {
-      var d = new Date(e.starts_at);
-      var cat = e.category_id && categories[e.category_id];
-      var loc = e.location && (e.location.name || e.location.address);
-      var card = document.createElement('a');
-      card.className = 'ecard';
-      card.href = e.url || '#';
-      card.target = '_blank';
-      card.rel = 'noopener';
-
-      var catBadge = cat
-        ? '<span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:0.06em;color:var(--color-ink);margin-bottom:6px;text-transform:uppercase;"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:' + cat.color + ';"></span>' + cat.name + '</span><br>'
-        : '';
-
-      card.innerHTML =
-        '<span class="date"><span class="d">' + d.getDate() + '</span><span class="mo">' + MONTHS[d.getMonth()] + '</span></span>' +
-        catBadge +
-        '<h3>' + e.name + '</h3>' +
-        (loc ? '<p class="ecard-location">📍 ' + loc + '</p>' : '') +
-        (e.signup_enabled ? '<span class="ecard-signup">Sign up →</span>' : '');
-
-      $grid.appendChild(card);
-    });
-  }
-})();
-</script>
-
 <!-- Regular rhythms -->
 <section class="band alt">
   <div class="wrap">
@@ -348,13 +212,24 @@
     <div class="grid-3" style="margin-top:var(--space-10);">
       <div class="card reveal">
         <h3>Sunday services</h3>
-        <p>9:15am, 11:00am, and 6:30pm every Sunday — plus Wednesday@1 at 1pm midweek.</p>
+        <p>9:15am, 11am and 6:30pm every Sunday. Choose a service to add it to your calendar.</p>
+        <div class="cal-row" data-weekly="sunday-0915 sunday-1100 sunday-1830"></div>
       </div>
       <div class="card reveal d1">
+        <h3>Wednesday@1</h3>
+        <p>Our midweek service, every Wednesday at 1pm.</p>
+        <div class="cal-row" data-weekly="wednesday-at-1"></div>
+      </div>
+      <div class="card reveal d2">
+        <h3>Remix</h3>
+        <p>Every Tuesday at 6:30pm for school years 7 to 13. <a class="link" href="/church/children-and-youth/#remix">About Remix</a></p>
+        <div class="cal-row" data-weekly="remix"></div>
+      </div>
+      <div class="card reveal">
         <h3>The Café</h3>
         <p>Open through the week for coffee, community, and a warm welcome. See the Community Centre for hours.</p>
       </div>
-      <div class="card reveal d2">
+      <div class="card reveal d1">
         <h3>Kids groups</h3>
         <p>Running alongside both Sunday morning services — crèche through to teens.</p>
       </div>
@@ -400,5 +275,6 @@
 </footer>
 
 <script src="../assets/js/main.js?v=2" defer></script>
+<script type="module" src="/assets/js/events.js?v=1"></script>
 </body>
 </html>

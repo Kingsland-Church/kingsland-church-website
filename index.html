@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="assets/css/global.css?v=5">
 <link rel="stylesheet" href="assets/css/components.css?v=3">
 <link rel="stylesheet" href="/assets/css/heritage.css?v=2">
+<link rel="stylesheet" href="/assets/css/events.css?v=1">
 
 <script>try { document.documentElement.classList.add('js-anim') } catch(e) {}</script>
 
@@ -238,6 +239,37 @@
 
 
 <!-- ============================================================
+     NEXT SUNDAY + TODAY — filled in by assets/js/events.js
+     Times and holiday changes: assets/js/church-calendar.js
+     ============================================================ -->
+<section class="now" id="now" aria-label="Next Sunday service and what's on today">
+  <div class="wrap now-grid">
+    <div class="now-panel now-sunday">
+      <span class="eyebrow">Next Sunday service</span>
+      <h2 id="now-when">Sundays at 9:15am, 11am and 6:30pm</h2>
+      <div class="now-clock" id="now-clock" role="timer" aria-label="Time until the next Sunday service" hidden>
+        <div><b id="now-days">0</b><span>days</span></div>
+        <div><b id="now-hours">0</b><span>hours</span></div>
+        <div><b id="now-minutes">0</b><span>minutes</span></div>
+      </div>
+      <p class="now-live" id="now-live" hidden>Come and join us at 86 London Road. You're welcome at any point.</p>
+      <div id="now-add"></div>
+      <p class="now-notice" id="now-notice" hidden></p>
+    </div>
+    <div class="now-panel">
+      <span class="eyebrow">On today</span>
+      <h2 id="today-date">What's on today</h2>
+      <ul class="today-list" id="today-list"></ul>
+      <p id="today-none" hidden>Nothing more in the church diary today.</p>
+      <p class="today-next" id="today-next"></p>
+      <p class="today-next" id="today-error" hidden>We can't load special events right now. <a href="https://kingsland.churchsuite.com/events/" target="_blank" rel="noopener">See them on ChurchSuite</a>.</p>
+      <noscript><p>See our <a href="/events/">events page</a> for what's on.</p></noscript>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
      FIRST STEPS — glass cards on white
      ============================================================ -->
 <section class="band">
@@ -422,23 +454,12 @@
       <a class="link reveal" href="/events/" style="font-weight:600;color:var(--color-blue);font-size:var(--text-sm);">Full calendar →</a>
     </div>
 
-    <div class="ev">
-      <a class="ecard reveal" href="/events/">
-        <span class="date"><span class="d">14</span><span class="mo">Jun</span></span>
-        <h3>Alpha taster</h3>
-        <p>Food, a short talk, and space to ask anything at all.</p>
-      </a>
-      <a class="ecard reveal d1" href="/events/">
-        <span class="date"><span class="d">18</span><span class="mo">Jun</span></span>
-        <h3>Café Church</h3>
-        <p>A relaxed service around tables, with seriously good coffee.</p>
-      </a>
-      <a class="ecard reveal d2" href="/events/">
-        <span class="date"><span class="d">22</span><span class="mo">Jun</span></span>
-        <h3>Family Sunday</h3>
-        <p>Every age, all together, for one big celebration.</p>
-      </a>
+    <div class="ev" id="home-events">
+      <div class="ecard ecard-skeleton"></div>
+      <div class="ecard ecard-skeleton"></div>
+      <div class="ecard ecard-skeleton"></div>
     </div>
+    <noscript><p>Our upcoming events are listed on <a href="https://kingsland.churchsuite.com/events/">ChurchSuite</a>.</p></noscript>
 
     <p class="cs-note reveal">
       <span class="cs-pill">ChurchSuite</span>&nbsp; Live events — always up to date.
@@ -500,5 +521,6 @@
 <script src="assets/js/hero-particles.js" defer></script>
 <script src="assets/js/main.js?v=2" defer></script>
 <script src="assets/js/social.js" defer></script>
+<script type="module" src="/assets/js/events.js?v=1"></script>
 </body>
 </html>
