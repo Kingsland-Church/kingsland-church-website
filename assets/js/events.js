@@ -153,7 +153,6 @@ function countdown() {
       $('now-' + k).nextElementSibling.textContent = v === 1 ? k.slice(0, -1) : k;
     });
   }
-  heroTimes(now, next);
   const slot = $('now-add');
   if (slot.dataset.id !== next.id) {
     slot.dataset.id = next.id;
@@ -163,19 +162,6 @@ function countdown() {
   const notice = noticeFor(now) || noticeFor(next.start);
   $('now-notice').hidden = !notice;
   $('now-notice').textContent = notice ? notice.text : '';
-}
-
-/* The card at the top: every service still to come on the next Sunday with one */
-function heroTimes(now, next) {
-  const day = londonDay(next.start);
-  const list = weeklyBetween(now, 60).filter(w => w.sunday && londonDay(w.start) === day && endOf(w) > now);
-  const today = day === londonDay(now);
-  $('hero-when').textContent = (today ? 'Today, ' : next.start - now < 7 * 864e5 ? 'This Sunday, ' : 'Sunday ') + fmt({ day: 'numeric', month: 'long' }).format(next.start);
-  const times = list.map(w => (w.start <= now ? 'On now' : clock(w.start)));
-  if ($('hero-times').textContent !== times.join('')) $('hero-times').replaceChildren(...times.map(text => el('li', { text })));
-  const notice = noticeFor(next.start);
-  $('hero-notice').hidden = !notice;
-  $('hero-notice').textContent = notice ? notice.text : '';
 }
 
 /* Live: a picture that turns into the YouTube player when pressed, so nothing

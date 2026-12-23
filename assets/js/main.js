@@ -64,50 +64,33 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!e.target.closest('.has-drop')) closeDrops();
   });
 
-  /* ---- Mobile menu ---- */
+  /* ---- Phone menu: opens over the whole screen ---- */
   var burger = document.getElementById('burger');
-  var mnav   = document.getElementById('mnav');
-  if (burger && mnav) {
+  var menu   = document.getElementById('mnav');
+  if (burger && menu && menu.showModal) {
     burger.addEventListener('click', function () {
-      var open = mnav.getAttribute('hidden') === null;
-      if (open) {
-        mnav.setAttribute('hidden', '');
-        burger.setAttribute('aria-expanded', 'false');
-      } else {
-        mnav.removeAttribute('hidden');
-        burger.setAttribute('aria-expanded', 'true');
-      }
+      menu.showModal();
+      menu.scrollTop = 0;
+      burger.setAttribute('aria-expanded', 'true');
     });
-    document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape' || mnav.hidden) return;
-      mnav.setAttribute('hidden', '');
-      burger.setAttribute('aria-expanded', 'false');
-      burger.focus();
+    document.getElementById('menu-close').addEventListener('click', function () { menu.close(); });
+    /* Also runs when Escape or the phone's back gesture closes it */
+    menu.addEventListener('close', function () { burger.setAttribute('aria-expanded', 'false'); });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) menu.close();
     });
-
-    /* Close mobile nav when viewport widens past the desktop breakpoint */
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 900) {
-        mnav.setAttribute('hidden', '');
-        burger.setAttribute('aria-expanded', 'false');
-      }
+    /* Close it when the screen becomes wide enough for the full menu */
+    window.matchMedia('(min-width: 1061px)').addEventListener('change', function (e) {
+      if (e.matches && menu.open) menu.close();
+    });
+    menu.querySelectorAll('.menu-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var sub = document.getElementById(btn.getAttribute('aria-controls'));
+        sub.hidden = !sub.hidden;
+        btn.setAttribute('aria-expanded', String(!sub.hidden));
+      });
     });
   }
-
-  /* ---- Mobile nav collapsible groups ---- */
-  document.querySelectorAll('.mnav-toggle').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var sub  = btn.nextElementSibling;
-      var open = sub.getAttribute('hidden') === null;
-      if (open) {
-        sub.setAttribute('hidden', '');
-        btn.setAttribute('aria-expanded', 'false');
-      } else {
-        sub.removeAttribute('hidden');
-        btn.setAttribute('aria-expanded', 'true');
-      }
-    });
-  });
 
   /* ---- Scroll reveals (Intersection Observer) ---- */
   var reveals = document.querySelectorAll('.reveal');

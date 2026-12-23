@@ -10,9 +10,9 @@
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
-<link rel="stylesheet" href="../assets/css/global.css?v=6">
+<link rel="stylesheet" href="../assets/css/global.css?v=7">
 <link rel="stylesheet" href="../assets/css/components.css?v=4">
-<link rel="stylesheet" href="/assets/css/heritage.css?v=3">
+<link rel="stylesheet" href="/assets/css/heritage.css?v=4">
 <link rel="stylesheet" href="/assets/css/events.css?v=4">
 <script>try { document.documentElement.classList.add('js-anim') } catch(e) {}</script>
 
@@ -64,106 +64,113 @@
     <header class="topbar">
       <a class="logo" href="/" aria-label="Kingsland Church — home"><img src="/assets/img/kingsland-logo.png" alt="Kingsland Church" width="90" height="60"></a>
       <nav class="main" aria-label="Primary navigation">
+        <a href="/events/" class="active" aria-current="page">What's on</a>
         <div class="has-drop">
           <a href="/church/" class="drop-trigger" aria-expanded="false">Church <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
           <div class="dropdown">
             <a href="/church/">
-              <span class="drop-icon" style="background:#EEF0FF;">✝</span>
+              <span class="drop-icon" style="background:#EEF0FF;" aria-hidden="true">✝</span>
               <span class="drop-label">Church overview<small>What we're about</small></span>
             </a>
-            <a href="/church/children-and-youth/">
-              <span class="drop-icon" style="background:#FFF6ED;">☺</span>
-              <span class="drop-label">Children &amp; youth<small>Groups for every age</small></span>
-            </a>
             <a href="/church/leadership/">
-              <span class="drop-icon" style="background:#EEF0FF;">👥</span>
+              <span class="drop-icon" style="background:#EEF0FF;" aria-hidden="true">👥</span>
               <span class="drop-label">Leadership &amp; Hubs<small>Our team and 9 hubs</small></span>
             </a>
             <a href="/church/our-story/">
-              <span class="drop-icon" style="background:#FFF6ED;">📖</span>
+              <span class="drop-icon" style="background:#FFF6ED;" aria-hidden="true">📖</span>
               <span class="drop-label">Our story<small>140 years in Colchester</small></span>
             </a>
             <a href="/church/alpha/">
-              <span class="drop-icon" style="background:#EEF0FF;">?</span>
+              <span class="drop-icon" style="background:#EEF0FF;" aria-hidden="true">?</span>
               <span class="drop-label">Alpha<small>Explore life's big questions</small></span>
             </a>
             <a href="/church/discipleship-groups/">
-              <span class="drop-icon" style="background:#EDFFF6;">♥</span>
+              <span class="drop-icon" style="background:#EDFFF6;" aria-hidden="true">♥</span>
               <span class="drop-label">Discipleship groups<small>Midweek small groups</small></span>
             </a>
-            <div class="drop-divider"></div>
             <a href="/church/services/">
-              <span class="drop-icon" style="background:#F5EDFF;">▶</span>
+              <span class="drop-icon" style="background:#F5EDFF;" aria-hidden="true">▶</span>
               <span class="drop-label">Watch &amp; Listen<small>Sermons &amp; live services</small></span>
+            </a>
+            <a href="/church/life-events/">
+              <span class="drop-icon" style="background:#FFF0FD;" aria-hidden="true">❀</span>
+              <span class="drop-label">Life events<small>Weddings, funerals, baptisms</small></span>
             </a>
           </div>
         </div>
+        <a href="/church/children-and-youth/">Children &amp; youth</a>
         <div class="has-drop">
           <a href="/community-centre/" class="drop-trigger" aria-expanded="false">Community Centre <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
           <div class="dropdown">
             <a href="/community-centre/">
-              <span class="drop-icon" style="background:#F5EDFF;">🏠</span>
+              <span class="drop-icon" style="background:#F5EDFF;" aria-hidden="true">🏠</span>
               <span class="drop-label">Community Centre<small>Everything we offer</small></span>
             </a>
             <a href="/community-centre/groups/">
-              <span class="drop-icon" style="background:#FFF0FD;">✦</span>
+              <span class="drop-icon" style="background:#FFF0FD;" aria-hidden="true">✦</span>
               <span class="drop-label">Community groups<small>Groups that meet at Kingsland</small></span>
             </a>
             <a href="/community-centre/cafe/">
-              <span class="drop-icon" style="background:#FFF6ED;">☕</span>
+              <span class="drop-icon" style="background:#FFF6ED;" aria-hidden="true">☕</span>
               <span class="drop-label">The Café<small>Open Mon – Sat</small></span>
             </a>
-            <div class="drop-divider"></div>
-            <a href="/room-hire/">
-              <span class="drop-icon" style="background:#FFF0FD;">📋</span>
-              <span class="drop-label">Room hire<small>Spaces for your community</small></span>
-            </a>
-            <a href="/helpful-services/">
-              <span class="drop-icon" style="background:#EDFFF6;">🤝</span>
-              <span class="drop-label">Helpful services<small>Support &amp; care</small></span>
+            <a href="https://v2.hallmaster.co.uk/Account/Login" rel="noopener">
+              <span class="drop-icon" style="background:#EDFFF6;" aria-hidden="true">📋</span>
+              <span class="drop-label">Manage bookings<small>Sign in if you hire a room</small></span>
             </a>
           </div>
         </div>
-        <a href="/room-hire/">Room Hire</a>
-        <a href="/helpful-services/">Helpful</a>
-        <a href="/events/" class="active">Events</a>
+        <a href="/room-hire/">Room hire</a>
+        <a href="/helpful-services/">Get help</a>
+        <a href="/contact/">Contact</a>
       </nav>
       <div class="right">
-        <a class="give" href="/giving/">Giving</a>
-        <a class="btn btn-outline" href="https://v2.hallmaster.co.uk/Account/Login" rel="noopener">Manage bookings</a>
+        <a class="give" href="/giving/">Give</a>
         <a class="btn btn-primary" href="/im-new/">Plan your visit</a>
         <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect y="4" width="22" height="2" rx="1" fill="currentColor"/><rect y="10" width="22" height="2" rx="1" fill="currentColor"/><rect y="16" width="22" height="2" rx="1" fill="currentColor"/></svg></button>
       </div>
     </header>
   </div>
-        <nav class="mobile-nav" id="mnav" aria-label="Mobile navigation" hidden>
-        <div class="mnav-group">
-          <button class="mnav-toggle" aria-expanded="false" aria-controls="mnav-church">Church <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-          <div class="mnav-sub" id="mnav-church" hidden>
-            <a href="/church/">Church overview</a>
-            <a href="/church/children-and-youth/">Children &amp; youth</a>
+        <dialog class="menu" id="mnav" aria-label="Menu">
+    <div class="menu-top">
+      <a class="logo" href="/" aria-label="Kingsland Church — home"><img src="/assets/img/kingsland-logo.png" alt="Kingsland Church" width="90" height="60"></a>
+      <button class="menu-close" type="button" id="menu-close">Close <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
+    </div>
+    <div class="menu-visit">
+      <p class="menu-times">Sundays 9:15am, 11am, 6:30pm</p>
+      <p>Wednesdays at 1pm</p>
+      <a class="btn btn-primary" href="/im-new/">Plan your visit</a>
+    </div>
+    <nav aria-label="Phone menu">
+      <a href="/events/" aria-current="page">What's on</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-church">Church <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+      <div class="menu-sub" id="menu-church" hidden>
+        <a href="/church/">Church overview</a>
         <a href="/church/leadership/">Leadership &amp; Hubs</a>
         <a href="/church/our-story/">Our story</a>
-            <a href="/church/alpha/">Alpha</a>
-            <a href="/church/discipleship-groups/">Discipleship groups</a>
-            <a href="/church/services/">Watch &amp; Listen</a>
-          </div>
-        </div>
-        <div class="mnav-group">
-          <button class="mnav-toggle" aria-expanded="false" aria-controls="mnav-centre">Community Centre <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-          <div class="mnav-sub" id="mnav-centre" hidden>
-            <a href="/community-centre/">Community Centre</a>
-            <a href="/community-centre/groups/">Community groups</a>
-            <a href="/community-centre/cafe/">The Café</a>
-            <a href="/room-hire/">Room hire</a>
-            <a href="/helpful-services/">Helpful services</a>
-          </div>
-        </div>
-        <a href="/events/">Events</a>
-        <a href="/im-new/">Plan your visit</a>
-        <a href="/giving/">Giving</a>
+        <a href="/church/alpha/">Alpha</a>
+        <a href="/church/discipleship-groups/">Discipleship groups</a>
+        <a href="/church/services/">Watch &amp; Listen</a>
+        <a href="/church/life-events/">Life events</a>
+      </div>
+      <a href="/church/children-and-youth/">Children &amp; youth</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-centre">Community Centre <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+      <div class="menu-sub" id="menu-centre" hidden>
+        <a href="/community-centre/">Community Centre</a>
+        <a href="/community-centre/groups/">Community groups</a>
+        <a href="/community-centre/cafe/">The Café</a>
         <a href="https://v2.hallmaster.co.uk/Account/Login" rel="noopener">Manage bookings</a>
-      </nav>
+      </div>
+      <a href="/room-hire/">Room hire</a>
+      <a href="/helpful-services/">Get help</a>
+      <a href="/giving/">Give</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="menu-quick">
+      <a class="btn btn-outline" href="tel:01206508948">Call us</a>
+      <a class="btn btn-outline" href="/contact/#find-us">Directions</a>
+    </div>
+  </dialog>
 </div>
 
 <main id="main">
@@ -277,7 +284,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/main.js?v=3" defer></script>
+<script src="../assets/js/main.js?v=4" defer></script>
 <script type="module" src="/assets/js/events.js?v=3"></script>
 </body>
 </html>

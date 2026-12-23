@@ -206,16 +206,10 @@ bar.addEventListener('keydown', e => { if (e.key === 'Escape') { shut(); if (doc
 document.addEventListener('pointerdown', e => { if (!bar.contains(e.target)) shut(); });
 log.addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.origin === location.origin) shut(); });
 
-/* The home page opens with the service times, so the bar waits for the first scroll there.
-   On phones it also slips away while scrolling down and returns on the way up. */
-const atTop = () => location.pathname === '/' && window.scrollY < 120;
-const untouched = () => !bar.contains(document.activeElement) && !bar.classList.contains('open');
-bar.classList.toggle('tucked', atTop());
-bar.addEventListener('focusin', () => bar.classList.remove('tucked'));
+/* On phones, slip out of the way while scrolling down and return on the way up */
 let lastY = window.scrollY;
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
-  if (atTop()) { if (untouched()) bar.classList.add('tucked'); lastY = y; return; }
   if (Math.abs(y - lastY) < 12) return;
   const end = y + window.innerHeight > document.documentElement.scrollHeight - 160;
   bar.classList.toggle('tucked', window.innerWidth <= 640 && y > lastY && y > 200 && !end && !bar.contains(document.activeElement));

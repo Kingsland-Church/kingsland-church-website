@@ -668,52 +668,6 @@ nav.main .has-drop > a::after { display: none; }
 }
 .on-dark .burger { color: #fff; }
 
-.mobile-nav {
-  display: none;
-  flex-direction: column;
-  padding: var(--space-2) 0 var(--space-3);
-}
-.mobile-nav:not([hidden]) {
-  display: flex;
-}
-.mobile-nav a,
-.mnav-toggle {
-  padding: var(--space-3) var(--space-1);
-  font-weight: 500;
-  font-size: var(--text-lg);
-  border-bottom: 1px solid var(--color-line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  background: none;
-  border-top: none;
-  border-left: none;
-  border-right: none;
-  color: var(--color-ink);
-  text-align: left;
-  cursor: pointer;
-  font-family: inherit;
-}
-.mnav-toggle svg {
-  width: 14px; height: 14px;
-  transition: transform 0.2s;
-  flex-shrink: 0;
-}
-.mnav-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-.mnav-sub { display: flex; flex-direction: column; }
-.mnav-sub[hidden] { display: none; }
-.mnav-sub a {
-  padding-left: var(--space-6);
-  font-size: var(--text-base);
-  color: var(--color-muted);
-  font-weight: 400;
-}
-.on-dark .mobile-nav a,
-.on-dark .mnav-toggle { color: #fff; border-color: rgba(255,255,255,0.12); }
-.on-dark .mnav-sub a  { color: rgba(255,255,255,0.70); }
-
-
 /* ============================================================
    HERO
    ============================================================ */
@@ -1143,9 +1097,3 @@ html.js-anim .d3 { transition-delay: 240ms; }
   .topbar .right .btn { padding-inline: 11px; white-space: nowrap; }
 }
 
-/* Homepage phone menu opens over the hero painting: solid panel keeps it readable */
-.hero .mobile-nav:not([hidden]) {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: var(--radius-lg);
-  padding-inline: var(--space-4);
-}
