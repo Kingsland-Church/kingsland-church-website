@@ -136,6 +136,21 @@ export function readEvents(data) {
   }).filter(e => !isNaN(e.start)).sort((a, b) => a.start - b.start);
 }
 
+/* Repeats of the same event become one entry: its next date, then the rest */
+export function groupEvents(events) {
+  const groups = new Map();
+  events.forEach(e => {
+    const g = groups.get(e.name);
+    if (g) g.rest.push(e); else groups.set(e.name, { first: e, rest: [] });
+  });
+  groups.forEach(g => {
+    // If the next date is cancelled, lead with the first one that is still on
+    const on = g.first.cancelled ? g.rest.findIndex(e => !e.cancelled) : -1;
+    if (on > -1) { const [e] = g.rest.splice(on, 1); g.rest.unshift(g.first); g.first = e; g.rest.sort((a, b) => a.start - b.start); }
+  });
+  return [...groups.values()].sort((a, b) => a.first.start - b.first.start);
+}
+
 /* Everything on today that hasn't finished */
 export function onToday(events, now) {
   const today = londonDay(now);

@@ -60,3 +60,7 @@ test('when the daily limit is reached the page is told, without details', async 
   assert.equal(res.status, 502);
   assert.deepEqual(await res.json(), { error: 'unavailable' });
 });
+test('stops one visitor asking over and over, before Google is called', async t => {
+  t.mock.method(globalThis, 'fetch', () => { throw new Error('called'); });
+  assert.equal(await status(post({ from: 'CO1 1XX' }), { ...env, JOURNEY_LIMIT: { limit: async () => ({ success: false }) } }), 429);
+});

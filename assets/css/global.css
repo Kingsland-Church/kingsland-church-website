@@ -246,7 +246,7 @@ section { background: var(--color-bg); }
   align-items: center;
   gap: var(--space-3);
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -568,9 +568,10 @@ nav.main .has-drop > a::after { display: none; }
   box-shadow: 0 8px 32px rgba(22,12,75,0.12), 0 2px 8px rgba(22,12,75,0.06);
   padding: var(--space-2) 0;
   opacity: 0;
+  visibility: hidden; /* keeps closed links out of the Tab order */
   pointer-events: none;
   transform: translateX(-50%) translateY(-4px);
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s 0.18s;
   z-index: 200;
 }
 
@@ -589,8 +590,10 @@ nav.main .has-drop > a::after { display: none; }
 
 .has-drop.open .dropdown {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: translateX(-50%) translateY(0);
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
 /* Always dark text inside dropdown regardless of nav context */
@@ -630,7 +633,7 @@ nav.main .has-drop > a::after { display: none; }
 .dropdown .drop-label { line-height: 1.2; color: var(--color-ink); }
 .dropdown .drop-label small {
   display: block;
-  font-size: 10px;
+  font-size: 0.875rem;
   color: var(--color-muted) !important;
   font-weight: 400;
   margin-top: 1px;

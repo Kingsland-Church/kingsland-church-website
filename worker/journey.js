@@ -4,6 +4,7 @@
 // "off" and the page simply leaves the written directions out.
 // Google doesn't allow these answers to be stored, so nothing is cached or logged.
 import { VENUE } from '../assets/js/church-calendar.js';
+import { tooMany } from './limit.js';
 
 const API = 'https://routes.googleapis.com/directions/v2:computeRoutes';
 const FIELDS = ['travelMode', 'distanceMeters', 'staticDuration', 'transitDetails'].map(f => 'routes.legs.steps.' + f).join(',');
@@ -60,6 +61,8 @@ export async function handleJourney(request, env) {
   if (request.method !== 'POST') return reply({ error: 'method' }, 405, { Allow: 'POST' });
   if (request.headers.get('Origin') !== new URL(request.url).origin) return reply({ error: 'origin' }, 403);
   if (!env.GOOGLE_ROUTES_KEY) return reply({ error: 'off' }, 503);
+  // Each lookup uses some of Google's free daily allowance
+  if (await tooMany(env.JOURNEY_LIMIT, request)) return reply({ error: 'busy' }, 429, { 'Retry-After': '60' });
 
   const ask = await request.json().catch(() => null);
   const from = typeof ask?.from === 'string' ? ask.from.trim() : '';

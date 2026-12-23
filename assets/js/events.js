@@ -1,12 +1,13 @@
 /* Kingsland Church — events.js
    Countdown · live stream · What's on today · event cards · calendar buttons.
    Service times and holiday changes live in church-calendar.js. */
-import { FEED, VENUE, YOUTUBE, WEEKLY, readEvents, weeklyBetween, nextSunday, onToday, endOf, londonDay, clock, noticeFor, streamState } from './church-calendar.js';
+import { FEED, VENUE, YOUTUBE, WEEKLY, readEvents, groupEvents, weeklyBetween, nextSunday, onToday, endOf, londonDay, clock, noticeFor, streamState } from './church-calendar.js';
 
 const $ = id => document.getElementById(id);
 const fmt = o => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', ...o });
 const DAY = fmt({ weekday: 'long', day: 'numeric', month: 'long' });
 const SHORT_DAY = fmt({ weekday: 'short', day: 'numeric', month: 'short' });
+const LONG_DAY = fmt({ day: 'numeric', month: 'long' });
 const NUM = fmt({ day: 'numeric' });
 const MONTH = fmt({ month: 'short' });
 
@@ -118,6 +119,9 @@ function card(e, opts = {}) {
     el('h3', {}, el('a', { ...outside(e.url), text: e.name })),
     el('p', { class: 'ecard-when', text: fmt({ weekday: 'long' }).format(e.start) + ', ' + timeText(e) }),
     opts.more > 0 && el('p', { text: 'And ' + opts.more + ' more date' + (opts.more === 1 ? '' : 's') }),
+    opts.dates && opts.dates.length > 0 && el('details', { class: 'ecard-dates' },
+      el('summary', { text: opts.dates.length + ' more date' + (opts.dates.length === 1 ? '' : 's') + ', until ' + LONG_DAY.format(opts.dates.at(-1).start) }),
+      el('ul', {}, ...opts.dates.map(d => el('li', {}, el('a', { ...outside(d.url), text: SHORT_DAY.format(d.start) + ', ' + timeText(d) }), d.cancelled ? ' (cancelled)' : '')))),
     e.place && el('p', { class: 'ecard-location', text: '📍 ' + e.place }),
     el('div', { class: 'ecard-actions' },
       e.cancelled ? el('strong', { text: 'Cancelled' }) : addButton(e),
@@ -149,6 +153,7 @@ function countdown() {
       $('now-' + k).nextElementSibling.textContent = v === 1 ? k.slice(0, -1) : k;
     });
   }
+  heroTimes(now, next);
   const slot = $('now-add');
   if (slot.dataset.id !== next.id) {
     slot.dataset.id = next.id;
@@ -158,6 +163,19 @@ function countdown() {
   const notice = noticeFor(now) || noticeFor(next.start);
   $('now-notice').hidden = !notice;
   $('now-notice').textContent = notice ? notice.text : '';
+}
+
+/* The card at the top: every service still to come on the next Sunday with one */
+function heroTimes(now, next) {
+  const day = londonDay(next.start);
+  const list = weeklyBetween(now, 60).filter(w => w.sunday && londonDay(w.start) === day && endOf(w) > now);
+  const today = day === londonDay(now);
+  $('hero-when').textContent = (today ? 'Today, ' : next.start - now < 7 * 864e5 ? 'This Sunday, ' : 'Sunday ') + fmt({ day: 'numeric', month: 'long' }).format(next.start);
+  const times = list.map(w => (w.start <= now ? 'On now' : clock(w.start)));
+  if ($('hero-times').textContent !== times.join('')) $('hero-times').replaceChildren(...times.map(text => el('li', { text })));
+  const notice = noticeFor(next.start);
+  $('hero-notice').hidden = !notice;
+  $('hero-notice').textContent = notice ? notice.text : '';
 }
 
 /* Live: a picture that turns into the YouTube player when pressed, so nothing
@@ -236,15 +254,15 @@ function comingUp(events) {
 /* ============ Events page ============ */
 function eventsPage(events, categories) {
   const grid = $('ev-grid'), filters = $('ev-filters');
-  const list = events.filter(e => endOf(e) > new Date());
+  const list = groupEvents(events.filter(e => endOf(e) > new Date()));
   let active = 'all';
   const draw = () => {
-    const show = list.filter(e => active === 'all' || e.categoryId === active);
-    grid.replaceChildren(...show.map(e => card(e, { category: categories.get(e.categoryId) })));
+    const show = list.filter(g => active === 'all' || g.first.categoryId === active);
+    grid.replaceChildren(...show.map(g => card(g.first, { category: categories.get(g.first.categoryId), dates: g.rest })));
     $('ev-empty').style.display = show.length ? 'none' : 'block';
   };
-  const used = [...categories.values()].filter(c => list.some(e => e.categoryId === c.id));
-  [{ id: 'all', name: 'All events' }, ...used].forEach(c => {
+  const used = [...categories.values()].filter(c => list.some(g => g.first.categoryId === c.id));
+  if (used.length > 1) [{ id: 'all', name: 'All events' }, ...used].forEach(c => {
     const pill = el('button', { type: 'button', class: 'ev-cat-pill' + (c.id === 'all' ? ' active' : ''), 'aria-pressed': String(c.id === 'all'), text: c.name });
     if (c.color) pill.style.borderColor = c.color;
     pill.addEventListener('click', () => {
@@ -255,11 +273,41 @@ function eventsPage(events, categories) {
     filters.append(pill);
   });
   draw();
+  describeForGoogle(list.map(g => g.first));
+}
+
+/* Next dates and any holiday note beside the weekly services */
+function nextDates() {
+  const now = new Date();
+  document.querySelectorAll('[data-next]').forEach(slot => {
+    const next = weeklyBetween(now, 60).find(w => slot.dataset.next.split(' ').includes(w.id) && endOf(w) > now);
+    if (next) slot.textContent = (londonDay(next.start) === londonDay(now) ? 'Today, ' : 'Next: ') + DAY.format(next.start);
+  });
+  const notice = noticeFor(now);
+  document.querySelectorAll('[data-notice]').forEach(slot => { slot.hidden = !notice; slot.textContent = notice ? notice.text : ''; });
+}
+
+/* Labels the next services and events so Google can list them */
+function describeForGoogle(events) {
+  const now = new Date();
+  const weekly = weeklyBetween(now, 14).filter(w => w.start > now);
+  const items = [...weekly, ...events].map(e => ({
+    '@type': 'Event', name: e.name, url: new URL(e.url, 'https://www.kingsland.org.uk').href,
+    startDate: e.allDay ? londonDay(e.start) : e.start.toISOString(), ...(e.end && !e.allDay && { endDate: e.end.toISOString() }),
+    eventStatus: 'https://schema.org/' + (e.cancelled ? 'EventCancelled' : 'EventScheduled'),
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    ...(e.description && { description: e.description.slice(0, 500) }),
+    image: 'https://www.kingsland.org.uk/assets/img/og-image.jpg',
+    location: { '@type': 'Place', name: 'Kingsland Church', address: { '@type': 'PostalAddress', streetAddress: '86 London Road', addressLocality: 'Colchester', postalCode: 'CO3 9DW', addressCountry: 'GB' } },
+    organizer: { '@id': 'https://www.kingsland.org.uk/#church' }
+  }));
+  document.head.append(el('script', { type: 'application/ld+json', text: JSON.stringify({ '@context': 'https://schema.org', '@graph': items }) }));
 }
 
 /* ============ Start ============ */
 document.querySelectorAll('[data-subscribe]').forEach(subscribeButton);
 weeklyButtons();
+nextDates();
 const home = $('now'), page = $('ev-grid');
 if (home) {
   countdown();

@@ -58,3 +58,11 @@ test('ChurchSuite outage gives an error, unknown ids fall through to the 404 pag
   assert.equal((await get('/calendar/events.ics', {}, 500)).r.status, 503);
   for (const p of ['/calendar/event/nope.ics', '/calendar/weekly/nope.ics', '/calendar/x']) assert.equal((await get(p)).body, 'asset');
 });
+test('repeats of an event become one entry, led by the next date that is on', async () => {
+  const { groupEvents } = await import('../assets/js/church-calendar.js');
+  const e = (name, day, cancelled = false) => ({ name, cancelled, start: new Date(`2027-01-${day}T19:00:00Z`) });
+  const [a, b] = groupEvents([e('Course', '11', true), e('Quiz', '12'), e('Course', '18'), e('Course', '25')]);
+  assert.equal(a.first.name, 'Quiz');
+  assert.equal(b.first.start.getUTCDate(), 18);
+  assert.deepEqual(b.rest.map(x => x.start.getUTCDate()), [11, 25]);
+});

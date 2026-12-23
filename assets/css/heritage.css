@@ -123,3 +123,66 @@ footer .base { opacity: .8; }
 .logo img { display: block; height: 60px; width: auto; }
 footer .logo img { height: 64px; }
 @media (max-width: 640px) { .logo img { height: 48px; } }
+
+/* ============================================================
+   REVIEW IMPROVEMENTS (Dec 2026)
+   ============================================================ */
+
+/* Keyboard: skip link and one clear focus ring */
+.skip-link { position: absolute; left: 16px; top: -100px; z-index: 300; padding: 12px 20px; border-radius: 0 0 12px 12px; background: var(--color-dark); color: #fff; font-weight: 600; }
+.skip-link:focus { top: 0; }
+:focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; }
+:is(.page-hero, .dark-band, .groups-feature, footer) :focus-visible, .skip-link:focus-visible { outline-color: #E9D3A3; }
+main:focus { outline: none; }
+[id] { scroll-margin-top: 110px; }
+
+/* The menu keeps its size so it still fits on one line */
+nav.main a, .give, .topbar .right .btn { font-size: 0.9375rem; }
+.dropdown a { font-size: 1rem; }
+.dropdown .drop-label small { font-size: 0.875rem; margin-top: 2px; }
+.dropdown { min-width: 280px; }
+.ribbon { line-height: 1.35; }
+
+/* Footer */
+footer .foot-h { font-family: var(--font-hand); font-size: 1.5rem; font-weight: 700; line-height: 1.2; letter-spacing: 0; color: #E9D3A3; margin-bottom: var(--space-3); }
+footer a { color: #D9D4C7; }
+footer .base { opacity: 1; color: #CFCABD; }
+
+/* Photo at the top of inner pages: words on navy, picture to the right */
+.page-hero.has-photo { background: #1F2A44; }
+.hero-img { position: absolute; inset: 0 0 0 auto; width: 62%; height: 100%; object-fit: cover; }
+.page-hero.has-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #1F2A44 0%, #1F2A44 38.5%, rgba(31,42,68,.72) 52%, rgba(31,42,68,.12) 74%, rgba(31,42,68,0) 100%); }
+.page-hero.has-photo .page-hero-body { max-width: 540px; }
+.page-hero.has-photo .page-hero-body h1 { font-size: clamp(2.3rem, 4.4vw, 3.6rem); }
+@media (max-width: 880px) {
+  .hero-img { position: static; display: block; width: 100%; height: clamp(190px, 52vw, 340px); }
+  .page-hero.has-photo::after { inset: 0 0 auto; height: clamp(190px, 52vw, 340px); background: linear-gradient(0deg, #1F2A44 0%, rgba(31,42,68,0) 45%); }
+  .page-hero.has-photo .page-hero-body { padding-block: 20px 44px; }
+}
+
+/* Home: the menu sits over the painting, then this Sunday's times and one button */
+.home-head { position: absolute; left: 0; right: 0; }
+.hero { padding-top: 100px; }
+.home-head .mobile-nav:not([hidden]) { background: #fff; border-radius: var(--radius-lg); padding-inline: var(--space-4); box-shadow: var(--shadow-lg); }
+.hero .hero-grid { padding-block: var(--space-10) var(--space-16); }
+.hero .lead { margin: var(--space-5) 0 var(--space-6); opacity: 1; }
+.hero-card { max-width: 440px; padding: 24px 26px 18px; border-radius: 18px; background: #fff; border: 1px solid var(--color-line-2); box-shadow: var(--shadow-lg); }
+.hero-card h2 { font-size: 1.4rem; color: var(--color-dark); }
+.hero-times { display: flex; gap: 10px; margin: 14px 0 16px; padding: 0; list-style: none; }
+.hero-times li { flex: 1; padding: 12px 4px; border-radius: 10px; background: var(--color-warm); color: var(--color-dark); font: 600 1.3rem/1.2 var(--font-display); text-align: center; white-space: nowrap; }
+.hero-notice { margin: 0 0 14px; font-size: 1rem; line-height: 1.45; color: var(--color-ink); }
+.hero-card .btn { width: 100%; min-height: 54px; font-size: 1.125rem; }
+.hero-online { display: block; padding: 12px 0 6px; text-align: center; font-weight: 600; color: var(--color-blue); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 640px) {
+  .hero { padding-top: 88px; }
+  .hero .hero-grid { padding-block: var(--space-5) var(--space-12); }
+  .hero-card { padding: 20px 18px 12px; }
+}
+
+/* Buttons on the navy page tops: white for the main one, outline for the second */
+.page-hero .btn-primary { background: #fff; color: var(--color-dark); }
+.page-hero .btn-primary:hover { background: #F3EBDC; }
+.page-hero .btn-primary + .btn-light { background: transparent; border-color: rgba(255,255,255,.65); color: #fff; box-shadow: none; }
+
+/* Handwritten labels are the same size in two-column sections */
+.split p.label { font-size: 1.6rem; margin-bottom: var(--space-3); color: var(--color-green); }
