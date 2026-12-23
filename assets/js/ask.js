@@ -30,7 +30,7 @@ const scroll = el('div', { class: 'ask-scroll' }, log, more);
 const close = el('button', { type: 'button', class: 'ask-close', 'aria-label': 'Close', text: '×' });
 const panel = el('div', { class: 'ask-panel', id: 'ask-panel' },
   el('div', { class: 'ask-inner' }, el('div', { class: 'ask-head' }, el('strong', { text: 'How can we help?' }), close), scroll));
-const box = el('textarea', { rows: '1', placeholder: 'Got a question?', 'aria-label': 'Got a question? Type it here', 'aria-expanded': 'false', 'aria-controls': 'ask-panel', enterkeyhint: 'send', maxlength: '300', autocomplete: 'off' });
+const box = el('textarea', { rows: '1', placeholder: 'Got a question?', 'aria-label': 'Got a question? Type it here', enterkeyhint: 'send', maxlength: '300', autocomplete: 'off' });
 const send = el('button', { type: 'submit', class: 'ask-send', 'aria-label': 'Ask' });
 send.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const form = el('form', { class: 'ask-form' }, box, send);
@@ -40,13 +40,11 @@ function open() {
   if (bar.classList.contains('open')) return;
   bar.classList.add('open');
   bar.classList.remove('tucked');
-  box.setAttribute('aria-expanded', 'true');
   load();
   suggest();
 }
 function shut() {
   bar.classList.remove('open');
-  box.setAttribute('aria-expanded', 'false');
 }
 
 /* ---------- Live lookups, fetched once when the bar is first used ---------- */

@@ -176,10 +176,10 @@ html {
      clamp(min, preferred, max) across 375px → 1440px viewport.
      ============================================================ */
 
-  --text-xs:    clamp(0.694rem,  0.67rem  + 0.12vw, 0.75rem);
-  --text-sm:    clamp(0.833rem,  0.80rem  + 0.17vw, 0.875rem);
-  --text-base:  clamp(1rem,      0.96rem  + 0.20vw, 1.0625rem);
-  --text-lg:    clamp(1.125rem,  1.08rem  + 0.23vw, 1.3125rem);
+  --text-xs:    clamp(0.875rem,  0.86rem  + 0.06vw, 0.9375rem);
+  --text-sm:    clamp(1rem,      0.98rem  + 0.09vw, 1.0625rem);
+  --text-base:  clamp(1.0625rem, 1.03rem  + 0.15vw, 1.125rem);
+  --text-lg:    clamp(1.1875rem, 1.14rem  + 0.23vw, 1.3125rem);
   --text-xl:    clamp(1.25rem,   1.18rem  + 0.35vw, 1.5rem);
   --text-2xl:   clamp(1.5rem,    1.38rem  + 0.61vw, 1.875rem);
   --text-3xl:   clamp(1.875rem,  1.65rem  + 1.13vw, 2.5rem);

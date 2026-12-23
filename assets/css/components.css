@@ -82,7 +82,7 @@
   top: 26px;
   left: 26px;
   font-weight: 600;
-  font-size: 11px;
+  font-size: 0.875rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   background: rgba(255,255,255,0.18);
@@ -165,7 +165,7 @@
 
 .insta-follow {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 0.875rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -249,7 +249,7 @@
   background: #fff;
   color: var(--color-blue);
   font-weight: 600;
-  font-size: 11px;
+  font-size: 0.875rem;
   text-transform: uppercase;
   padding: 5px 12px;
   border-radius: var(--radius-full);
@@ -276,7 +276,7 @@
 
 .pcard .ptag {
   font-weight: 600;
-  font-size: 11px;
+  font-size: 0.875rem;
   text-transform: uppercase;
   color: #1DB954;
   letter-spacing: 0.04em;
@@ -359,7 +359,7 @@
 }
 
 .ecard .date .d  { font-size: 26px; }
-.ecard .date .mo { font-size: 10px; text-transform: uppercase; margin-top: 3px; font-weight: 600; }
+.ecard .date .mo { font-size: 0.875rem; text-transform: uppercase; margin-top: 3px; font-weight: 600; }
 .ecard h3 { font-size: var(--text-xl); margin-bottom: 6px; color: var(--color-ink); }
 .ecard p  { color: var(--color-muted); font-size: var(--text-sm); }
 
@@ -367,7 +367,7 @@
 
 .cs-pill {
   font-weight: 600;
-  font-size: 10px;
+  font-size: 0.875rem;
   text-transform: uppercase;
   color: #fff;
   background: var(--color-purple);
@@ -442,7 +442,7 @@
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
-  font-size: 10px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-muted);
   text-transform: uppercase;
@@ -516,7 +516,7 @@
 .wz-option-icon { font-size: 26px; line-height: 1; }
 
 .wz-option-sub {
-  font-size: 11px;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--color-muted);
   display: block;
@@ -591,12 +591,12 @@
 .wz-room-card:hover { border-color: var(--color-blue); box-shadow: var(--shadow-md); }
 
 .wz-room-name { font-size: var(--text-xl); font-weight: 700; color: var(--color-ink); margin-bottom: 3px; }
-.wz-room-cap  { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-blue); margin-bottom: var(--space-3); }
+.wz-room-cap  { font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-blue); margin-bottom: var(--space-3); }
 .wz-room-desc { font-size: var(--text-sm); color: var(--color-muted); line-height: 1.55; margin-bottom: var(--space-4); flex: 1; }
 
 .wz-room-features { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--space-4); }
 .wz-feat-pill {
-  font-size: 11px;
+  font-size: 0.875rem;
   font-weight: 600;
   background: var(--color-bg-2, #F4F4F6);
   color: var(--color-muted);
@@ -692,7 +692,7 @@
 .rc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rc-img.has-photo { padding: 0; }
 .rc-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-.rc-group { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); font-weight: 700; }
+.rc-group { font-size: 0.875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); font-weight: 700; }
 .rc-body h3 { font-size: var(--text-xl); }
 .rc-desc { font-size: var(--text-sm); color: var(--color-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .rc-facts { font-size: var(--text-sm); font-weight: 700; margin-top: auto; padding-top: 6px; }

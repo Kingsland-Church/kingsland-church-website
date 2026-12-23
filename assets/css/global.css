@@ -246,7 +246,7 @@ section { background: var(--color-bg); }
   align-items: center;
   gap: var(--space-3);
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -568,9 +568,10 @@ nav.main .has-drop > a::after { display: none; }
   box-shadow: 0 8px 32px rgba(22,12,75,0.12), 0 2px 8px rgba(22,12,75,0.06);
   padding: var(--space-2) 0;
   opacity: 0;
+  visibility: hidden; /* keeps closed links out of the Tab order */
   pointer-events: none;
   transform: translateX(-50%) translateY(-4px);
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s 0.18s;
   z-index: 200;
 }
 
@@ -589,8 +590,10 @@ nav.main .has-drop > a::after { display: none; }
 
 .has-drop.open .dropdown {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: translateX(-50%) translateY(0);
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
 /* Always dark text inside dropdown regardless of nav context */
@@ -630,7 +633,7 @@ nav.main .has-drop > a::after { display: none; }
 .dropdown .drop-label { line-height: 1.2; color: var(--color-ink); }
 .dropdown .drop-label small {
   display: block;
-  font-size: 10px;
+  font-size: 0.875rem;
   color: var(--color-muted) !important;
   font-weight: 400;
   margin-top: 1px;
@@ -664,52 +667,6 @@ nav.main .has-drop > a::after { display: none; }
   justify-content: center;
 }
 .on-dark .burger { color: #fff; }
-
-.mobile-nav {
-  display: none;
-  flex-direction: column;
-  padding: var(--space-2) 0 var(--space-3);
-}
-.mobile-nav:not([hidden]) {
-  display: flex;
-}
-.mobile-nav a,
-.mnav-toggle {
-  padding: var(--space-3) var(--space-1);
-  font-weight: 500;
-  font-size: var(--text-lg);
-  border-bottom: 1px solid var(--color-line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  background: none;
-  border-top: none;
-  border-left: none;
-  border-right: none;
-  color: var(--color-ink);
-  text-align: left;
-  cursor: pointer;
-  font-family: inherit;
-}
-.mnav-toggle svg {
-  width: 14px; height: 14px;
-  transition: transform 0.2s;
-  flex-shrink: 0;
-}
-.mnav-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-.mnav-sub { display: flex; flex-direction: column; }
-.mnav-sub[hidden] { display: none; }
-.mnav-sub a {
-  padding-left: var(--space-6);
-  font-size: var(--text-base);
-  color: var(--color-muted);
-  font-weight: 400;
-}
-.on-dark .mobile-nav a,
-.on-dark .mnav-toggle { color: #fff; border-color: rgba(255,255,255,0.12); }
-.on-dark .mnav-sub a  { color: rgba(255,255,255,0.70); }
-
 
 /* ============================================================
    HERO
@@ -1140,9 +1097,3 @@ html.js-anim .d3 { transition-delay: 240ms; }
   .topbar .right .btn { padding-inline: 11px; white-space: nowrap; }
 }
 
-/* Homepage phone menu opens over the hero painting: solid panel keeps it readable */
-.hero .mobile-nav:not([hidden]) {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: var(--radius-lg);
-  padding-inline: var(--space-4);
-}

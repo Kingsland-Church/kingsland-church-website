@@ -64,3 +64,6 @@
 }
 @media (prefers-reduced-motion: reduce) { .ask, .ask-panel, .ask.open .ask-panel { transition: none; } }
 @media print { .ask { display: none; } }
+
+/* Keep clear of the contact form while someone is filling it in */
+body:has(.contact-panel :focus) .ask:not(.open) { transform: translate(-50%, calc(100% + 40px)); }

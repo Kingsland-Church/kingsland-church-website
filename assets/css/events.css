@@ -96,3 +96,18 @@
   color: #fff;
   border-color: var(--color-dark);
 }
+
+/* ---- Events page: weekly services and grouped dates ---- */
+.card .ev-next { color: var(--color-gold-deep); font-weight: 600; margin-bottom: var(--space-2); }
+.card .ev-add { margin-top: auto; padding-top: var(--space-4); font-weight: 600; color: var(--color-ink); }
+.card .ev-add + .cal-row { margin-top: 0; padding-top: var(--space-2); }
+.ev-notice { margin-top: var(--space-5); padding: 14px 18px; border-left: 4px solid var(--color-pink); background: var(--color-warm); border-radius: 8px; color: var(--color-ink); max-width: 64ch; }
+.ev-notice[hidden] { display: none; }
+.ev-more { margin-top: var(--space-8); }
+.text-link { color: var(--color-blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ecard-dates { margin-top: var(--space-3); width: 100%; }
+.ecard-dates summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 600; color: var(--color-blue); }
+.ecard-dates ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: var(--space-4); }
+.ecard-dates li { padding: 5px 0; break-inside: avoid; }
+.ecard-dates a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-line-2); text-underline-offset: 3px; }
+@media (max-width: 480px) { .ecard-dates ul { columns: 1; } }

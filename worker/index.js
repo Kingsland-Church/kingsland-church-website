@@ -1,15 +1,19 @@
 // Cloudflare Worker entry. The site itself is static files; only the paths
 // listed in "run_worker_first" (wrangler.jsonc) come through here.
 import { calendarFile } from './church-calendar-ics.js';
+import { handleContact } from './contact.js';
 import { handleJourney } from './journey.js';
 import { handleLive } from './live.js';
 import { handleRooms } from './rooms.js';
+import { handleSermons } from './sermons.js';
 
 const ROUTES = [
   ['/calendar/', calendarFile],
+  ['/api/contact', handleContact],
   ['/api/journey.json', handleJourney],
   ['/api/live.json', handleLive],
-  ['/api/rooms.json', handleRooms]
+  ['/api/rooms.json', handleRooms],
+  ['/api/sermons.json', handleSermons]
 ];
 
 export default {
