@@ -26,9 +26,13 @@ const MENU = [
     ['/community-centre/', 'Community Centre', 'Everything we offer', '🏠', '#F5EDFF'],
     ['/community-centre/groups/', 'Community groups', 'Groups that meet at Kingsland', '✦', '#FFF0FD'],
     ['/community-centre/cafe/', 'The Café', 'Open Mon – Sat', '☕', '#FFF6ED'],
+  ] },
+  { href: '/room-hire/', name: 'Room hire', id: 'rooms', list: [
+    ['/room-hire/', 'Rooms and prices', 'Our 14 rooms and live dates', '🏠', '#F5EDFF'],
+    ['/room-hire/parties/', 'Parties', 'Birthdays and family events', '✦', '#FFF0FD'],
+    ['/room-hire/meetings-and-training/', 'Meetings &amp; training', 'Space for your team', '👥', '#EEF0FF'],
     [BOOKINGS, 'Manage bookings', 'Sign in if you hire a room', '📋', '#EDFFF6'],
   ] },
-  { href: '/room-hire/', name: 'Room hire' },
   { href: '/helpful-services/', name: 'Get help' },
   { href: '/contact/', name: 'Contact' },
 ];
