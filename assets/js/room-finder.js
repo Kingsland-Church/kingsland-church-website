@@ -159,12 +159,12 @@ function choose(a, room, checked) {
 function roomCard(a, room, checked) {
   const from = room.from ?? minutes(a.from), to = room.to ?? minutes(a.to);
   return el('article', { class: 'wz-room-card' },
-    room.from != null && el('p', { class: 'rf-time' }, `${clock(from)} to ${clock(to)}`),
+    room.from != null && el('p', { class: 'rf-time' }, el('span', {}, 'Different time'), `${clock(from)} to ${clock(to)}`),
     el('h4', { class: 'wz-room-name' }, roomName(room.id)),
     el('p', { class: 'rf-facts' }, facts(room.id)),
     room.missing.length > 0 && el('p', { class: 'rf-missing' }, 'Not listed for this room: ' + room.missing.map(n => NEEDS[n]).join(', ')),
     el('p', { class: 'rf-price' }, room.price ? [el('strong', {}, `${money(room.price.net)} + VAT`), el('span', {}, `${money(room.price.total)} in total for ${hours(to - from)}`)] : [el('strong', {}, 'Price on request'), el('span', {}, 'Our team will confirm it')]),
-    press(`Choose ${roomName(room.id)}`, 'btn btn-primary btn-sm', () => choose(a, room, checked)));
+    press(`Choose ${roomName(room.id)}${room.from != null ? ' at ' + clock(from) : ''}`, 'btn btn-primary btn-sm', () => choose(a, room, checked)));
 }
 function grid(a, rooms, checked) {
   const box = el('div', { class: 'wz-rooms-grid' }, rooms.slice(0, SHOWN).map(r => roomCard(a, r, checked)));
@@ -188,11 +188,13 @@ const PERSON = {
 function show(a, d) {
   const when = `${longDate(a.date)}, ${clock(minutes(a.from))} to ${clock(minutes(a.to))}`;
   const head = (title, text) => [el('h3', { tabindex: '-1' }, title), text && el('p', { class: 'rf-lead' }, text)];
-  const short = (d.short || []).slice(0, 1).map(s => el('p', { class: 'rf-note' }, `${roomName(s.id)} also looks free, but needs to be hired for at least ${hours(s.hours * 60)} at that time.`));
+  const short = (d.short || []).slice(0, 1).map(s => el('p', { class: 'rf-note' }, `${roomName(s.id)}${d.result === 'rooms' ? ' also looks free' : ' isn\'t booked then'}, but needs to be hired for at least ${hours(s.hours * 60)} at that time.`));
   const foot = [
     d.quiet && el('p', { class: 'rf-note' }, 'We have very little booked that day, so the building may be closed. Our team will let you know.'),
     el('p', { class: 'rf-note' }, 'Charity or community group? ', el('a', { href: '/contact/?about=room' }, 'Ask us about a discount'), '.')
   ];
+  const asked = `${clock(minutes(a.from))} to ${clock(minutes(a.to))}`;
+  const none = `No room for ${+a.people === 1 ? '1 person' : a.people + ' people'} is free`;
   let out;
   if (d.result === 'rooms') {
     const n = d.rooms.length;
@@ -200,8 +202,8 @@ function show(a, d) {
       d.other.map(o => el('p', { class: 'rf-cheaper' }, `Flexible on time? ${roomName(o.id)} is ${money(o.price.net)} + VAT from ${clock(o.from)} to ${clock(o.to)}. `, press('Choose this time', 'rf-link', () => choose(a, o, true)))), short, foot];
   } else if (d.result === 'full') {
     out = d.other.length
-      ? [head('Nothing suitable is free then', `But these times look free on ${longDate(a.date)}. They're provisional until our team confirms.`), grid(a, d.other, true), short, foot]
-      : [head('Nothing suitable is free that day', 'Go back to try another date, or ask our team to help.'), short, askUs(a)];
+      ? [head(`${none} from ${asked}`, `You could move to a different time on the same day, ${longDate(a.date)}. These look free, and are provisional until our team confirms.`), grid(a, d.other, true), short, foot]
+      : [head(`${none} for that long on ${longDate(a.date)}`, 'Go back to try another date, or ask our team to help.'), short, askUs(a)];
   } else if (d.result === 'unchecked') {
     const why = d.why === 'far' ? 'Our calendar doesn\'t reach that far ahead yet, so we can\'t tell what\'s free.' : 'We can\'t check what\'s free just now, so please choose a room and look in its calendar.';
     out = d.rooms.length ? [head('These rooms would suit you', why), grid(a, d.rooms, false), foot, askUs(a)] : [head('Please ask our team', why), askUs(a)];
