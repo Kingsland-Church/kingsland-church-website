@@ -27,6 +27,13 @@ const asked = new URLSearchParams(location.search).get('about');
 const start = TOPICS.find(t => t.id === asked);
 if (start) form.querySelector(`input[value="${start.id}"]`).checked = true;
 choose();
+// What someone entered in the room finder, so they don't have to type it again
+if (start?.id === 'room') {
+  try {
+    form.elements.message.value ||= sessionStorage.getItem('room-enquiry') || '';
+    sessionStorage.removeItem('room-enquiry');
+  } catch (err) { /* storage is switched off: start with an empty message */ }
+}
 topics.addEventListener('change', choose);
 form.hidden = false;
 

@@ -4,6 +4,8 @@ import { calendarFile } from './church-calendar-ics.js';
 import { handleContact } from './contact.js';
 import { handleJourney } from './journey.js';
 import { handleLive } from './live.js';
+import { handleRoomFinder } from './room-finder.js';
+import { handleRulesCheck } from './room-rules.js';
 import { handleRooms } from './rooms.js';
 import { handleSermons } from './sermons.js';
 
@@ -12,6 +14,8 @@ const ROUTES = [
   ['/api/contact', handleContact],
   ['/api/journey.json', handleJourney],
   ['/api/live.json', handleLive],
+  ['/api/room-finder', handleRoomFinder],
+  ['/api/room-rules-check', handleRulesCheck],
   ['/api/rooms.json', handleRooms],
   ['/api/sermons.json', handleSermons]
 ];
