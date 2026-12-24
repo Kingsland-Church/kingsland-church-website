@@ -10,7 +10,10 @@ const SHOWN = 3;
 const PHONE = '01206 508948';
 /* Each room's number in Hallmaster (startRoom in its embed link). A room without
    one opens the calendar for all rooms. */
-const CALENDAR = { daniel: 35164, 'joshua-genesis': 37301 };
+const CALENDAR = {
+  daniel: 35164, 'joshua-genesis': 37301, john: 37297, samuel: 36380, ruth: 35165, joel: 35166, esther: 35167,
+  peter: 37296, mary: 37302, hosea: 36375, amos: 36370, lydia: 37298, tabitha: 37299, martha: 37300
+};
 const NEEDS = { av: 'projector or TV', sound: 'sound system', aircon: 'air conditioning', private: 'private setting', catering: 'café catering' };
 const money = n => '£' + n.toFixed(2);
 
