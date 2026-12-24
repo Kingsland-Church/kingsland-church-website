@@ -19,6 +19,7 @@ const MENU = [
     ['/church/alpha/', 'Alpha', "Explore life's big questions", '?', '#EEF0FF'],
     ['/church/discipleship-groups/', 'Discipleship groups', 'Midweek small groups', '♥', '#EDFFF6'],
     ['/church/services/', 'Watch &amp; Listen', 'Sermons &amp; live services', '▶', '#F5EDFF'],
+    ['/church/devotionals/', 'Weekly devotionals', 'Daily readings from Sunday', '☀', '#FFF6ED'],
     ['/church/life-events/', 'Life events', 'Weddings, funerals, baptisms', '❀', '#FFF0FD'],
   ] },
   { href: '/church/children-and-youth/', name: 'Children &amp; youth' },

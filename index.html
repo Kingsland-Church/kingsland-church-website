@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="assets/css/components.css?v=4">
 <link rel="stylesheet" href="/assets/css/heritage.css?v=4">
 <link rel="stylesheet" href="/assets/css/events.css?v=4">
+<link rel="stylesheet" href="/assets/css/devotional.css?v=1">
 
 <script>try { document.documentElement.classList.add('js-anim') } catch(e) {}</script>
 
@@ -187,6 +188,10 @@
               <span class="drop-icon" style="background:#F5EDFF;" aria-hidden="true">▶</span>
               <span class="drop-label">Watch &amp; Listen<small>Sermons &amp; live services</small></span>
             </a>
+            <a href="/church/devotionals/">
+              <span class="drop-icon" style="background:#FFF6ED;" aria-hidden="true">☀</span>
+              <span class="drop-label">Weekly devotionals<small>Daily readings from Sunday</small></span>
+            </a>
             <a href="/church/life-events/">
               <span class="drop-icon" style="background:#FFF0FD;" aria-hidden="true">❀</span>
               <span class="drop-label">Life events<small>Weddings, funerals, baptisms</small></span>
@@ -270,6 +275,7 @@
         <a href="/church/alpha/">Alpha</a>
         <a href="/church/discipleship-groups/">Discipleship groups</a>
         <a href="/church/services/">Watch &amp; Listen</a>
+        <a href="/church/devotionals/">Weekly devotionals</a>
         <a href="/church/life-events/">Life events</a>
       </div>
       <a href="/church/children-and-youth/">Children &amp; youth</a>
@@ -415,6 +421,22 @@
       <a class="hcard k5" href="/church/alpha/"><span class="tag">Explore</span><h3>Alpha</h3><p>Space to ask life's big questions over food — no pressure.</p></a>
       <a class="hcard k6" href="/church/sermons/"><span class="tag">Anytime</span><h3>Watch &amp; listen</h3><p>Sunday services live on YouTube, and our latest sermons any time.</p></a>
     </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TODAY'S DEVOTIONAL — filled in by assets/js/devotional.js
+     ============================================================ -->
+<section class="band" id="todays-devotional" aria-labelledby="today-title" hidden>
+  <div class="wrap today-dv">
+    <div>
+      <span class="eyebrow" id="today-label">Today's devotional</span>
+      <h2 id="today-title"></h2>
+      <p id="today-text"></p>
+      <a class="btn btn-primary" href="/church/devotionals/">Read this week's devotionals</a>
+    </div>
+    <div id="today-verse"></div>
   </div>
 </section>
 
@@ -616,5 +638,6 @@
 <script src="assets/js/main.js?v=4" defer></script>
 <script src="assets/js/social.js" defer></script>
 <script type="module" src="/assets/js/events.js?v=3"></script>
+<script type="module" src="/assets/js/devotional.js?v=1"></script>
 </body>
 </html>
