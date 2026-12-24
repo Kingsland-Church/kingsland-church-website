@@ -71,8 +71,8 @@
 .rf-lead { color: var(--color-muted); margin: var(--space-2) 0 var(--space-6); }
 .rf-results .wz-room-card { gap: 6px; }
 .rf-results .wz-room-card .btn { margin-top: auto; align-self: stretch; justify-content: center; text-align: center; white-space: normal; }
-.rf-time { font-weight: 700; color: var(--color-ink); }
-.rf-time span { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
+.rf-time { margin: var(--space-8) 0 var(--space-4); font-size: var(--text-xl); color: var(--color-ink); }
+.rf-time span { display: block; font-family: var(--font-body); font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
 .rf-facts, .rf-missing { font-size: var(--text-sm); color: var(--color-muted); }
 .rf-price { margin: var(--space-2) 0 var(--space-4); color: var(--color-ink); }
 .rf-price span { display: block; font-size: var(--text-sm); color: var(--color-muted); }

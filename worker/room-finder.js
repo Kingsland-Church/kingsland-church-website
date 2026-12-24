@@ -86,8 +86,9 @@ export function find(ask, rules, bookings, now) {
   let other = [];
   if (!rooms.length) {
     for (const t of starts) {
-      const r = best.find(x => free(x, t, t + length));
-      if (r && other.every(o => Math.abs(o.from - t) >= 60)) other.push({ from: t, to: t + length, ...card(r, t, t + length) });
+      if (other.some(o => Math.abs(o.from - t) < 60)) continue;
+      const open = best.filter(r => free(r, t, t + length));
+      if (open.length) other.push({ from: t, to: t + length, rooms: open.map(r => card(r, t, t + length)) });
       if (other.length === MAX_OTHER) break;
     }
     other.sort((a, b) => a.from - b.from);

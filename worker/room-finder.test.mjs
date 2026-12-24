@@ -48,7 +48,11 @@ test('the gap between bookings is kept clear', () => {
 test('when full, offers the nearest other times that day', () => {
   const r = go({}, cal(ev('20270114T100000', '20270114T120000', ALL)));
   assert.equal(r.result, 'full');
-  assert.deepEqual(r.other.map(o => [o.from, o.id]), [[720, 'ruth'], [780, 'ruth'], [840, 'ruth']]);
+  assert.deepEqual(r.other.map(o => [o.from, o.rooms[0].id]), [[720, 'ruth'], [780, 'ruth'], [840, 'ruth']]);
+});
+test('each other time lists every room that is free then, not only the best match', () => {
+  const r = go({ people: '50', for: 'performance' }, cal(ev('20270114T100000', '20270114T120000', ALL)));
+  assert.deepEqual(r.other.map(o => o.rooms.map(x => x.id)), Array(3).fill(['daniel', 'joshua-genesis']));
 });
 test('dates beyond the feed, or no feed, are never called free', () => {
   assert.deepEqual([go({ date: '2027-06-02' }).result, go({ date: '2027-06-02' }).why], ['unchecked', 'far']);

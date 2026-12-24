@@ -159,8 +159,7 @@ function choose(a, room, checked) {
 function roomCard(a, room, checked) {
   const from = room.from ?? minutes(a.from), to = room.to ?? minutes(a.to);
   return el('article', { class: 'wz-room-card' },
-    room.from != null && el('p', { class: 'rf-time' }, el('span', {}, 'Different time'), `${clock(from)} to ${clock(to)}`),
-    el('h4', { class: 'wz-room-name' }, roomName(room.id)),
+    el(room.from != null ? 'h5' : 'h4', { class: 'wz-room-name' }, roomName(room.id)),
     el('p', { class: 'rf-facts' }, facts(room.id)),
     room.missing.length > 0 && el('p', { class: 'rf-missing' }, 'Not listed for this room: ' + room.missing.map(n => NEEDS[n]).join(', ')),
     el('p', { class: 'rf-price' }, room.price ? [el('strong', {}, `${money(room.price.net)} + VAT`), el('span', {}, `${money(room.price.total)} in total for ${hours(to - from)}`)] : [el('strong', {}, 'Price on request'), el('span', {}, 'Our team will confirm it')]),
@@ -202,7 +201,9 @@ function show(a, d) {
       d.other.map(o => el('p', { class: 'rf-cheaper' }, `Flexible on time? ${roomName(o.id)} is ${money(o.price.net)} + VAT from ${clock(o.from)} to ${clock(o.to)}. `, press('Choose this time', 'rf-link', () => choose(a, o, true)))), short, foot];
   } else if (d.result === 'full') {
     out = d.other.length
-      ? [head(`${none} from ${asked}`, `You could move to a different time on ${longDate(a.date)}. The times below look free, but are provisional until our team confirms.`), grid(a, d.other, true), short, foot]
+      ? [head(`${none} from ${asked}`, `You could move to a different time on ${longDate(a.date)}. The times below look free, but are provisional until our team confirms.`), d.other.map(o => [
+        el('h4', { class: 'rf-time' }, el('span', {}, 'Different time'), `${clock(o.from)} to ${clock(o.to)}`),
+        grid(a, o.rooms.map(r => ({ ...r, from: o.from, to: o.to })), true)]), short, foot]
       : [head(`${none} for that long on ${longDate(a.date)}`, 'Go back to try another date, or ask our team to help.'), short, askUs(a)];
   } else if (d.result === 'unchecked') {
     const why = d.why === 'far' ? 'Our calendar doesn\'t reach that far ahead yet, so we can\'t tell what\'s free.' : 'We can\'t check what\'s free just now, so please choose a room and look in its calendar.';
