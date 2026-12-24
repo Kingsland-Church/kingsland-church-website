@@ -1,6 +1,6 @@
 // Cloudflare Workers config: serves this repo as a static site, plus a small
 // script (worker/) for the calendar files, live room figures, groups' next meetings, room finder, live stream check,
-// sermon list, contact form and written bus and train directions (needs the secret GOOGLE_ROUTES_KEY).
+// sermon list, weekly devotional, contact form and written bus and train directions (needs the secret GOOGLE_ROUTES_KEY).
 // Redirects live in _redirects and headers in _headers (both read by Cloudflare).
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -11,7 +11,7 @@
     "directory": ".",
     "binding": "ASSETS",
     // Only these paths run the script; everything else is served as files
-    "run_worker_first": ["/calendar/*", "/api/contact", "/api/groups-check", "/api/groups.json", "/api/journey.json", "/api/live.json", "/api/room-finder", "/api/room-rules-check", "/api/rooms.json", "/api/sermons.json"],
+    "run_worker_first": ["/calendar/*", "/api/contact", "/api/devotional.json", "/api/groups-check", "/api/groups.json", "/api/journey.json", "/api/live.json", "/api/room-finder", "/api/room-rules-check", "/api/rooms.json", "/api/sermons.json"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },

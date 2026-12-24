@@ -1,0 +1,70 @@
+/* Kingsland Church — devotional.css
+   Weekly devotionals page, and the parts of it shown on the home, sermons and
+   discipleship groups pages (assets/js/devotional.js). Load after heritage.css. */
+#todays-devotional[hidden], #sermon-clips[hidden], #group-guide[hidden], #dv-week[hidden],
+#sermon-summary[hidden], #study-guide[hidden], #earlier-weeks[hidden] { display: none; }
+.dv-from { margin-top: 10px; }
+.dv-from, .dv-small { font-size: 1.0625rem; color: var(--color-ink); }
+.dv-small { color: #54555D; font-size: 1rem; margin-top: var(--space-6); max-width: 68ch; }
+
+.dv-week { display: grid; grid-template-columns: minmax(230px, 300px) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; margin-top: var(--space-8); }
+.dv-days { display: grid; }
+.dv-days button { display: block; width: 100%; padding: 14px 16px; border: 0; border-top: 1px solid var(--color-line-2); background: none; text-align: left; color: var(--color-ink); font: inherit; cursor: pointer; }
+.dv-days button:last-child { border-bottom: 1px solid var(--color-line-2); }
+.dv-days button:hover { background: var(--color-bg-2); }
+.dv-days button[aria-pressed="true"] { background: var(--color-blue); color: #fff; border-color: var(--color-blue); }
+.dv-day { display: block; font-weight: 700; font-size: 1.0625rem; }
+.dv-name { display: block; font-size: 1rem; line-height: 1.35; }
+.dv-reading { max-width: 64ch; font-size: 1.1875rem; line-height: 1.7; }
+.dv-reading h3 { font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.2; margin: 4px 0 18px; }
+.dv-count { color: var(--color-gold-deep); font-weight: 600; font-size: 1.0625rem; }
+.dv-verse { margin: 28px 0; padding: 0; }
+.dv-verse blockquote { margin: 0; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.6; color: var(--color-dark); }
+.dv-verse figcaption { margin-top: 10px; font-size: 1.0625rem; }
+.dv-verse a { color: var(--color-blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.dv-reflect { padding: 22px 24px; border-radius: var(--radius-md); background: var(--color-warm); }
+.dv-reflect h4 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 6px; }
+
+.dv-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); margin-top: var(--space-8); font-size: 1.0625rem; line-height: 1.7; }
+.dv-two h3 { font-size: 1.375rem; margin-bottom: 8px; }
+.dv-prose p + p { margin-top: 1em; }
+.dv-points { list-style: none; margin: 0; padding: 0; }
+.dv-points li { padding: 18px 0; border-top: 1px solid var(--color-line-2); }
+.dv-points li:first-child { padding-top: 0; border-top: 0; }
+.dv-two ol { list-style: decimal; margin: 0 0 28px; padding-left: 1.4em; }
+.dv-two ol li { padding-left: 4px; margin-bottom: 12px; }
+.dv-readings { align-self: start; }
+.dv-readings .dv-verse { margin: 0 0 24px; }
+.dv-readings .dv-verse blockquote { font-size: 1.125rem; }
+.dv-earlier { list-style: none; margin: var(--space-6) 0 0; padding: 0; columns: 2; column-gap: clamp(32px, 5vw, 72px); }
+.dv-earlier li { break-inside: avoid; border-top: 1px solid var(--color-line-2); }
+.dv-earlier a { display: block; padding: 12px 0; color: var(--color-blue); font-weight: 600; font-size: 1.0625rem; }
+.dv-earlier a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Home page */
+.today-dv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.today-dv h2 { margin: 6px 0 14px; }
+.today-dv > div > p { font-size: 1.125rem; line-height: 1.7; }
+.today-dv .btn { margin-top: var(--space-6); }
+.today-dv .dv-verse { margin: 0; padding: clamp(24px, 4vw, 44px); border-radius: var(--radius-lg); background: var(--color-warm); }
+
+/* Sermon clips */
+.clip-list { list-style: none; margin: var(--space-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
+.clip-list video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; object-fit: cover; background: var(--color-dark); }
+.clip-list h3 { font-size: 1.125rem; margin-top: 10px; }
+
+.group-questions { list-style: decimal; max-width: 68ch; margin: var(--space-6) 0 0; padding-left: 1.4em; font-size: 1.125rem; line-height: 1.65; }
+.group-questions li { margin-bottom: 14px; padding-left: 4px; }
+
+@media (max-width: 880px) {
+  .dv-week, .dv-two, .today-dv { grid-template-columns: minmax(0, 1fr); }
+  .dv-week { gap: 20px; }
+  .dv-days { display: flex; gap: 8px; flex-wrap: wrap; }
+  .dv-days button, .dv-days button:last-child { width: auto; min-height: 44px; padding: 9px 15px; border: 1.5px solid #8C8778; border-radius: 99px; }
+  .dv-days button[aria-pressed="true"] { border-color: var(--color-blue); }
+  .dv-day { font-size: 1rem; }
+  .dv-name { display: none; } /* the title is at the top of the reading */
+  .dv-earlier { columns: 1; }
+  .clip-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(62vw, 240px); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+  .clip-list li { scroll-snap-align: start; }
+}
