@@ -135,7 +135,7 @@ test('the web address answers, and copes when Hallmaster is down', async t => {
   t.mock.method(console, 'error', () => {});
   const get = q => handleRoomFinder(new Request('https://x.test/api/room-finder' + q), {});
   const list = await (await get('')).json();
-  assert.deepEqual([list.rates.daniel, list.vat], [25, 20]);
+  assert.deepEqual([list.rates.daniel, list.vat, list.hours], [25, 20, SITE.times.map(t => t.open)]);
   assert.equal((await get('?date=bad')).status, 400);
   const r = await (await get('?' + new URLSearchParams({ ...THU, date: '2099-01-15' }))).json();
   assert.deepEqual([r.result, r.why], ['unchecked', 'feed']);

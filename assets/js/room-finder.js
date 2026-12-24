@@ -14,6 +14,7 @@ const CALENDAR = {
   peter: 37296, mary: 37302, hosea: 36375, amos: 36370, lydia: 37298, tabitha: 37299, martha: 37300
 };
 const NEEDS = { av: 'projector or TV', sound: 'sound system', aircon: 'air conditioning', private: 'private setting', catering: 'café catering' };
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const money = n => '£' + n.toFixed(2);
 
 function el(tag, attrs, ...kids) {
@@ -59,7 +60,7 @@ function go(n) {
   document.getElementById('rf-steps').scrollIntoView({ block: 'start' });
 }
 back.addEventListener('click', () => go(step - 1));
-restart.addEventListener('click', () => { form.reset(); go(0); });
+restart.addEventListener('click', () => { form.reset(); offerTimes(); go(0); });
 /* A tap on an occasion moves on. With a keyboard, the arrows only choose and Next moves on. */
 form.addEventListener('click', e => { if (step === 0 && e.target.name === 'for' && e.detail > 0) go(1); });
 
@@ -91,7 +92,7 @@ function read() {
   const chosen = form.querySelector('[name=for]:checked')?.closest('label');
   return {
     for: f.get('for') || '', occasion: chosen ? chosen.lastChild.textContent.trim() : '',
-    date: f.get('date'), from: f.get('from'), to: f.get('to'), people: String(f.get('people')).trim(), needs: f.getAll('needs')
+    date: f.get('date'), from: f.get('from') || '', to: f.get('to') || '', people: String(f.get('people')).trim(), needs: f.getAll('needs')
   };
 }
 
@@ -102,6 +103,7 @@ function check(a, move = true) {
     : step > 1 ? null
     : !a.date ? ['date', 'Please choose a date.']
     : a.date < today ? ['date', 'That date has passed. Please choose another.']
+    : closedOn(a.date) ? ['date', `We don't hire out rooms on ${DAYS[weekday(a.date)]}s. Please choose another day, or call us on ${PHONE}.`]
     : !a.from ? ['from', 'Please choose a start time.']
     : !a.to ? ['to', 'Please choose a finish time.']
     : a.to <= a.from ? ['to', 'The finish time needs to be after the start time.']
@@ -232,9 +234,39 @@ form.addEventListener('submit', async e => {
   go(3);
 });
 /* This happens while typing, so nothing moves just as someone presses the button */
-form.addEventListener('input', () => { if (tried) check(read(), false); });
+form.addEventListener('input', e => {
+  if (/^(date|from)$/.test(e.target.name)) offerTimes();
+  if (tried || closedOn(form.elements.date.value)) check(read(), false);
+  else if (e.target.name === 'date') document.getElementById('rf-when-problem').hidden = true;
+});
 
-/* Keep the price list further down the same as the rates the finder uses */
+/* Offer only the times rooms can be hired on the chosen day. Until a date is
+   chosen, or if the hours can't be loaded, more are offered and the server checks. */
+let openHours = null;
+const SLOTS = [...form.elements.from.options].filter(o => o.value).map(o => [o.value, o.text]);
+const weekday = date => new Date(date + 'T12:00:00Z').getUTCDay();
+const closedOn = date => !!(openHours && date && !openHours[weekday(date)]);
+function offerTimes() {
+  if (!openHours) return;
+  const { date, from, to } = form.elements;
+  const days = date.value ? [openHours[weekday(date.value)]].filter(Boolean) : openHours.filter(Boolean);
+  const open = Math.min(...days.map(d => d[0])), close = Math.max(...days.map(d => d[1]));
+  const fill = (select, ok) => {
+    const was = select.value;
+    select.replaceChildren(el('option', { value: '' }, 'Choose'), ...SLOTS.filter(([t]) => ok(minutes(t))).map(([t, text]) => el('option', { value: t }, text)));
+    select.value = was;
+    if (select.selectedIndex < 0) select.value = '';
+    select.disabled = !days.length;
+  };
+  fill(from, t => t >= open && t < close);
+  fill(to, t => t > (from.value ? minutes(from.value) : open) && t <= close);
+  document.getElementById('rf-times-note').textContent = (date.value && days.length ? `Rooms can be booked from ${clock(open)} until ${clock(close)} that day. ` : '') + 'Please include the time you need for setting up and clearing away.';
+}
+
+/* Keep the price list further down, and the times above, the same as the rules the finder uses */
 fetch('/api/room-finder').then(r => (r.ok ? r.json() : null)).then(d => {
-  if (d) document.querySelectorAll('[data-rate]').forEach(n => { const rate = d.rates[n.dataset.rate]; if (rate) n.textContent = `${money(rate)} + VAT/hr`; });
+  if (!d) return;
+  document.querySelectorAll('[data-rate]').forEach(n => { const rate = d.rates[n.dataset.rate]; if (rate) n.textContent = `${money(rate)} + VAT/hr`; });
+  openHours = d.hours;
+  offerTimes();
 }).catch(() => { /* leave the page as it is */ });
