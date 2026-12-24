@@ -68,10 +68,10 @@ export function clockTime(text) {
   if (half) h = h % 12 + (half === 'p' ? 12 : 0);
   return h > 24 || min > 59 || h * 60 + min > 1440 ? BAD : h * 60 + min;
 }
-const yes = text => /^(y|yes|true|x|✓)$/i.test(text);
+export const yes = text => /^(y|yes|true|x|✓)$/i.test(text);
 
 // Rows as objects, keyed by the words at the start of each heading
-function table(text, columns) {
+export function table(text, columns) {
   const [head = [], ...rows] = csv(text);
   const at = Object.entries(columns).map(([key, start]) => {
     const i = head.findIndex(h => h.toLowerCase().startsWith(start));
@@ -156,7 +156,7 @@ export function readSheet(tabs) {
 }
 
 /* ---------- Loading ---------- */
-async function tab(id, gid) {
+export async function tab(id, gid) {
   const res = await fetch(`https://docs.google.com/spreadsheets/d/${id}/export?format=csv&gid=${gid}`, { signal: AbortSignal.timeout(8000) });
   // A sheet that isn't shared answers with a sign-in page instead
   if (!res.ok || !/text\/csv/.test(res.headers.get('Content-Type') || '')) throw new Error(`can't be opened (${res.status}). Is the sheet shared so anyone with the link can view it?`);

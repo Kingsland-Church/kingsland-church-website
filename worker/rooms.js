@@ -33,8 +33,13 @@ const MIN_SLOT = 60; // shortest gap worth offering, in minutes
 // All times are UK wall-clock times held as whole minutes, so there is no
 // daylight-saving arithmetic to get wrong.
 export function parseFeed(text) {
+  return readEvents(text, (event, s, e) => [s, e, roomIds(event)]).sort((a, b) => a[0] - b[0]);
+}
+
+// Calls keep(event text, start, end) for every booking that isn't cancelled.
+export function readEvents(text, keep) {
   if (!text.includes('BEGIN:VCALENDAR')) throw new Error('Not a calendar');
-  const bookings = [];
+  const kept = [];
   let pos = text.indexOf('BEGIN:VEVENT');
   while (pos !== -1) {
     const next = text.indexOf('BEGIN:VEVENT', pos + 1);
@@ -46,13 +51,13 @@ export function parseFeed(text) {
     if (!start || !end || event.includes('\nSTATUS:CANCELLED')) continue;
     const s = toMinutes(start[1]);
     const e = toMinutes(end[1]);
-    if (e > s) bookings.push([s, e, roomIds(event)]);
+    if (e > s) kept.push(keep(event, s, e));
   }
-  return bookings.sort((a, b) => a[0] - b[0]);
+  return kept;
 }
 
 // Hallmaster puts the rooms on the last line of the description: "Daniel\\, Ruth".
-function roomIds(event) {
+export function roomIds(event) {
   const line = /\nDESCRIPTION[^:\r\n]*:(.*)/.exec(event.replace(/\r?\n[ \t]/g, ''));
   if (!line) return [];
   return line[1].split('\\n').pop().split('\\,').map((name) => ROOMS[name.trim()]).filter(Boolean);
@@ -211,13 +216,15 @@ export async function getBookings() {
   return kept.bookings;
 }
 
-async function load(url) {
+export const loadFeed = (parse) => load(FEED, parse);
+
+async function load(url, parse = parseFeed) {
   const res = await fetch(url, {
     signal: AbortSignal.timeout(15000),
     cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': CACHE_SECONDS, '300-599': 0 } },
   });
   if (!res.ok) throw new Error(`Hallmaster answered ${res.status}`);
-  return parseFeed(await res.text());
+  return parse(await res.text());
 }
 
 export async function handleRooms(request, env, ctx) {
