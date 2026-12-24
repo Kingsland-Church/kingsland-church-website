@@ -15,6 +15,9 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
+  // The Google Sheet staff edit: room rates, hours and other hire rules (worker/room-rules.js).
+  // It must be shared as "Anyone with the link: Viewer", or no prices are shown.
+  "vars": { "RULES_SHEET": "14LOoszfWsYkB_bFPW3NS2cziu3ckUmu6fjPFw5x0tVE" },
   // Contact form emails. Sending starts working once kingsland.org.uk is switched on in
   // Cloudflare > Email Service and connect@kingsland.org.uk is a verified address there.
   "send_email": [
@@ -27,5 +30,7 @@
     { "name": "ROOMS_LIMIT", "namespace_id": "1003", "simple": { "limit": 30, "period": 60 } }
   ],
   // Needed for branch/PR previews (npx wrangler preview)
-  "previews": {}
+  "previews": {
+    "vars": { "RULES_SHEET": "14LOoszfWsYkB_bFPW3NS2cziu3ckUmu6fjPFw5x0tVE" }
+  }
 }
