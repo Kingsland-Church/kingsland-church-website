@@ -202,7 +202,7 @@ function show(a, d) {
       d.other.map(o => el('p', { class: 'rf-cheaper' }, `Flexible on time? ${roomName(o.id)} is ${money(o.price.net)} + VAT from ${clock(o.from)} to ${clock(o.to)}. `, press('Choose this time', 'rf-link', () => choose(a, o, true)))), short, foot];
   } else if (d.result === 'full') {
     out = d.other.length
-      ? [head(`${none} from ${asked}`, `You could move to a different time on the same day, ${longDate(a.date)}. These look free, and are provisional until our team confirms.`), grid(a, d.other, true), short, foot]
+      ? [head(`${none} from ${asked}`, `You could move to a different time on ${longDate(a.date)}. The times below look free, but are provisional until our team confirms.`), grid(a, d.other, true), short, foot]
       : [head(`${none} for that long on ${longDate(a.date)}`, 'Go back to try another date, or ask our team to help.'), short, askUs(a)];
   } else if (d.result === 'unchecked') {
     const why = d.why === 'far' ? 'Our calendar doesn\'t reach that far ahead yet, so we can\'t tell what\'s free.' : 'We can\'t check what\'s free just now, so please choose a room and look in its calendar.';

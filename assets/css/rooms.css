@@ -70,7 +70,7 @@
 .rf-results h3 { font-size: var(--text-3xl); color: var(--color-ink); }
 .rf-lead { color: var(--color-muted); margin: var(--space-2) 0 var(--space-6); }
 .rf-results .wz-room-card { gap: 6px; }
-.rf-results .wz-room-card .btn { margin-top: auto; align-self: stretch; justify-content: center; text-align: center; }
+.rf-results .wz-room-card .btn { margin-top: auto; align-self: stretch; justify-content: center; text-align: center; white-space: normal; }
 .rf-time { font-weight: 700; color: var(--color-ink); }
 .rf-time span { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
 .rf-facts, .rf-missing { font-size: var(--text-sm); color: var(--color-muted); }
