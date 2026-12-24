@@ -4,12 +4,11 @@
    A room is never called booked or confirmed here: our team does that in Hallmaster. */
 const form = document.getElementById('room-finder');
 const results = document.getElementById('rf-results');
-const summary = document.getElementById('rf-summary');
+const book = document.getElementById('rf-book');
 const button = document.getElementById('rf-submit');
 const SHOWN = 3;
 const PHONE = '01206 508948';
-/* Each room's number in Hallmaster (startRoom in its embed link). A room without
-   one opens the calendar for all rooms. */
+/* Each room's number in Hallmaster: startRoom in its embed link. A new room needs one. */
 const CALENDAR = {
   daniel: 35164, 'joshua-genesis': 37301, john: 37297, samuel: 36380, ruth: 35165, joel: 35166, esther: 35167,
   peter: 37296, mary: 37302, hosea: 36375, amos: 36370, lydia: 37298, tabitha: 37299, martha: 37300
@@ -35,11 +34,41 @@ const longDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { w
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
 form.elements.date.min = today;
 
+/* One step at a time: occasion, date, needs, rooms, then the chosen room's calendar */
+const steps = document.querySelectorAll('#find-your-room [data-step]');
+const back = document.getElementById('rf-back');
+const restart = document.getElementById('rf-restart');
+const calendarSection = document.getElementById('availability');
+let step = 0;
+const label = () => { button.textContent = step === 2 ? 'Show me the rooms' : 'Next'; };
+function go(n) {
+  step = n;
+  steps.forEach((s, i) => { s.hidden = i !== n; });
+  form.hidden = n > 2;
+  document.querySelectorAll('#rf-steps li').forEach((li, i) => {
+    li.classList.toggle('done', i < n);
+    if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+  });
+  document.getElementById('rf-nav').hidden = n === 0;
+  restart.hidden = n < 3;
+  /* The calendar for all rooms would only repeat the one in the last step */
+  calendarSection.hidden = n === 4;
+  if (n < 4) book.replaceChildren();
+  label();
+  steps[n].querySelector('legend, h3').focus({ preventScroll: true });
+  document.getElementById('rf-steps').scrollIntoView({ block: 'start' });
+}
+back.addEventListener('click', () => go(step - 1));
+restart.addEventListener('click', () => { form.reset(); go(0); });
+/* A tap on an occasion moves on. With a keyboard, the arrows only choose and Next moves on. */
+form.addEventListener('click', e => { if (step === 0 && e.target.name === 'for' && e.detail > 0) go(1); });
+document.querySelectorAll('a[href="#availability"]').forEach(a => a.addEventListener('click', () => { calendarSection.hidden = false; }));
+
 function read() {
   const f = new FormData(form);
-  const label = form.querySelector('[name=for]:checked')?.closest('label');
+  const chosen = form.querySelector('[name=for]:checked')?.closest('label');
   return {
-    for: f.get('for') || '', occasion: label ? label.lastChild.textContent.trim() : '',
+    for: f.get('for') || '', occasion: chosen ? chosen.lastChild.textContent.trim() : '',
     date: f.get('date'), from: f.get('from'), to: f.get('to'), people: String(f.get('people')).trim(), needs: f.getAll('needs')
   };
 }
@@ -47,20 +76,20 @@ function read() {
 /* Say what's missing in words, next to the question */
 let tried = false;
 function check(a, move = true) {
-  const when = !a.date ? ['date', 'Please choose a date.']
+  const bad = step === 0 ? (!a.for && ['for', 'Please choose the closest match.'])
+    : step > 1 ? null
+    : !a.date ? ['date', 'Please choose a date.']
     : a.date < today ? ['date', 'That date has passed. Please choose another.']
     : !a.from ? ['from', 'Please choose a start time.']
     : !a.to ? ['to', 'Please choose a finish time.']
     : a.to <= a.from ? ['to', 'The finish time needs to be after the start time.']
     : !(/^\d{1,4}$/.test(a.people) && +a.people) ? ['people', 'Please tell us how many people are coming.'] : null;
-  const show = (id, text) => { const n = document.getElementById(id); n.textContent = text || ''; n.hidden = !text; };
-  show('rf-for-problem', a.for ? '' : 'Please choose the closest match.');
-  show('rf-when-problem', when && when[1]);
-  ['date', 'from', 'to', 'people'].forEach(k => form.elements[k].setAttribute('aria-invalid', String(!!when && when[0] === k)));
-  if (!move) return;
-  if (!a.for) form.querySelector('[name=for]').focus();
-  else if (when) form.elements[when[0]].focus();
-  return a.for && !when;
+  const say = (id, text) => { const n = document.getElementById(id); n.textContent = text || ''; n.hidden = !text; };
+  say('rf-for-problem', step === 0 && bad && bad[1]);
+  say('rf-when-problem', step === 1 && bad && bad[1]);
+  ['date', 'from', 'to', 'people'].forEach(k => form.elements[k].setAttribute('aria-invalid', String(!!bad && bad[0] === k)));
+  if (bad && move) form.querySelector(`[name=${bad[0]}]`).focus();
+  return !bad;
 }
 
 /* What goes into the contact form when someone asks our team instead */
@@ -83,31 +112,24 @@ function askUs(a) {
   return el('div', { class: 'rf-actions' }, link, el('a', { class: 'btn btn-light', href: 'tel:' + PHONE.replace(' ', '') }, 'Call ' + PHONE));
 }
 
-/* Show one room's month, or every room. The frame is replaced rather than pointed
-   elsewhere, so the Back button still leaves the page. */
-const allRooms = document.getElementById('wz-hm-iframe').src;
-function openCalendar(id) {
-  const old = document.getElementById('wz-hm-iframe');
-  const src = CALENDAR[id] ? allRooms.replace('startRoom=0', `startRoom=${CALENDAR[id]}&startView=dayGridMonth&firstDay=1`) : allRooms;
-  if (old.src === src) return;
-  const frame = old.cloneNode();
-  frame.src = src;
-  frame.title = CALENDAR[id] ? `Booking calendar for ${roomName(id)}` : 'Room availability and booking calendar';
-  old.replaceWith(frame);
-}
-
-/* Hallmaster's form can't be filled in from here, so go straight to its calendar
-   with one reminder of what to pick, and nothing to copy */
+/* The last step: the chosen room's month in Hallmaster. Its links can't open on a
+   date or fill in the form, so say exactly where to go and what to press. */
 function choose(a, room, checked) {
-  const from = room.from ?? minutes(a.from), to = room.to ?? minutes(a.to);
-  summary.replaceChildren(
-    el('h3', {}, `${roomName(room.id)}, ${longDate(a.date)}, ${clock(from)} to ${clock(to)}`),
-    el('p', {}, `${CALENDAR[room.id] ? `This calendar is for ${roomName(room.id)}. Find your date` : 'Find this in the calendar'} and press the + to send your request. ${checked ? '' : 'We couldn\'t check this date, so please make sure it\'s free. '}It's only booked once our team confirms it.`)
-  );
-  openCalendar(room.id);
-  summary.hidden = false;
-  summary.focus({ preventScroll: true });
-  summary.scrollIntoView({ block: 'start' });
+  const name = roomName(room.id), from = room.from ?? minutes(a.from), to = room.to ?? minutes(a.to);
+  const [y, m, d] = a.date.split('-').map(Number);
+  const ahead = (y - +today.slice(0, 4)) * 12 + m - +today.slice(5, 7);
+  const [day, month] = [{ weekday: 'long', day: 'numeric' }, { month: 'long', year: 'numeric' }].map(o => new Intl.DateTimeFormat('en-GB', { ...o, timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d))));
+  const frame = el('iframe', { src: `https://v2.hallmaster.co.uk/Scheduler/View/14999?startRoom=${CALENDAR[room.id]}&startView=dayGridMonth&firstDay=1`, title: `Booking calendar for ${name}` });
+  book.replaceChildren(
+    el('div', { class: 'rf-summary' },
+      el('h3', { tabindex: '-1' }, `Request ${name}: ${longDate(a.date)}, ${clock(from)} to ${clock(to)}`),
+      el('ol', {},
+        ahead > 0 && el('li', {}, `Move the calendar on ${ahead} month${ahead === 1 ? '' : 's'}, to `, el('strong', {}, month), '.'),
+        el('li', {}, 'Press the + on ', el('strong', {}, day), '.'),
+        el('li', {}, 'Fill in the form with your times, ', el('strong', {}, `${clock(from)} to ${clock(to)}`), ', and send it.')),
+      el('p', { class: 'rf-note' }, `${checked ? '' : 'We couldn\'t check this date, so please make sure it\'s free. '}It's only booked once our team confirms it.`)),
+    el('div', { class: 'wz-avail-embed' }, frame));
+  go(4);
 }
 
 function roomCard(a, room, checked) {
@@ -141,7 +163,7 @@ const PERSON = {
 
 function show(a, d) {
   const when = `${longDate(a.date)}, ${clock(minutes(a.from))} to ${clock(minutes(a.to))}`;
-  const head = (title, text) => [el('h3', {}, title), text && el('p', { class: 'rf-lead' }, text)];
+  const head = (title, text) => [el('h3', { tabindex: '-1' }, title), text && el('p', { class: 'rf-lead' }, text)];
   const short = (d.short || []).slice(0, 1).map(s => el('p', { class: 'rf-note' }, `${roomName(s.id)} also looks free, but needs to be hired for at least ${hours(s.hours * 60)} at that time.`));
   const foot = [
     d.quiet && el('p', { class: 'rf-note' }, 'We have very little booked that day, so the building may be closed. Our team will let you know.'),
@@ -155,9 +177,9 @@ function show(a, d) {
   } else if (d.result === 'full') {
     out = d.other.length
       ? [head('Nothing suitable is free then', `But these times look free on ${longDate(a.date)}. They're provisional until our team confirms.`), grid(a, d.other, true), short, foot]
-      : [head('Nothing suitable is free that day', 'Try another date above, or ask our team to help.'), short, askUs(a)];
+      : [head('Nothing suitable is free that day', 'Go back to try another date, or ask our team to help.'), short, askUs(a)];
   } else if (d.result === 'unchecked') {
-    const why = d.why === 'far' ? 'Our calendar doesn\'t reach that far ahead yet, so we can\'t tell what\'s free.' : 'We can\'t check what\'s free just now, so please look in the calendar below.';
+    const why = d.why === 'far' ? 'Our calendar doesn\'t reach that far ahead yet, so we can\'t tell what\'s free.' : 'We can\'t check what\'s free just now, so please choose a room and look in its calendar.';
     out = d.rooms.length ? [head('These rooms would suit you', why), grid(a, d.rooms, false), foot, askUs(a)] : [head('Please ask our team', why), askUs(a)];
   } else if (d.result === 'person') {
     out = [head('Let\'s talk about this one', PERSON[d.why](a, d)), askUs(a)];
@@ -172,31 +194,23 @@ form.addEventListener('submit', async e => {
   const a = read();
   tried = true;
   if (!check(a)) return;
+  tried = false;
+  if (step < 2) return go(step + 1);
   button.disabled = true;
   button.textContent = 'Checking…';
-  summary.hidden = true;
   try {
     const q = new URLSearchParams({ date: a.date, from: a.from, to: a.to, people: a.people, for: a.for, needs: a.needs.join(',') });
     const r = await fetch('/api/room-finder?' + q, { signal: AbortSignal.timeout(20000) });
     if (!r.ok) throw new Error(r.status);
     show(a, await r.json());
   } catch (err) {
-    results.replaceChildren(el('h3', {}, 'We couldn\'t check that'), el('p', { class: 'rf-lead' }, err.message === '429' ? 'That\'s a lot of searches in a short time. Please wait a minute and try again.' : 'Please try again in a moment, use the calendar below, or ask our team.'), askUs(a));
+    results.replaceChildren(el('h3', { tabindex: '-1' }, 'We couldn\'t check that'), el('p', { class: 'rf-lead' }, err.message === '429' ? 'That\'s a lot of searches in a short time. Please wait a minute and try again.' : 'Please try again in a moment, use the calendar further down, or ask our team.'), askUs(a));
   }
-  results.hidden = false;
   button.disabled = false;
-  button.textContent = 'Show me the rooms';
-  results.focus({ preventScroll: true });
-  results.scrollIntoView({ block: 'start' });
+  go(3);
 });
-/* An answer on screen always matches the questions above it. This happens while
-   typing, so nothing moves just as someone presses the button. */
-form.addEventListener('input', () => {
-  results.hidden = true;
-  summary.hidden = true;
-  openCalendar();
-  if (tried) check(read(), false);
-});
+/* This happens while typing, so nothing moves just as someone presses the button */
+form.addEventListener('input', () => { if (tried) check(read(), false); });
 
 /* Keep the price list further down the same as the rates the finder uses */
 fetch('/api/room-finder').then(r => (r.ok ? r.json() : null)).then(d => {
