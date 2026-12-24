@@ -179,7 +179,7 @@ function grid(a, rooms, checked) {
 const PERSON = {
   size: a => `${a.people} people is more than our largest room holds, but please talk to us and we'll see how we can help.`,
   closed: a => `We don't usually hire rooms out on a ${longDate(a.date).split(' ')[0].replace(',', '')}, so please ask our team.`,
-  hours: (a, d) => `Our usual hours that day are ${clock(d.open[0])} to ${clock(d.open[1])}. Please ask our team about other times.`,
+  hours: (a, d) => `Rooms can be booked from ${clock(d.open[0])} until ${clock(d.open[1])} that day. Please ask our team about other times.`,
   occasion: (a, d) => d.note || 'Our team would like to talk this one through with you.'
 };
 

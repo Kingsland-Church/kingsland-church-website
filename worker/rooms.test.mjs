@@ -33,7 +33,7 @@ test('a day with almost no bookings counts as closed', () => {
 test('room percentage does not double count overlaps', () => {
   const b = cal(ev('20270109T0900', '20270109T1300'), ev('20270109T1000', '20270109T1100'), ev('20270109T1200', '20270109T1300'));
   const r = summarise(b, at('2027-01-09T08:00:00Z')).rooms.daniel;
-  assert.deepEqual(r, { freePercent: 50, nextFree: 'today 1pm' });
+  assert.deepEqual(r, { freePercent: 38, nextFree: 'today 1pm' }); // 4 of the 6.5 hours are booked
 });
 test('next free ignores gaps under an hour and says now when free', () => {
   const b = cal(ev('20270105T0900', '20270105T1000'), ev('20270105T1030', '20270105T1200'), ...open('20270105'));

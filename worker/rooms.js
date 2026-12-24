@@ -16,10 +16,11 @@ const ROOM_IDS = Object.values(ROOMS);
 const TOTAL_ROOMS = ROOM_IDS.length;
 const CACHE_SECONDS = 300;
 
-// Published building hours, in minutes after midnight (index 0 = Sunday).
+// When rooms can be hired, in minutes after midnight (index 0 = Sunday). The building
+// itself closes half an hour later: 10pm on weekdays, 4pm on Saturdays.
 // Sundays are left out because the building is used for services.
-const WEEKDAY = [510, 1200];
-const HOURS = [null, WEEKDAY, WEEKDAY, WEEKDAY, WEEKDAY, WEEKDAY, [540, 1020]];
+const WEEKDAY = [510, 1290];
+const HOURS = [null, WEEKDAY, WEEKDAY, WEEKDAY, WEEKDAY, WEEKDAY, [540, 930]];
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 // The heart of each part of the day, so set-up and pack-down time does not skew it.
@@ -139,7 +140,7 @@ function quietTimes(venue, now) {
     if (days.length < 3) continue;
     for (const part of Object.keys(PARTS)) {
       if (wd === 6 && part === 'evening') continue; // closed
-      const [from, to] = PARTS[part];
+      const from = PARTS[part][0], to = Math.min(PARTS[part][1], HOURS[wd][1]);
       let used = 0;
       for (const d of days) for (const [s, e, ids] of soon) used += overlap(s, e, d + from, d + to) * (ids.length || 1);
       slots.push({ day: DAYS[wd], part, load: used / (days.length * (to - from)) });
