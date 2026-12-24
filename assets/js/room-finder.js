@@ -8,6 +8,9 @@ const summary = document.getElementById('rf-summary');
 const button = document.getElementById('rf-submit');
 const SHOWN = 3;
 const PHONE = '01206 508948';
+/* Each room's number in Hallmaster (startRoom in its embed link). A room without
+   one opens the calendar for all rooms. */
+const CALENDAR = { daniel: 35164, 'joshua-genesis': 37301 };
 const NEEDS = { av: 'projector or TV', sound: 'sound system', aircon: 'air conditioning', private: 'private setting', catering: 'café catering' };
 const money = n => '£' + n.toFixed(2);
 
@@ -77,14 +80,28 @@ function askUs(a) {
   return el('div', { class: 'rf-actions' }, link, el('a', { class: 'btn btn-light', href: 'tel:' + PHONE.replace(' ', '') }, 'Call ' + PHONE));
 }
 
+/* Show one room's month, or every room. The frame is replaced rather than pointed
+   elsewhere, so the Back button still leaves the page. */
+const allRooms = document.getElementById('wz-hm-iframe').src;
+function openCalendar(id) {
+  const old = document.getElementById('wz-hm-iframe');
+  const src = CALENDAR[id] ? allRooms.replace('startRoom=0', `startRoom=${CALENDAR[id]}&startView=dayGridMonth&firstDay=1`) : allRooms;
+  if (old.src === src) return;
+  const frame = old.cloneNode();
+  frame.src = src;
+  frame.title = CALENDAR[id] ? `Booking calendar for ${roomName(id)}` : 'Room availability and booking calendar';
+  old.replaceWith(frame);
+}
+
 /* Hallmaster's form can't be filled in from here, so go straight to its calendar
    with one reminder of what to pick, and nothing to copy */
 function choose(a, room, checked) {
   const from = room.from ?? minutes(a.from), to = room.to ?? minutes(a.to);
   summary.replaceChildren(
     el('h3', {}, `${roomName(room.id)}, ${longDate(a.date)}, ${clock(from)} to ${clock(to)}`),
-    el('p', {}, `Find this in the calendar and press the + to send your request. ${checked ? '' : 'We couldn\'t check this date, so please make sure it\'s free. '}It's only booked once our team confirms it.`)
+    el('p', {}, `${CALENDAR[room.id] ? `This calendar is for ${roomName(room.id)}. Find your date` : 'Find this in the calendar'} and press the + to send your request. ${checked ? '' : 'We couldn\'t check this date, so please make sure it\'s free. '}It's only booked once our team confirms it.`)
   );
+  openCalendar(room.id);
   summary.hidden = false;
   summary.focus({ preventScroll: true });
   summary.scrollIntoView({ block: 'start' });
@@ -174,6 +191,7 @@ form.addEventListener('submit', async e => {
 form.addEventListener('input', () => {
   results.hidden = true;
   summary.hidden = true;
+  openCalendar();
   if (tried) check(read(), false);
 });
 
