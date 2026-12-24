@@ -3,8 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseFeed, londonMinutes } from './rooms.js';
 import { find, price, readRequest, handleRoomFinder } from './room-finder.js';
-import { BUILT_IN, readSheet, clockTime, csv, getRules } from './room-rules.js';
+import { BUILT_IN as SITE, readSheet, clockTime, csv, getRules } from './room-rules.js';
 
+// Hours and gap are fixed here, so changing the site's own doesn't break these tests
+const BUILT_IN = { ...SITE, gap: 0, times: [null, ...Array(5).fill([510, 1200]), [540, 1020]].map(open => ({ open, peak: null })) };
 const ev = (s, e, rooms = 'Daniel') => `BEGIN:VEVENT\r\nDESCRIPTION:Jane Hirer\\nhttps://x/1\\n${rooms}\r\nDTEND;TZID=Europe/London:${e}\r\nDTSTART;TZID=Europe/London:${s}\r\nSUMMARY:Jane Hirer\r\nEND:VEVENT\r\n`;
 const cal = (...e) => parseFeed('BEGIN:VCALENDAR\r\n' + e.join('') + ev('20270601T090000', '20270601T100000') + 'END:VCALENDAR');
 const now = londonMinutes(new Date('2027-01-04T09:00:00Z'));
@@ -46,7 +48,11 @@ test('the gap between bookings is kept clear', () => {
 test('when full, offers the nearest other times that day', () => {
   const r = go({}, cal(ev('20270114T100000', '20270114T120000', ALL)));
   assert.equal(r.result, 'full');
-  assert.deepEqual(r.other.map(o => [o.from, o.id]), [[720, 'ruth'], [780, 'ruth'], [840, 'ruth']]);
+  assert.deepEqual(r.other.map(o => [o.from, o.rooms[0].id]), [[720, 'ruth'], [780, 'ruth'], [840, 'ruth']]);
+});
+test('each other time lists every room that is free then, not only the best match', () => {
+  const r = go({ people: '50', for: 'performance' }, cal(ev('20270114T100000', '20270114T120000', ALL)));
+  assert.deepEqual(r.other.map(o => o.rooms.map(x => x.id)), Array(3).fill(['daniel', 'joshua-genesis']));
 });
 test('dates beyond the feed, or no feed, are never called free', () => {
   assert.deepEqual([go({ date: '2027-06-02' }).result, go({ date: '2027-06-02' }).why], ['unchecked', 'far']);
@@ -133,7 +139,7 @@ test('the web address answers, and copes when Hallmaster is down', async t => {
   t.mock.method(console, 'error', () => {});
   const get = q => handleRoomFinder(new Request('https://x.test/api/room-finder' + q), {});
   const list = await (await get('')).json();
-  assert.deepEqual([list.rates.daniel, list.vat], [25, 20]);
+  assert.deepEqual([list.rates.daniel, list.vat, list.hours], [25, 20, SITE.times.map(t => t.open)]);
   assert.equal((await get('?date=bad')).status, 400);
   const r = await (await get('?' + new URLSearchParams({ ...THU, date: '2099-01-15' }))).json();
   assert.deepEqual([r.result, r.why], ['unchecked', 'feed']);

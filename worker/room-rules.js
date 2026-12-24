@@ -30,10 +30,11 @@ export const BUILT_IN = {
     room('tabitha', 7, 12.15, ['private', 'aircon'], ['meeting', 'private']),
     room('martha', 7, 12.15, ['private', 'aircon'], ['meeting', 'private'])
   ],
+  // Bookings must end by the second time; the building closes half an hour later.
   // Minutes after midnight, Sunday first. null = not hired out through the website.
-  times: [null, [510, 1200], [510, 1200], [510, 1200], [510, 1200], [510, 1200], [540, 1020]].map(open => ({ open, peak: null })),
+  times: [null, [510, 1290], [510, 1290], [510, 1290], [510, 1290], [510, 1290], [540, 930]].map(open => ({ open, peak: null })),
   person: {}, // occasion -> what to tell the customer when a person should handle it
-  gap: 0,     // minutes kept clear either side of other bookings
+  gap: 15,    // minutes kept clear either side of other bookings
   vat: 20,
   problems: []
 };

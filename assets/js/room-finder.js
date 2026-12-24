@@ -14,6 +14,7 @@ const CALENDAR = {
   peter: 37296, mary: 37302, hosea: 36375, amos: 36370, lydia: 37298, tabitha: 37299, martha: 37300
 };
 const NEEDS = { av: 'projector or TV', sound: 'sound system', aircon: 'air conditioning', private: 'private setting', catering: 'café catering' };
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const money = n => '£' + n.toFixed(2);
 
 function el(tag, attrs, ...kids) {
@@ -59,7 +60,7 @@ function go(n) {
   document.getElementById('rf-steps').scrollIntoView({ block: 'start' });
 }
 back.addEventListener('click', () => go(step - 1));
-restart.addEventListener('click', () => { form.reset(); go(0); });
+restart.addEventListener('click', () => { form.reset(); offerTimes(); go(0); });
 /* A tap on an occasion moves on. With a keyboard, the arrows only choose and Next moves on. */
 form.addEventListener('click', e => { if (step === 0 && e.target.name === 'for' && e.detail > 0) go(1); });
 
@@ -91,7 +92,7 @@ function read() {
   const chosen = form.querySelector('[name=for]:checked')?.closest('label');
   return {
     for: f.get('for') || '', occasion: chosen ? chosen.lastChild.textContent.trim() : '',
-    date: f.get('date'), from: f.get('from'), to: f.get('to'), people: String(f.get('people')).trim(), needs: f.getAll('needs')
+    date: f.get('date'), from: f.get('from') || '', to: f.get('to') || '', people: String(f.get('people')).trim(), needs: f.getAll('needs')
   };
 }
 
@@ -102,6 +103,7 @@ function check(a, move = true) {
     : step > 1 ? null
     : !a.date ? ['date', 'Please choose a date.']
     : a.date < today ? ['date', 'That date has passed. Please choose another.']
+    : closedOn(a.date) ? ['date', `We don't hire out rooms on ${DAYS[weekday(a.date)]}s. Please choose another day, or call us on ${PHONE}.`]
     : !a.from ? ['from', 'Please choose a start time.']
     : !a.to ? ['to', 'Please choose a finish time.']
     : a.to <= a.from ? ['to', 'The finish time needs to be after the start time.']
@@ -157,12 +159,11 @@ function choose(a, room, checked) {
 function roomCard(a, room, checked) {
   const from = room.from ?? minutes(a.from), to = room.to ?? minutes(a.to);
   return el('article', { class: 'wz-room-card' },
-    room.from != null && el('p', { class: 'rf-time' }, `${clock(from)} to ${clock(to)}`),
-    el('h4', { class: 'wz-room-name' }, roomName(room.id)),
+    el(room.from != null ? 'h5' : 'h4', { class: 'wz-room-name' }, roomName(room.id)),
     el('p', { class: 'rf-facts' }, facts(room.id)),
     room.missing.length > 0 && el('p', { class: 'rf-missing' }, 'Not listed for this room: ' + room.missing.map(n => NEEDS[n]).join(', ')),
     el('p', { class: 'rf-price' }, room.price ? [el('strong', {}, `${money(room.price.net)} + VAT`), el('span', {}, `${money(room.price.total)} in total for ${hours(to - from)}`)] : [el('strong', {}, 'Price on request'), el('span', {}, 'Our team will confirm it')]),
-    press(`Choose ${roomName(room.id)}`, 'btn btn-primary btn-sm', () => choose(a, room, checked)));
+    press(`Choose ${roomName(room.id)}${room.from != null ? ' at ' + clock(from) : ''}`, 'btn btn-primary btn-sm', () => choose(a, room, checked)));
 }
 function grid(a, rooms, checked) {
   const box = el('div', { class: 'wz-rooms-grid' }, rooms.slice(0, SHOWN).map(r => roomCard(a, r, checked)));
@@ -179,18 +180,20 @@ function grid(a, rooms, checked) {
 const PERSON = {
   size: a => `${a.people} people is more than our largest room holds, but please talk to us and we'll see how we can help.`,
   closed: a => `We don't usually hire rooms out on a ${longDate(a.date).split(' ')[0].replace(',', '')}, so please ask our team.`,
-  hours: (a, d) => `Our usual hours that day are ${clock(d.open[0])} to ${clock(d.open[1])}. Please ask our team about other times.`,
+  hours: (a, d) => `Rooms can be booked from ${clock(d.open[0])} until ${clock(d.open[1])} that day. Please ask our team about other times.`,
   occasion: (a, d) => d.note || 'Our team would like to talk this one through with you.'
 };
 
 function show(a, d) {
   const when = `${longDate(a.date)}, ${clock(minutes(a.from))} to ${clock(minutes(a.to))}`;
   const head = (title, text) => [el('h3', { tabindex: '-1' }, title), text && el('p', { class: 'rf-lead' }, text)];
-  const short = (d.short || []).slice(0, 1).map(s => el('p', { class: 'rf-note' }, `${roomName(s.id)} also looks free, but needs to be hired for at least ${hours(s.hours * 60)} at that time.`));
+  const short = (d.short || []).slice(0, 1).map(s => el('p', { class: 'rf-note' }, `${roomName(s.id)}${d.result === 'rooms' ? ' also looks free' : ' isn\'t booked then'}, but needs to be hired for at least ${hours(s.hours * 60)} at that time.`));
   const foot = [
     d.quiet && el('p', { class: 'rf-note' }, 'We have very little booked that day, so the building may be closed. Our team will let you know.'),
     el('p', { class: 'rf-note' }, 'Charity or community group? ', el('a', { href: '/contact/?about=room' }, 'Ask us about a discount'), '.')
   ];
+  const asked = `${clock(minutes(a.from))} to ${clock(minutes(a.to))}`;
+  const none = `No room for ${+a.people === 1 ? '1 person' : a.people + ' people'} is free`;
   let out;
   if (d.result === 'rooms') {
     const n = d.rooms.length;
@@ -198,8 +201,10 @@ function show(a, d) {
       d.other.map(o => el('p', { class: 'rf-cheaper' }, `Flexible on time? ${roomName(o.id)} is ${money(o.price.net)} + VAT from ${clock(o.from)} to ${clock(o.to)}. `, press('Choose this time', 'rf-link', () => choose(a, o, true)))), short, foot];
   } else if (d.result === 'full') {
     out = d.other.length
-      ? [head('Nothing suitable is free then', `But these times look free on ${longDate(a.date)}. They're provisional until our team confirms.`), grid(a, d.other, true), short, foot]
-      : [head('Nothing suitable is free that day', 'Go back to try another date, or ask our team to help.'), short, askUs(a)];
+      ? [head(`${none} from ${asked}`, `You could move to a different time on ${longDate(a.date)}. The times below look free, but are provisional until our team confirms.`), d.other.map(o => [
+        el('h4', { class: 'rf-time' }, el('span', {}, 'Different time'), `${clock(o.from)} to ${clock(o.to)}`),
+        grid(a, o.rooms.map(r => ({ ...r, from: o.from, to: o.to })), true)]), short, foot]
+      : [head(`${none} for that long on ${longDate(a.date)}`, 'Go back to try another date, or ask our team to help.'), short, askUs(a)];
   } else if (d.result === 'unchecked') {
     const why = d.why === 'far' ? 'Our calendar doesn\'t reach that far ahead yet, so we can\'t tell what\'s free.' : 'We can\'t check what\'s free just now, so please choose a room and look in its calendar.';
     out = d.rooms.length ? [head('These rooms would suit you', why), grid(a, d.rooms, false), foot, askUs(a)] : [head('Please ask our team', why), askUs(a)];
@@ -232,9 +237,39 @@ form.addEventListener('submit', async e => {
   go(3);
 });
 /* This happens while typing, so nothing moves just as someone presses the button */
-form.addEventListener('input', () => { if (tried) check(read(), false); });
+form.addEventListener('input', e => {
+  if (/^(date|from)$/.test(e.target.name)) offerTimes();
+  if (tried || closedOn(form.elements.date.value)) check(read(), false);
+  else if (e.target.name === 'date') document.getElementById('rf-when-problem').hidden = true;
+});
 
-/* Keep the price list further down the same as the rates the finder uses */
+/* Offer only the times rooms can be hired on the chosen day. Until a date is
+   chosen, or if the hours can't be loaded, more are offered and the server checks. */
+let openHours = null;
+const SLOTS = [...form.elements.from.options].filter(o => o.value).map(o => [o.value, o.text]);
+const weekday = date => new Date(date + 'T12:00:00Z').getUTCDay();
+const closedOn = date => !!(openHours && date && !openHours[weekday(date)]);
+function offerTimes() {
+  if (!openHours) return;
+  const { date, from, to } = form.elements;
+  const days = date.value ? [openHours[weekday(date.value)]].filter(Boolean) : openHours.filter(Boolean);
+  const open = Math.min(...days.map(d => d[0])), close = Math.max(...days.map(d => d[1]));
+  const fill = (select, ok) => {
+    const was = select.value;
+    select.replaceChildren(el('option', { value: '' }, 'Choose'), ...SLOTS.filter(([t]) => ok(minutes(t))).map(([t, text]) => el('option', { value: t }, text)));
+    select.value = was;
+    if (select.selectedIndex < 0) select.value = '';
+    select.disabled = !days.length;
+  };
+  fill(from, t => t >= open && t < close);
+  fill(to, t => t > (from.value ? minutes(from.value) : open) && t <= close);
+  document.getElementById('rf-times-note').textContent = (date.value && days.length ? `Rooms can be booked from ${clock(open)} until ${clock(close)} that day. ` : '') + 'Please include the time you need for setting up and clearing away.';
+}
+
+/* Keep the price list further down, and the times above, the same as the rules the finder uses */
 fetch('/api/room-finder').then(r => (r.ok ? r.json() : null)).then(d => {
-  if (d) document.querySelectorAll('[data-rate]').forEach(n => { const rate = d.rates[n.dataset.rate]; if (rate) n.textContent = `${money(rate)} + VAT/hr`; });
+  if (!d) return;
+  document.querySelectorAll('[data-rate]').forEach(n => { const rate = d.rates[n.dataset.rate]; if (rate) n.textContent = `${money(rate)} + VAT/hr`; });
+  openHours = d.hours;
+  offerTimes();
 }).catch(() => { /* leave the page as it is */ });

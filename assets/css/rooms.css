@@ -59,6 +59,7 @@
 .rf .rf-needs { display: grid; grid-template-columns: 1fr 1fr; max-width: none; margin: var(--space-5) 0 0; }
 .rf-fields { display: grid; grid-template-columns: 1.5fr 1fr 1fr .8fr; gap: 14px; margin-top: var(--space-5); }
 .rf-field { min-width: 0; }
+.rf-fields .rf-problem { grid-column: 1 / -1; margin-top: 0; }
 .rf-field label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--color-ink); }
 .rf-field input, .rf-field select { width: 100%; min-width: 0; min-height: 50px; padding: 0 12px; font: inherit; font-size: 1.0625rem; color: var(--color-ink); background: #fff; border: 1.5px solid #857B68; border-radius: 10px; -webkit-appearance: none; appearance: none; }
 .rf-field select { -webkit-appearance: auto; appearance: auto; }
@@ -69,8 +70,9 @@
 .rf-results h3 { font-size: var(--text-3xl); color: var(--color-ink); }
 .rf-lead { color: var(--color-muted); margin: var(--space-2) 0 var(--space-6); }
 .rf-results .wz-room-card { gap: 6px; }
-.rf-results .wz-room-card .btn { margin-top: auto; align-self: stretch; justify-content: center; text-align: center; }
-.rf-time { font-weight: 700; color: var(--color-ink); }
+.rf-results .wz-room-card .btn { margin-top: auto; align-self: stretch; justify-content: center; text-align: center; white-space: normal; }
+.rf-time { margin: var(--space-8) 0 var(--space-4); font-size: var(--text-xl); color: var(--color-ink); }
+.rf-time span { display: block; font-family: var(--font-body); font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
 .rf-facts, .rf-missing { font-size: var(--text-sm); color: var(--color-muted); }
 .rf-price { margin: var(--space-2) 0 var(--space-4); color: var(--color-ink); }
 .rf-price span { display: block; font-size: var(--text-sm); color: var(--color-muted); }
@@ -86,4 +88,5 @@
   .rf .rf-needs { grid-template-columns: 1fr; }
   .rf-fields { grid-template-columns: 1fr 1fr; }
   .rf-date { grid-column: 1 / -1; }
+  .rf-fields .rf-field:not(.rf-date) { order: 2; } /* the message sits under the date, where it can be seen */
 }

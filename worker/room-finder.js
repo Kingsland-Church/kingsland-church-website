@@ -86,8 +86,9 @@ export function find(ask, rules, bookings, now) {
   let other = [];
   if (!rooms.length) {
     for (const t of starts) {
-      const r = best.find(x => free(x, t, t + length));
-      if (r && other.every(o => Math.abs(o.from - t) >= 60)) other.push({ from: t, to: t + length, ...card(r, t, t + length) });
+      if (other.some(o => Math.abs(o.from - t) < 60)) continue;
+      const open = best.filter(r => free(r, t, t + length));
+      if (open.length) other.push({ from: t, to: t + length, rooms: open.map(r => card(r, t, t + length)) });
       if (other.length === MAX_OTHER) break;
     }
     other.sort((a, b) => a.from - b.from);
@@ -106,9 +107,9 @@ export function find(ask, rules, bookings, now) {
 export async function handleRoomFinder(request, env) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
   const { searchParams } = new URL(request.url);
-  if (![...searchParams].length) { // the page's price list
-    const { rooms, vat } = await getRules(env);
-    return answer({ vat, rates: Object.fromEntries(rooms.map(r => [r.id, r.rate])) });
+  if (![...searchParams].length) { // the page's price list, and each day's hire hours (Sunday first, null = closed)
+    const { rooms, vat, times } = await getRules(env);
+    return answer({ vat, hours: times.map(t => t.open), rates: Object.fromEntries(rooms.map(r => [r.id, r.rate])) });
   }
   const ask = readRequest(searchParams);
   if (!ask) return answer({ error: 'request' }, 400);
