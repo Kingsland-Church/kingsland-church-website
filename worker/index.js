@@ -2,6 +2,7 @@
 // listed in "run_worker_first" (wrangler.jsonc) come through here.
 import { calendarFile } from './church-calendar-ics.js';
 import { handleContact } from './contact.js';
+import { handleGroups, handleGroupsCheck } from './groups.js';
 import { handleJourney } from './journey.js';
 import { handleLive } from './live.js';
 import { handleRoomFinder } from './room-finder.js';
@@ -12,6 +13,8 @@ import { handleSermons } from './sermons.js';
 const ROUTES = [
   ['/calendar/', calendarFile],
   ['/api/contact', handleContact],
+  ['/api/groups-check', handleGroupsCheck],
+  ['/api/groups.json', handleGroups],
   ['/api/journey.json', handleJourney],
   ['/api/live.json', handleLive],
   ['/api/room-finder', handleRoomFinder],
