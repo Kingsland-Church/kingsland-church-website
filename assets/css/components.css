@@ -406,81 +406,6 @@
   margin-inline: auto;
 }
 
-/* Progress bar */
-.wz-progress {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  margin-bottom: var(--space-12);
-}
-
-.wz-step {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 2px solid var(--color-line);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--color-muted);
-  position: relative;
-  z-index: 1;
-  background: #fff;
-  transition: border-color 0.25s, color 0.25s, background 0.25s;
-  flex-shrink: 0;
-}
-
-.wz-step.active { border-color: var(--color-blue); color: var(--color-blue); }
-.wz-step.done   { background: var(--color-blue); border-color: var(--color-blue); color: #fff; }
-
-.wz-step-label {
-  position: absolute;
-  top: calc(100% + 7px);
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-}
-
-.wz-line {
-  flex: 1;
-  max-width: 100px;
-  height: 2px;
-  background: var(--color-line);
-  transition: background 0.3s;
-}
-.wz-line.done { background: var(--color-blue); }
-
-/* Panel */
-.wz-panel { text-align: center; }
-.wz-panel.hidden { display: none; }
-.wz-panel h2 { font-size: var(--text-3xl); margin-bottom: var(--space-2); color: var(--color-ink); }
-.wz-panel > p { color: var(--color-muted); margin-bottom: 0; font-size: var(--text-base); }
-
-/* Back button */
-.wz-back {
-  background: none;
-  border: none;
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  cursor: pointer;
-  font-family: inherit;
-  padding: 0;
-  margin-bottom: var(--space-5);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.wz-back:hover { color: var(--color-ink); }
-
 /* Option grid */
 .wz-options {
   display: grid;
@@ -511,7 +436,7 @@
   box-shadow: 0 0 0 3px rgba(45,38,239,0.07);
   transform: translateY(-2px);
 }
-.wz-option.selected { border-color: var(--color-blue); background: rgba(45,38,239,0.04); color: var(--color-blue); }
+.wz-option:has(input:checked) { border-color: var(--color-blue); background: rgba(45,38,239,0.04); color: var(--color-blue); }
 
 .wz-option-icon { font-size: 26px; line-height: 1; }
 
@@ -547,31 +472,10 @@
   transition: border-color 0.15s, background 0.15s;
   user-select: none;
 }
-.wz-check:hover { border-color: var(--color-blue); background: rgba(45,38,239,0.03); }
+.wz-check:hover, .wz-check:has(input:checked) { border-color: var(--color-blue); background: rgba(45,38,239,0.03); }
 .wz-check input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--color-blue); flex-shrink: 0; cursor: pointer; }
 
 /* Results */
-.wz-results-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  text-align: left;
-  margin-bottom: var(--space-8);
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.wz-restart {
-  background: none;
-  border: none;
-  font-family: inherit;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-blue);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
 .wz-rooms-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -591,56 +495,6 @@
 .wz-room-card:hover { border-color: var(--color-blue); box-shadow: var(--shadow-md); }
 
 .wz-room-name { font-size: var(--text-xl); font-weight: 700; color: var(--color-ink); margin-bottom: 3px; }
-.wz-room-cap  { font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-blue); margin-bottom: var(--space-3); }
-.wz-room-desc { font-size: var(--text-sm); color: var(--color-muted); line-height: 1.55; margin-bottom: var(--space-4); flex: 1; }
-
-.wz-room-features { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--space-4); }
-.wz-feat-pill {
-  font-size: 0.875rem;
-  font-weight: 600;
-  background: var(--color-bg-2, #F4F4F6);
-  color: var(--color-muted);
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-}
-
-.wz-room-price { font-size: var(--text-sm); font-weight: 700; color: var(--color-ink); margin-bottom: var(--space-5); }
-
-.wz-room-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-.wz-avail-btn {
-  flex: 1;
-  padding: 10px 16px;
-  border-radius: var(--radius-full);
-  background: var(--color-blue);
-  border: 1.5px solid var(--color-blue);
-  color: #fff;
-  font-family: inherit;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  cursor: pointer;
-  text-align: center;
-  transition: opacity 0.15s;
-}
-.wz-avail-btn:hover { opacity: 0.88; }
-
-.wz-enquire-link {
-  flex: 1;
-  padding: 10px 16px;
-  border: 1.5px solid var(--color-line);
-  border-radius: var(--radius-full);
-  background: #fff;
-  color: var(--color-ink);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  text-align: center;
-  text-decoration: none;
-  transition: border-color 0.15s;
-}
-.wz-enquire-link:hover { border-color: var(--color-ink); }
-
-/* No results */
-.wz-no-results { text-align: center; padding: var(--space-12) var(--space-4); color: var(--color-muted); }
 
 /* Hallmaster availability section */
 .wz-avail-embed {
@@ -662,7 +516,6 @@
 @media (max-width: 680px) {
   .wz-options { grid-template-columns: repeat(2, 1fr); }
   .wz-rooms-grid { grid-template-columns: 1fr; }
-  .wz-results-header { flex-direction: column; }
 }
 @media (max-width: 380px) {
   .wz-options { grid-template-columns: 1fr; }

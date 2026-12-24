@@ -7,7 +7,7 @@
 const FEED = 'https://v2.hallmaster.co.uk/api/ical/GetICalStream?HallId=14999&splitseries=true&listrooms=true';
 
 // Room name in Hallmaster -> data-room on /room-hire/. Anything else is ignored.
-const ROOMS = {
+export const ROOMS = {
   'Daniel': 'daniel', 'Joshua & Genesis': 'joshua-genesis', 'John': 'john', 'Samuel': 'samuel',
   'Esther': 'esther', 'Joel': 'joel', 'Peter': 'peter', 'Ruth': 'ruth', 'Mary': 'mary', 'Amos': 'amos',
   'Hosea': 'hosea', 'Lydia': 'lydia', 'Tabitha': 'tabitha', 'Martha': 'martha',
@@ -39,8 +39,9 @@ export function parseFeed(text) {
     const next = text.indexOf('BEGIN:VEVENT', pos + 1);
     const event = text.slice(pos, next === -1 ? undefined : next);
     pos = next;
-    const start = /\nDTSTART[^:\r\n]*:(\d{8}T\d{4})/.exec(event);
-    const end = /\nDTEND[^:\r\n]*:(\d{8}T\d{4})/.exec(event);
+    // An all-day booking has dates without times
+    const start = /\nDTSTART[^:\r\n]*:(\d{8}(?:T\d{4})?)/.exec(event);
+    const end = /\nDTEND[^:\r\n]*:(\d{8}(?:T\d{4})?)/.exec(event);
     if (!start || !end || event.includes('\nSTATUS:CANCELLED')) continue;
     const s = toMinutes(start[1]);
     const e = toMinutes(end[1]);
@@ -200,6 +201,13 @@ export function summarise(venue, now) {
     quietTimes: quietTimes(venue, now),
     rooms: listed ? Object.fromEntries(ROOM_IDS.map((id) => [id, roomSummary(venue.filter((b) => b[2].includes(id)), windows, now)])) : {},
   };
+}
+
+// Bookings as [start, end, room ids], kept for a few minutes for the room finder
+let kept = null;
+export async function getBookings() {
+  if (!kept || Date.now() - kept.at > CACHE_SECONDS * 1000) kept = { at: Date.now(), bookings: await load(FEED) };
+  return kept.bookings;
 }
 
 async function load(url) {
