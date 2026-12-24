@@ -38,8 +38,46 @@
 .ask-reply li span { display: block; font-size: .9375rem; color: #54555D; }
 .ask-reply.urgent { background: #FFF6E3; border: 1.5px solid var(--color-pink); }
 .ask-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-.ask-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 1.5px solid var(--color-blue); color: var(--color-blue); background: #fff; font-weight: 600; font-size: .9375rem; line-height: 1.25; text-decoration: none; }
-.ask-links a:first-child, .ask-links a:hover { background: var(--color-blue); color: #fff; }
+.ask-links :is(a, button) { font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 1.5px solid var(--color-blue); color: var(--color-blue); background: #fff; font-weight: 600; font-size: .9375rem; line-height: 1.25; text-decoration: none; }
+.ask-links > :first-child, .ask-links > :hover { background: var(--color-blue); color: #fff; }
+
+/* Tools inside the bar: the room finder and the AI assistant */
+.ask-back { width: 44px; height: 44px; margin-left: -10px; border: 0; border-radius: 50%; background: none; color: var(--color-blue); font-size: 1.375rem; line-height: 1; cursor: pointer; }
+.ask-back:hover { background: var(--color-bg-2); }
+.ask-head strong { flex: 1; outline: 0; }
+.ask.open.using { z-index: calc(var(--z-nav) + 1); width: min(640px, calc(100vw - 20px)); }
+.ask.using .ask-form { display: none; }
+.ask.using .ask-inner { height: min(640px, calc(var(--ask-room, 100vh) - 40px)); max-height: none; }
+.ask-tool { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 20px; }
+.ask-small { margin: 0 0 10px; max-width: none; font-size: .875rem; line-height: 1.45; color: #54555D; }
+.ask-small a { color: var(--color-blue); font-weight: 600; text-decoration: underline; }
+.ask-assistant { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.ask-assistant p { padding: 0 20px; }
+.ask-assistant iframe { flex: 1; width: 100%; min-height: 0; border: 0; border-top: 1px solid var(--color-line-2); border-radius: 0 0 20px 20px; }
+.ask-yours { margin: 0 0 10px; max-width: none; font-size: .9375rem; line-height: 1.45; color: var(--color-ink); overflow-wrap: anywhere; }
+.ask-copy { margin-left: 8px; min-height: 32px; padding: 2px 12px; border: 1.5px solid var(--color-blue); border-radius: 999px; background: #fff; color: var(--color-blue); font: inherit; font-weight: 600; cursor: pointer; }
+
+/* The finder's own layout follows the window, so set it for the narrower bar */
+.ask-rooms .rf-skip { margin: 0 0 14px; text-align: left; font-size: .9375rem; }
+.ask-rooms .rf-steps { margin-bottom: 16px; }
+.ask-rooms .rf-steps li { font-size: .8125rem; }
+.ask-rooms .rf-steps li::before { width: 30px; height: 30px; margin-bottom: 4px; }
+.ask-rooms .rf-steps li + li::after { top: 14px; }
+.ask-rooms .rf-nav { margin-bottom: 8px; }
+.ask-rooms .rf-part { margin-bottom: 18px; }
+.ask-rooms .rf-part legend, .ask-rooms .rf-results h3 { font-size: 1.25rem; line-height: 1.3; }
+.ask-rooms .wz-options, .ask-rooms .rf-fields, .ask-rooms .rf-needs { margin-top: 12px; gap: 10px; }
+.ask-rooms .wz-options { grid-template-columns: 1fr 1fr; }
+.ask-rooms .wz-option { flex-direction: row; justify-content: flex-start; padding: 12px; text-align: left; font-size: .9375rem; }
+.ask-rooms .wz-option-icon { font-size: 20px; }
+.ask-rooms .rf-fields { grid-template-columns: 1fr 1fr; }
+.ask-rooms .rf-needs { grid-template-columns: 1fr; }
+.ask-rooms .wz-check { padding: 10px 14px; font-size: 1rem; }
+.ask-rooms .rf-lead { margin-bottom: 14px; }
+.ask-rooms .wz-rooms-grid { grid-template-columns: 1fr; gap: 10px; }
+.ask-rooms .wz-room-card { padding: 14px 16px; }
+.ask-rooms .rf-time { margin: 18px 0 10px; }
+.ask-rooms .rf-cheaper { margin-top: 14px; }
 
 /* Suggested questions */
 .ask-more h2 { margin: 0 0 6px; font-family: var(--font-body); font-size: .9375rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: #54555D; }

@@ -9,9 +9,9 @@ window.scrollTo(0, 0);
 document.addEventListener('DOMContentLoaded', function () {
   var css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = '/assets/css/ask.css?v=2';
+  css.href = '/assets/css/ask.css?v=3';
   /* wait for the styles so the bar never shows unstyled */
-  css.onload = function () { import('/assets/js/ask.js?v=2').catch(function () {}); };
+  css.onload = function () { import('/assets/js/ask.js?v=3').catch(function () {}); };
   document.head.appendChild(css);
 });
 
