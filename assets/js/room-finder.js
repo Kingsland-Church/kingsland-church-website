@@ -57,44 +57,35 @@ function check(a, move = true) {
   return a.for && !when;
 }
 
-/* What the customer copies into Hallmaster, or sends to the office */
-function details(a, room) {
-  const from = room?.from ?? minutes(a.from), to = room?.to ?? minutes(a.to);
+/* What goes into the contact form when someone asks our team instead */
+function details(a) {
   return [
-    ...(room ? [['Room', roomName(room.id)]] : []),
     ['Date', longDate(a.date)],
-    ['Time', `${clock(from)} to ${clock(to)}, including setting up and clearing away`],
+    ['Time', `${clock(minutes(a.from))} to ${clock(minutes(a.to))}, including setting up and clearing away`],
     ['People', a.people],
     ['Occasion', a.occasion],
-    ...(a.needs.length ? [['Needs', a.needs.map(n => NEEDS[n]).join(', ')]] : []),
-    ...(room?.price ? [['Price shown', `${money(room.price.net)} + VAT (${money(room.price.total)} in total)`]] : [])
+    ...(a.needs.length ? [['Needs', a.needs.map(n => NEEDS[n]).join(', ')]] : [])
   ];
 }
 const asText = rows => rows.map(([k, v]) => `${k}: ${v}`).join('\n');
 
-function askUs(a, room, label = 'Ask our team') {
-  const link = el('a', { class: 'btn btn-primary', href: '/contact/?about=room' }, label);
+function askUs(a) {
+  const link = el('a', { class: 'btn btn-primary', href: '/contact/?about=room' }, 'Ask our team');
   link.addEventListener('click', () => {
-    try { sessionStorage.setItem('room-enquiry', 'I\'d like to ask about hiring a room.\n\n' + asText(details(a, room))); } catch (err) { /* the form just starts empty */ }
+    try { sessionStorage.setItem('room-enquiry', 'I\'d like to ask about hiring a room.\n\n' + asText(details(a))); } catch (err) { /* the form just starts empty */ }
   });
   return el('div', { class: 'rf-actions' }, link, el('a', { class: 'btn btn-light', href: 'tel:' + PHONE.replace(' ', '') }, 'Call ' + PHONE));
 }
 
+/* Hallmaster's form can't be filled in from here, so go straight to its calendar
+   with one reminder of what to pick, and nothing to copy */
 function choose(a, room, checked) {
-  const rows = details(a, room);
-  const said = el('span', { class: 'rf-copied', role: 'status' });
-  const copy = press('Copy details', 'btn btn-light', async () => {
-    try { await navigator.clipboard.writeText(asText(rows)); said.textContent = 'Copied'; } catch (err) { said.textContent = 'Please select the details above and copy them.'; }
-  });
+  const from = room.from ?? minutes(a.from), to = room.to ?? minutes(a.to);
   summary.replaceChildren(
-    el('h3', {}, 'Your request, ready for the calendar'),
-    el('dl', {}, rows.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))),
-    el('p', {}, `In the calendar below, find ${roomName(room.id)} on ${longDate(a.date)} and press the + to send us your request. If it's your first time, Hallmaster will ask you to set up an account.`),
-    el('p', {}, el('strong', {}, 'Nothing is booked yet.'), checked ? ' Your room is only booked once our team confirms it.' : ' We couldn\'t check this date, so please look in the calendar first. Your room is only booked once our team confirms it.'),
-    el('div', { class: 'rf-actions' }, copy, said)
+    el('h3', {}, `${roomName(room.id)}, ${longDate(a.date)}, ${clock(from)} to ${clock(to)}`),
+    el('p', {}, `Find this in the calendar and press the + to send your request. ${checked ? '' : 'We couldn\'t check this date, so please make sure it\'s free. '}It's only booked once our team confirms it.`)
   );
   summary.hidden = false;
-  document.getElementById('availability').scrollIntoView({ block: 'start' });
   summary.focus({ preventScroll: true });
   summary.scrollIntoView({ block: 'start' });
 }
