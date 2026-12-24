@@ -30,7 +30,7 @@ export function policy() {
     'img-src': ["'self'", 'data:', 'https:'], // Instagram and YouTube pictures come from many addresses
     'media-src': ["'self'", 'https:'],
     'connect-src': ["'self'", 'https://kingsland.churchsuite.com', 'https://*.behold.so', 'https://cloudflareinsights.com'],
-    'frame-src': ['https://www.youtube-nocookie.com', 'https://www.youtube.com', 'https://www.facebook.com', 'https://www.google.com', 'https://v2.hallmaster.co.uk', 'https://kingsland.churchsuite.com'],
+    'frame-src': ['https://www.youtube-nocookie.com', 'https://www.youtube.com', 'https://www.facebook.com', 'https://www.google.com', 'https://v2.hallmaster.co.uk', 'https://kingsland.churchsuite.com', 'https://pastors.ai'],
     'form-action': ["'self'"],
     'base-uri': ["'self'"],
     'object-src': ["'none'"],

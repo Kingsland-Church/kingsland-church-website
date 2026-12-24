@@ -9,10 +9,14 @@
      check  { page: [exact words] } that must still be on that page. The tests
             fail if the page changes and this answer doesn't, so they stay in step.
      notice true adds the holiday note from church-calendar.js when there is one
+     open   [['Words on the button', 'rooms' or 'assistant']]: opens the room finder
+            or the AI assistant inside the bar
+     go     'rooms': opens the room finder straight away
      live   'today', 'events' or 'christmas': adds what's in the church diary
 
-   Everything here is matched in the visitor's own browser. Nothing they type
-   is sent or saved anywhere.                                                  */
+   Everything here is matched in the visitor's own browser, and nothing they type
+   in the bar is sent or saved. The AI assistant is a separate service, Pastors.ai:
+   what people type there goes to them (see ask.js).                             */
 
 export const PHONE = ['Call 01206 508948', 'tel:01206508948'];
 export const EMAIL = ['Email the office', 'mailto:connect@kingsland.org.uk'];
@@ -57,7 +61,7 @@ export const ANSWERS = [
     links: [['What to expect', '/im-new/#what-to-expect']],
     check: { '/im-new/': ['People come in suits, jeans, and everything in between'] } },
   { id: 'not-christian', q: 'Can I come if I\'m not a Christian?',
-    words: 'christian believe believer faith religion religious atheist muslim sceptic doubt allowed welcome everyone',
+    words: 'christian believe believer dont god jesus faith religion religious atheist muslim sceptic doubt allowed welcome everyone',
     a: 'Yes, you\'re very welcome. Come curious, come sceptical, come with questions. If you\'d like to explore faith, Alpha is a relaxed place to start.',
     links: [['Plan your visit', '/im-new/'], ['About Alpha', '/church/alpha/']],
     check: { '/im-new/': ['Come curious, come sceptical, come with questions'] } },
@@ -139,18 +143,20 @@ export const ANSWERS = [
   /* ---------- Rooms ---------- */
   { id: 'book-room', q: 'How do I book a room?',
     words: 'hire book booking room rooms hall venue space rent reserve party birthday wedding reception meeting conference availability available slot',
-    a: 'Pick a room and a free slot in the live calendar on our room hire page to request it, and our team will confirm it with you. We have 14 rooms, for up to 108 people.',
-    links: [['Check dates and book', '/room-hire/#availability'], ['Find the right room', '/room-hire/#find-your-room']],
+    a: 'Tell us what you\'re planning and we\'ll show you which rooms look free and what they cost. We have 14 rooms, for up to 108 people. You send your request in our calendar, and our team will confirm it with you.',
+    go: 'rooms', open: [['Find a room here', 'rooms']],
+    links: [['Go straight to the calendar', '/room-hire/#availability']],
     check: { '/room-hire/': ['Our 14 rooms', 'Up to 108', 'Our team will confirm it with you'] } },
   { id: 'room-price', q: 'How much does it cost to hire a room?',
     words: 'price prices cost costs charge fee fees rate rates how much room hire hall per hour cheap discount charity vat',
     a: 'Rooms cost from £10 to £25 an hour plus VAT, including heating, Wi-Fi and basic furniture. Charities and community groups can ask about a discount.',
-    links: [['See rooms and prices', '/room-hire/'], CONTACT],
+    open: [['Get a price for your date', 'rooms']], links: [['See rooms and prices', '/room-hire/'], CONTACT],
     check: { '/room-hire/': ['£10.00 + VAT/hr', '£25.00 + VAT/hr', 'include heating, lighting, Wi-Fi and basic furniture', 'Charity and community group discounts available'] } },
   { id: 'big-room', q: 'What\'s the biggest room you have?',
     words: 'largest biggest large big capacity how many people fit seats size daniel joshua genesis 50 70 80 100',
     a: 'Daniel is our largest hire room, for up to 108 people, with a projector and sound. Joshua & Genesis holds up to 70.',
-    links: [['Find the right room', '/room-hire/#find-your-room'], ['Check dates', '/room-hire/#availability']],
+    open: [['Find a room here', 'rooms']],
+    links: [['See all rooms', '/room-hire/']],
     check: { '/room-hire/': ['Up to 108 · 129.6 m² · projector and sound', 'Up to 70 · 84.5 m²'] } },
   { id: 'manage-booking', q: 'How do I change or cancel my room booking?',
     words: 'manage change cancel amend edit existing my booking invoice hallmaster login log in sign account',
@@ -202,6 +208,10 @@ export const ANSWERS = [
     a: 'Alpha is a free course about life\'s big questions, with a meal at every session. It usually runs for 10 weeks. Get in touch and we\'ll tell you when the next one starts.',
     links: [['About Alpha', '/church/alpha/'], ['Register your interest', '/contact/']],
     check: { '/church/alpha/': ['Alpha is completely free', '10 weekly sessions', 'when the next Alpha starts'] } },
+  { id: 'beliefs', q: 'What do you believe and teach?',
+    words: 'belief theology doctrine teaching suffering forgiveness preach view',
+    a: 'Our AI assistant answers questions about faith from Kingsland\'s own sermons and website, and can point you to the moment in a sermon. If you\'d rather talk to a person, we\'d love to hear from you.',
+    open: [['Ask our AI assistant', 'assistant']], links: [['Watch & listen', '/church/services/'], CONTACT] },
   { id: 'discipleship', q: 'How do I join a small group?',
     words: 'small group home group house bible study discipleship life cell midweek friends fellowship connect join',
     a: 'Our discipleship groups meet in homes across Colchester, usually fortnightly on a weekday evening. Fill in the short form and we\'ll help you find the right one.',
@@ -303,7 +313,7 @@ export const ANSWERS = [
 ];
 
 /* Shown before anyone types */
-export const STARTERS = ['service-times', 'kids-sunday', 'book-room', 'cafe-hours', 'parking'];
+export const STARTERS = ['service-times', 'kids-sunday', 'book-room', 'cafe-hours', 'parking', 'beliefs'];
 
 export const SMALL_TALK = [
   { test: /^(hi|hiya|hello|hey|good (morning|afternoon|evening))( there)?[\s!.]*$/i, a: 'Hello, and welcome to Kingsland. What would you like to know?', starters: true },

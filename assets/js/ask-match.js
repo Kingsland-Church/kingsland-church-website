@@ -97,6 +97,14 @@ export function rank(text, extras = [], typing = false) {
 export const urgent = text => URGENT.find(u => u.test.test(String(text).replace(/[’‘]/g, "'"))) || null;
 export const smallTalk = text => SMALL_TALK.find(s => s.test.test(String(text).trim())) || null;
 
+/* Questions about God and the Bible that no practical answer covers go to the AI assistant */
+const FAITH = /\b(god|jesus|christ|bible|biblical|scriptures?|gospel|holy spirit|trinity|heaven|hell|sins?|sinful|salvation|saved|resurrection|theology|doctrine|last sermon|sermons? (about|on (?!(youtube|line)\b)))\b/i;
+const FAITH_ITEM = ANSWERS.find(a => a.id === 'beliefs');
+const GIVES_WAY = ['beliefs', 'not-christian', 'watch', 'about', 'leaders'];
+/* ...unless they're asking to visit, or about a child */
+const PRACTICAL = /\b(can|could|may|should) (i|we) (still )?(come|visit|attend|join)\b|\bmy (son|daughter|child|children|kids?|boys?|girls?|teenagers?)\b/i;
+const NAMED = /\balpha\b/i;
+
 /* { kind: 'urgent' | 'talk' | 'answer' | 'maybe' | 'none', item, also } */
 export function answer(text, extras = []) {
   const u = urgent(text);
@@ -105,6 +113,10 @@ export function answer(text, extras = []) {
   if (t) return { kind: 'talk', item: t, also: [] };
   const found = rank(text, extras);
   const top = found[0];
+  const weak = !top || top.score < .65 || GIVES_WAY.includes(top.item.id) || (top.item.id === 'alpha' && !NAMED.test(text));
+  if (FAITH.test(text) && weak && !PRACTICAL.test(text)) {
+    return { kind: 'answer', item: FAITH_ITEM, also: top && top.score >= .5 && top.item !== FAITH_ITEM ? [top.item] : [] };
+  }
   if (!top || top.score < .3) return { kind: 'none', also: [] };
   if (top.score < .5) return { kind: 'maybe', also: found.slice(0, 3).map(r => r.item) };
   return { kind: 'answer', item: top.item, also: found.slice(1, 3).filter(r => r.score >= top.score * .6).map(r => r.item) };

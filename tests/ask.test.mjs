@@ -61,3 +61,24 @@ test('urgent messages always get urgent help', () => {
   for (const q of ['my husband hits me', 'i am being abused', 'i was raped', "i'm not safe at home", 'im scared of my partner']) assert.equal(answer(q).item?.id, 'abuse', q);
   for (const q of ['when does it end my booking', 'what time does the service end', 'dye workshop', 'does the choir end in july', 'can i hurt my knee at pilates']) assert.notEqual(answer(q).kind, 'urgent', q);
 });
+
+/* ---------- The room finder and the AI assistant inside the bar ---------- */
+test('questions about faith go to the AI assistant, practical ones don\'t', () => {
+  for (const q of ['Why does God allow suffering?', 'What does the Bible say about baptism?', 'Is Jesus God?', 'What was the last sermon about?', 'What do you believe?']) {
+    assert.equal(answer(q).item?.id, 'beliefs', q);
+  }
+  for (const [q, id] of [['Is there a bible study?', 'discipleship'], ['Can I come if I don\'t believe in God?', 'not-christian'], ['What is Alpha?', 'alpha'], ['sermons on youtube', 'watch']]) {
+    assert.equal(answer(q).item?.id, id, q);
+  }
+});
+
+test('someone in crisis gets help, not the AI assistant, even if they mention God', () => {
+  assert.equal(answer('God has left me and I want to die').kind, 'urgent');
+});
+
+test('the room hire page still has the parts of the finder the bar copies', () => {
+  const html = readFileSync(file('/room-hire/'), 'utf8');
+  for (const id of ['rf-steps', 'rf-nav', 'rf-back', 'rf-restart', 'room-finder', 'rf-submit', 'rf-results', 'rf-book']) assert.match(html, new RegExp(`id="${id}"`), id);
+  assert.match(html, /class="rf-skip"/);
+  assert.equal(ANSWERS.find(a => a.id === 'book-room').go, 'rooms');
+});
