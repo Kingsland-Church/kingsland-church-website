@@ -62,7 +62,29 @@ back.addEventListener('click', () => go(step - 1));
 restart.addEventListener('click', () => { form.reset(); go(0); });
 /* A tap on an occasion moves on. With a keyboard, the arrows only choose and Next moves on. */
 form.addEventListener('click', e => { if (step === 0 && e.target.name === 'for' && e.detail > 0) go(1); });
-document.querySelectorAll('a[href="#availability"]').forEach(a => a.addEventListener('click', () => { calendarSection.hidden = false; }));
+
+/* For people who know what they want: pick a room above the calendar, or press
+   "Check availability" on a room. The frame is replaced rather than pointed
+   elsewhere, so the browser's Back button still leaves the page. */
+const calendarLink = id => `https://v2.hallmaster.co.uk/Scheduler/View/14999?startRoom=${CALENDAR[id] || 0}${id ? '&startView=dayGridMonth&firstDay=1' : ''}`;
+const picker = document.getElementById('cal-room');
+picker.append(...Object.keys(CALENDAR).map(id => el('option', { value: id }, roomName(id))));
+document.getElementById('cal-pick').hidden = false;
+function showCalendar(id) {
+  picker.value = id;
+  const old = document.getElementById('wz-hm-iframe');
+  if (old.src === calendarLink(id)) return;
+  const frame = old.cloneNode();
+  frame.src = calendarLink(id);
+  frame.title = id ? `Booking calendar for ${roomName(id)}` : 'Room availability and booking calendar';
+  old.replaceWith(frame);
+}
+picker.addEventListener('change', () => showCalendar(picker.value));
+document.querySelectorAll('a[href="#availability"], a[href="#calendar"]').forEach(a => a.addEventListener('click', () => {
+  calendarSection.hidden = false;
+  const room = a.closest('.rc-card')?.dataset.room;
+  if (room) showCalendar(room);
+}));
 
 function read() {
   const f = new FormData(form);
@@ -119,7 +141,7 @@ function choose(a, room, checked) {
   const [y, m, d] = a.date.split('-').map(Number);
   const ahead = (y - +today.slice(0, 4)) * 12 + m - +today.slice(5, 7);
   const [day, month] = [{ weekday: 'long', day: 'numeric' }, { month: 'long', year: 'numeric' }].map(o => new Intl.DateTimeFormat('en-GB', { ...o, timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d))));
-  const frame = el('iframe', { src: `https://v2.hallmaster.co.uk/Scheduler/View/14999?startRoom=${CALENDAR[room.id]}&startView=dayGridMonth&firstDay=1`, title: `Booking calendar for ${name}` });
+  const frame = el('iframe', { src: calendarLink(room.id), title: `Booking calendar for ${name}` });
   book.replaceChildren(
     el('div', { class: 'rf-summary' },
       el('h3', { tabindex: '-1' }, `Request ${name}: ${longDate(a.date)}, ${clock(from)} to ${clock(to)}`),

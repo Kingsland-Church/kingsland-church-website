@@ -35,6 +35,10 @@
 }
 
 /* Room finder (/room-hire/) */
+.rf-skip { max-width: none; text-align: center; margin: calc(-1 * var(--space-6)) auto var(--space-8); }
+.rf-skip a { display: inline-block; padding: 6px 0; color: var(--color-blue); font-weight: 700; text-decoration: underline; }
+.rf-pick { max-width: 360px; margin: var(--space-8) auto 0; scroll-margin-top: 120px; }
+.rf-pick + .wz-avail-embed { margin-top: var(--space-5); }
 .rf-steps { display: flex; list-style: none; padding: 0; margin-bottom: var(--space-8); counter-reset: step; scroll-margin-top: 110px; }
 .rf-steps li { flex: 1; position: relative; text-align: center; font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); counter-increment: step; }
 .rf-steps li::before { content: counter(step); position: relative; z-index: 1; display: grid; place-items: center; width: 38px; height: 38px; margin: 0 auto 8px; border-radius: 50%; border: 2px solid #857B68; background: #fff; font-weight: 700; }
