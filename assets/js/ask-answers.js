@@ -199,8 +199,9 @@ export const ANSWERS = [
     a: 'Here\'s what\'s next in the church diary:', links: [['See all events', '/events/']], notice: true },
   { id: 'christmas', q: 'What are your Christmas and New Year times?', live: 'christmas',
     words: 'christmas xmas carol carols eve boxing nativity new year holidays bank holiday festive crib',
-    a: 'Any special Christmas services and holiday changes are listed on our events page. If you can\'t see what you need, please call the office before you travel.',
-    links: [['See events', '/events/'], PHONE], notice: true },
+    a: ['On Christmas Day and the Sunday between Christmas and New Year, there is one shorter service at 10:30am, instead of our usual times.', 'Any other Christmas services are listed on our events page. If you can\'t see what you need, please call the office before you travel.'],
+    links: [['See events', '/events/'], PHONE], notice: true,
+    check: { '/events/': ['On Christmas Day and the Sunday between Christmas and New Year, there is one shorter service at 10:30am'] } },
 
   /* ---------- Exploring faith and joining in ---------- */
   { id: 'alpha', q: 'What is Alpha and when does it start?',

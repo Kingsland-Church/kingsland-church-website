@@ -42,7 +42,7 @@ export function serviceTimes(now) {
   return weeklyBetween(now, 15).filter(w => {
     if (!w.url.startsWith('/im-new/') || w.start - now < 30 * 6e4 || seen.has(w.id)) return false;
     return seen.add(w.id);
-  }).map(w => ({ id: w.id, arriveBy: new Date(w.start - EARLY).toISOString(),
+  }).map(w => ({ id: w.id, once: !!w.once, arriveBy: new Date(w.start - EARLY).toISOString(),
     label: `${dayFmt.format(w.start)}, ${clock(w.start)} service` }));
 }
 
@@ -83,10 +83,12 @@ function setUpWritten() {
     return n;
   }
 
-  serviceTimes(new Date()).forEach(s => {
+  const times = serviceTimes(new Date());
+  const usual = times.find(s => s.once || s.id === DEFAULT_SERVICE);
+  times.forEach(s => {
     const o = el('option', s.label);
     o.value = s.arriveBy;
-    o.selected = s.id === DEFAULT_SERVICE;
+    o.selected = s === usual;
     when.append(o);
   });
 

@@ -65,7 +65,7 @@ function googleLink(e) {
     : stamp(e.start) + '/' + stamp(e.end || e.start);
   const page = new URL(e.url, location.origin).href;
   const q = new URLSearchParams({ action: 'TEMPLATE', text: e.name, dates, ctz: 'Europe/London', location: e.location || VENUE, details: page });
-  if (e.kind === 'weekly') q.set('recur', 'RRULE:FREQ=WEEKLY');
+  if (e.kind === 'weekly' && !e.once) q.set('recur', 'RRULE:FREQ=WEEKLY');
   return 'https://calendar.google.com/calendar/render?' + q;
 }
 
@@ -139,7 +139,7 @@ function countdown() {
   const live = stream.state === 'live';
   const on = live || next.start <= now;
   showStream(stream);
-  $('now-label').textContent = live ? 'Live now' : on ? 'On now' : 'Next Sunday service';
+  $('now-label').textContent = live ? 'Live now' : on ? 'On now' : next.once ? 'Next service' : 'Next Sunday service';
   $('now-label').classList.toggle('is-live', live);
   $('now-when').textContent = live ? (stream.service ? 'Our ' + clock(stream.service.start) + ' service is live' : 'We\'re live on YouTube')
     : on ? 'Our ' + clock(next.start) + ' service is on now' : DAY.format(next.start) + ', ' + clock(next.start);
@@ -266,8 +266,8 @@ function eventsPage(events, categories) {
 function nextDates() {
   const now = new Date();
   document.querySelectorAll('[data-next]').forEach(slot => {
-    const next = weeklyBetween(now, 60).find(w => slot.dataset.next.split(' ').includes(w.id) && endOf(w) > now);
-    if (next) slot.textContent = (londonDay(next.start) === londonDay(now) ? 'Today, ' : 'Next: ') + DAY.format(next.start);
+    const next = weeklyBetween(now, 60).find(w => (slot.dataset.next.split(' ').includes(w.id) || (w.once && slot.dataset.next.includes('sunday'))) && endOf(w) > now);
+    if (next) slot.textContent = (londonDay(next.start) === londonDay(now) ? 'Today, ' : 'Next: ') + DAY.format(next.start) + (next.once ? ', one service at ' + clock(next.start) : '');
   });
   const notice = noticeFor(now);
   document.querySelectorAll('[data-notice]').forEach(slot => { slot.hidden = !notice; slot.textContent = notice ? notice.text : ''; });
