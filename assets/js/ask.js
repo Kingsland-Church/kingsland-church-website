@@ -235,7 +235,7 @@ function reply(item, cls, asked) {
   if (item.live) {
     list = liveList(item.live).map(eventRow);
     if (item.live === 'today' && !list.length) lines = ['There\'s nothing more in the church diary today.'];
-    if (item.live === 'christmas' && list.length) lines = ['Here\'s what\'s in the church diary:'];
+    if (item.live === 'christmas' && list.length) lines = [lines[0], 'Here\'s what else is in the church diary:'];
     if (events === null) lines.push('I can\'t load special events right now, so please check the events page too.');
   }
   const note = item.notice && noticeFor(new Date());

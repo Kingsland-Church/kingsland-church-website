@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { nextSunday, onToday, fromLondon, londonDay, clock, readEvents, plainText, noticeFor } from '../assets/js/church-calendar.js';
+import { weeklyBetween, streamState } from '../assets/js/church-calendar.js';
 import worker from '../worker/index.js';
 
 const at = s => new Date(s);
@@ -15,10 +16,10 @@ async function get(path, feed = { events: [raw()] }, status = 200) {
 }
 
 test('countdown moves through the Sunday services', () => {
-  assert.equal(nextSunday(at('2026-12-22T15:00:00Z')).start.toISOString(), '2026-12-27T09:15:00.000Z');
-  assert.equal(nextSunday(at('2026-12-27T10:00:00Z')).id, 'sunday-0915');
-  assert.equal(nextSunday(at('2026-12-27T10:30:00Z')).id, 'sunday-1100');
-  assert.equal(nextSunday(at('2026-12-27T20:00:00Z')).start.toISOString(), '2027-01-03T09:15:00.000Z');
+  assert.equal(nextSunday(at('2027-01-05T15:00:00Z')).start.toISOString(), '2027-01-10T09:15:00.000Z');
+  assert.equal(nextSunday(at('2027-01-10T10:00:00Z')).id, 'sunday-0915');
+  assert.equal(nextSunday(at('2027-01-10T10:30:00Z')).id, 'sunday-1100');
+  assert.equal(nextSunday(at('2027-01-10T20:00:00Z')).start.toISOString(), '2027-01-17T09:15:00.000Z');
 });
 test('summer time is handled, including the Sunday the clocks change', () => {
   assert.equal(fromLondon('2027-07-04', '09:15').toISOString(), '2027-07-04T08:15:00.000Z');
@@ -65,4 +66,28 @@ test('repeats of an event become one entry, led by the next date that is on', as
   assert.equal(a.first.name, 'Quiz');
   assert.equal(b.first.start.getUTCDate(), 18);
   assert.deepEqual(b.rest.map(x => x.start.getUTCDate()), [11, 25]);
+});
+
+test('one 10:30am service on Christmas Day and the Sunday before New Year, every year', () => {
+  const on = day => weeklyBetween(at(day + 'T00:00:00Z'), 1).map(w => clock(w.start) + ' ' + w.name);
+  const single = ['10:30am Sunday service, 10:30am'], xmas = ['10:30am Christmas Day service, 10:30am'];
+  assert.deepEqual(on('2026-12-27'), single);
+  assert.deepEqual(on('2027-12-26'), single);
+  assert.deepEqual(on('2028-12-31'), single);
+  for (const d of ['2026-12-25', '2029-12-25', '2030-12-25', '2033-12-25']) assert.deepEqual(on(d), xmas); // Fri, Tue, Wed, Sun
+  for (const d of ['2027-01-03', '2028-12-24', '2034-01-01']) assert.equal(on(d).length, 3); // usual Sundays
+  assert.equal(nextSunday(at('2027-12-20T12:00:00Z')).start.toISOString(), '2027-12-25T10:30:00.000Z');
+  assert.equal(streamState(at('2027-12-26T10:40:00Z'), null).state, 'maybe');
+  assert.equal(streamState(at('2027-12-26T09:20:00Z'), null).state, 'off');
+  assert.equal(streamState(at('2027-12-25T10:40:00Z'), null).state, 'off');
+});
+test('calendar files skip the single-service days, and the single service does not repeat', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: at('2027-12-10T12:00:00Z') });
+  const { body } = await get('/calendar/weekly/sunday-0915.ics');
+  for (const d of ['20271226', '20281231']) assert.ok(body.includes('EXDATE;TZID=Europe/London:' + d + 'T091500'), d);
+  assert.ok(!body.includes('EXDATE;TZID=Europe/London:20280102'));
+  const once = await get('/calendar/weekly/service-2027-12-25.ics');
+  assert.equal(once.r.status, 200);
+  assert.match(once.body, /DTSTART:20271225T103000Z/);
+  assert.ok(!once.body.includes('RRULE'));
 });

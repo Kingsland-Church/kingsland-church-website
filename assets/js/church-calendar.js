@@ -24,6 +24,23 @@ export const WEEKLY = [
    '2026-12-27': ['sunday-0915', 'sunday-1830']                             */
 export const NOT_RUNNING = {};
 
+/* Christmas Day and the Sunday between Christmas and New Year (26 to 31
+   December) have one service instead of that day's usual activities. This
+   works itself out every year. No finish time is known; it is usually shorter. */
+export const SINGLE_SERVICE = { name: 'service, 10:30am', start: '10:30', url: '/im-new/#service-times' };
+
+export function singleServiceName(day) {
+  const date = day.slice(5);
+  if (date === '12-25') return 'Christmas Day ' + SINGLE_SERVICE.name;
+  const sunday = new Date(day + 'T12:00:00Z').getUTCDay() === 0;
+  return sunday && date >= '12-26' && date <= '12-31' ? 'Sunday ' + SINGLE_SERVICE.name : '';
+}
+
+/* Is this weekly activity off on this day? */
+export function isOff(id, day) {
+  return !!singleServiceName(day) || (NOT_RUNNING[day] || []).includes(id);
+}
+
 /* A short note shown beside the times between two dates (both included). */
 export const NOTICES = [
   { from: '2026-12-21', to: '2027-01-03', text: 'Times can change over Christmas and New Year. Please call 01206 508948 to check before you travel.' }
@@ -76,15 +93,25 @@ export function endOf(item) {
   return item.end || new Date(item.start.getTime() + 2 * 36e5);
 }
 
-/* ---- Weekly activities as dated entries, soonest first ---- */
+/* ---- Weekly activities as dated entries, soonest first ----
+   once: true marks a one-off service that must not repeat in calendars.
+   sunday: true marks a main church service, for the countdown. */
 export function weeklyBetween(from, days) {
   const out = [];
   const first = londonDay(from);
   for (let i = 0; i < days; i++) {
     const day = addDays(first, i);
     const weekday = new Date(day + 'T12:00:00Z').getUTCDay();
+    const single = singleServiceName(day);
+    if (single) {
+      out.push({
+        kind: 'weekly', once: true, id: 'service-' + day, name: single, url: SINGLE_SERVICE.url, location: VENUE,
+        sunday: true, streamed: weekday === 0, // Christmas Day itself wasn't streamed in 2026
+        start: fromLondon(day, SINGLE_SERVICE.start), end: null
+      });
+    }
     WEEKLY.forEach(w => {
-      if (w.day !== weekday || (NOT_RUNNING[day] || []).includes(w.id)) return;
+      if (w.day !== weekday || isOff(w.id, day)) return;
       out.push({
         kind: 'weekly', id: w.id, name: w.name, url: w.url, location: VENUE, sunday: !!w.sunday, streamed: !!w.streamed,
         start: fromLondon(day, w.start), end: w.end ? fromLondon(day, w.end) : null

@@ -1,8 +1,9 @@
 // Calendar files for Apple, Google and Outlook:
 //   /calendar/events.ics        all public ChurchSuite events (to subscribe to)
 //   /calendar/event/<id>.ics    one ChurchSuite event
-//   /calendar/weekly/<id>.ics   one every-week activity, e.g. remix
-import { FEED, WEEKLY, NOT_RUNNING, VENUE, readEvents, weeklyBetween, londonDay, addDays, fromLondon } from '../assets/js/church-calendar.js';
+//   /calendar/weekly/<id>.ics   one every-week activity, e.g. remix, or a one-off
+//                               Christmas service, e.g. service-2027-12-25
+import { FEED, WEEKLY, VENUE, isOff, readEvents, weeklyBetween, londonDay, addDays } from '../assets/js/church-calendar.js';
 
 const SITE = 'https://www.kingsland.org.uk';
 
@@ -54,8 +55,10 @@ function weeklyLines(w, now) {
     'DTSTART;TZID=Europe/London:' + local(day, w.start)];
   if (w.end) lines.push('DTEND;TZID=Europe/London:' + local(day, w.end));
   lines.push('RRULE:FREQ=WEEKLY');
-  Object.keys(NOT_RUNNING).filter(d => NOT_RUNNING[d].includes(w.id) && fromLondon(d, w.start) > next.start)
-    .forEach(d => lines.push('EXDATE;TZID=Europe/London:' + local(d, w.start)));
+  // Leave out holiday weeks for the next five years
+  for (let d = addDays(day, 7), last = addDays(day, 5 * 366); d < last; d = addDays(d, 7)) {
+    if (isOff(w.id, d)) lines.push('EXDATE;TZID=Europe/London:' + local(d, w.start));
+  }
   lines.push('SUMMARY:' + escapeText(w.name + ' at Kingsland Church'), 'LOCATION:' + escapeText(VENUE),
     'DESCRIPTION:' + escapeText('Times can change in holiday weeks. Please check ' + SITE + w.url), 'URL:' + SITE + w.url, 'END:VEVENT');
   return lines;
@@ -84,6 +87,11 @@ export async function calendarFile(request) {
 
   const weekly = pathname.match(/^\/calendar\/weekly\/([\w-]+)\.ics$/);
   if (weekly) {
+    const once = weeklyBetween(now, 60).find(x => x.once && x.id === weekly[1]);
+    if (once) {
+      const e = { ...once, name: once.name + ' at Kingsland Church', url: SITE + once.url };
+      return reply(calendar([eventLines(e, now)]), 200, 'text/calendar', 3600, 'kingsland-' + e.id + '.ics');
+    }
     const w = WEEKLY.find(x => x.id === weekly[1]);
     const lines = w && weeklyLines(w, now);
     return lines ? reply(calendar([UK_TIMEZONE, lines]), 200, 'text/calendar', 3600, 'kingsland-' + w.id + '.ics') : null;
